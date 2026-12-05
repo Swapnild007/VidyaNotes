@@ -31,7 +31,7 @@ const checks=[
  ['Actions pinned to full revision SHA',Array.from(workflow.matchAll(/uses:\s+([^\s#]+)/g)).every(m=>/@[0-9a-f]{40}$/.test(m[1]))],
  ['Least privilege checkout and deployment scope',workflow.includes('persist-credentials: false')&&/^permissions:\s*\n\s+contents: read/m.test(workflow)&&workflow.includes('pages: write')&&workflow.includes("github.ref == 'refs/heads/main'")&&!workflow.includes('pull_request_target')],
  ['Release status and package gate enforce coverage and review',built.releaseReady===report.ready&&workflow.includes("needs.verify.outputs.release_ready == 'true'")&&workflow.includes('npm run release:check')],
- ['Offline cache restricts resources to same origin and project scope',worker.includes('url.origin !== self.location.origin')&&worker.includes('self.registration.scope')&&worker.includes('assets/content.js')]
+ ['Offline cache restricts resources to same origin and project scope',worker.includes('url.origin !== self.location.origin')&&worker.includes('self.registration.scope')&&worker.includes('assets/releases/')&&worker.includes('/content.js')&&worker.includes('self.skipWaiting()')&&worker.includes("fetch(req,{cache:'no-store'})")]
 ];
 let failures=0;
 for(const [i,[name,pass]] of checks.entries()){console.log(String(i+1).padStart(2,'0')+' '+(pass?'PASS':'FAIL')+' '+name);if(!pass)failures++;}
