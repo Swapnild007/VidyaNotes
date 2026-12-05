@@ -107,6 +107,25 @@ function breadcrumbs(track, child) {
   return '<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="#/">Library</a>'+icon('chevron')+
     (child?'<a href="'+courseHref(track)+'">'+esc(track.title)+'</a>'+icon('chevron')+'<span aria-current="page">'+esc(child)+'</span>':'<span aria-current="page">'+esc(track.title)+'</span>')+'</nav>';
 }
+function courseReference(track) {
+  const entries=trackLessons(track).map(lesson=>({
+    lesson,
+    notes:[...new Set(lesson.sections.flatMap(section=>section.notes))],
+    formulas:track.id==='excel'?lesson.sections.flatMap(section=>section.blocks.filter(b=>b.type==='table').flatMap(b=>b.rows.filter(row=>row[0]?.startsWith('=')).map(row=>row.join(' | ')))):[]
+  }));
+  const text=[track.title+' — Cheat sheet','Reference for currently authored readings; review status remains visible in the library.',...entries.flatMap(({lesson,notes,formulas})=>['',lesson.title,...notes.map(n=>'• '+n),...formulas])].join('\n');
+  return {entries,text};
+}
+function renderCourseReference(track) {
+  const {entries}=courseReference(track);
+  return '<section class="module-panel" aria-label="Course cheat sheet"><div class="module-panel-head"><h2>Course cheat sheet</h2><span class="count">Quick reference</span></div>'+
+  '<details class="course-cheat-sheet"><summary class="course-cheat-toggle"><span class="lesson-name">Open cheat sheet</span>'+icon('chevron')+'</summary>'+
+  '<div class="course-cheat-content"><p class="subtle">Quick reference for the currently authored readings. Use the linked lessons for complete explanations and worked examples.</p>'+
+  '<button type="button" class="button secondary" id="copy-course-reference">'+icon('copy')+' Copy cheat sheet</button>'+
+  entries.map(({lesson,notes,formulas})=>'<section class="course-cheat-entry"><h3><a href="'+lessonHref(lesson)+'">'+esc(lesson.title)+'</a></h3><ul>'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+
+    (formulas.length?'<pre class="code-pre" tabindex="0" aria-label="Formula reference">'+esc(formulas.join('\n'))+'</pre>':'')+'</section>').join('')+'</div></details></section>';
+}
+
 function renderCourse(track) {
   if(!track)return renderMissing();
   const course=trackLessons(track);
@@ -115,6 +134,7 @@ function renderCourse(track) {
   return '<div class="page-limit">'+breadcrumbs(track)+'<section class="subject-head tone-'+esc(track.color)+'">'+subjectIcon(track,true)+
     '<div class="subject-intro"><div class="eyebrow">Subject '+digits(DATA.catalog.indexOf(track)+1)+'</div><h1 tabindex="-1">'+esc(track.title)+'</h1><p>'+esc(track.description)+'</p>'+
     (start?'<a class="button primary" href="'+lessonHref(start)+'">'+icon('book')+' '+(recent?.track===track.id?'Continue reading':'Start reading')+icon('arrow')+'</a>':'')+'</div></section>'+
+    renderCourseReference(track)+
     '<div class="section-head"><div><h2>Course contents</h2><p>'+course.length+' available readings · Open access</p></div></div>'+
     track.modules.map((module,i)=>'<section class="module-panel" aria-labelledby="m-'+esc(module.id)+'"><div class="module-panel-head"><span class="module-number">'+digits(module.order)+'</span><h2 id="m-'+esc(module.id)+'">'+esc(moduleTitle(module))+'</h2><span class="count">'+module.lessons.length+' '+(module.lessons.length===1?'lesson':'lessons')+'</span></div>'+
       module.lessons.map(id=>lessons.get(id)).filter(Boolean).map((lesson,j)=>'<a class="lesson-row" href="'+lessonHref(lesson)+'"><span class="lesson-no">'+digits(j+1)+'</span><span class="lesson-name">'+esc(lesson.title)+'</span><span class="lesson-meta">~'+minutes(lesson)+' min</span>'+icon('chevron')+'</a>').join('')+'</section>').join('')+footer()+'</div>';
@@ -340,6 +360,11 @@ document.addEventListener('click',e=>{
     const [si,bi]=button.dataset.copyCode.split(':').map(Number);
     const block=currentLesson.sections[si]?.blocks[bi];
     if(block?.type==='code')copyText(block.source,'Code copied.');
+    return;
+  }
+  if(button.id==='copy-course-reference'&&currentRoute.kind==='course'){
+    const track=tracks.get(currentRoute.id);
+    if(track)copyText(courseReference(track).text,'Cheat sheet copied.');
     return;
   }
   if(button.id==='copy-lesson'&&currentLesson){copyText(lessonToText(currentLesson,store.state.mode),'Notes copied.');return;}
