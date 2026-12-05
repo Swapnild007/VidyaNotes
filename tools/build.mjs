@@ -33,16 +33,28 @@ const appData = {
   lessons: data.lessons, sources: data.sources, version,
   releaseReady: report.ready
 };
-await fs.writeFile(path.join(dist, 'assets/content.js'), 'export const DATA = ' + JSON.stringify(appData) + ';\n');
+// Release-specific paths keep HTML and its JS modules/content coherent across updates.
+const releaseDir = 'assets/releases/' + version;
+await fs.mkdir(path.join(dist, releaseDir), {recursive:true});
+for (const asset of assets) await fs.copyFile(path.join(site,'assets',asset),path.join(dist,releaseDir,asset));
+await fs.writeFile(path.join(dist,releaseDir,'content.js'), 'export const DATA = ' + JSON.stringify(appData) + ';\n');
+const indexPath=path.join(dist,'index.html');
+const indexHtml=(await fs.readFile(indexPath,'utf8')).replaceAll('./assets/app.js','./'+releaseDir+'/app.js').replaceAll('./assets/app.css','./'+releaseDir+'/app.css');
+await fs.writeFile(indexPath,indexHtml);
 await fs.writeFile(path.join(dist, '.nojekyll'), '');
-const staticFiles = ['index.html', 'manifest.webmanifest', 'assets/logo.svg', ...assets.filter(f => f !== 'logo.svg').map(f => 'assets/' + f), 'assets/content.js'];
+const staticFiles = ['index.html','manifest.webmanifest','assets/logo.svg', ...assets.map(f=>releaseDir+'/'+f), releaseDir+'/content.js'];
 const sw = `const VERSION = ${JSON.stringify(version)};
 const PREFIX = 'vidyanotes-v1-' + self.registration.scope;
 const CACHE = PREFIX + '-' + VERSION;
 const INDEX = new URL('index.html', self.registration.scope).href;
 const ASSETS = ${JSON.stringify(['./', ...staticFiles])};
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // Force a fresh install; an HTTP-cached legacy shell is not a valid new release.
+    await cache.addAll(ASSETS.map(asset => new Request(new URL(asset,self.registration.scope),{cache:'reload'})));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -59,7 +71,13 @@ self.addEventListener('fetch', event => {
     if (url.pathname !== new URL(self.registration.scope).pathname && url.pathname !== new URL(INDEX).pathname) return;
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
-      return await cache.match(INDEX) || await fetch(req);
+      // Online navigation checks the server. Keep the installed shell as an
+      // atomic offline snapshot instead of mixing it with a newer release.
+      try {
+        const response = await fetch(req,{cache:'no-store'});
+        if (response.ok) return response;
+      } catch {}
+      return await cache.match(INDEX) || Response.error();
     })());
     return;
   }
