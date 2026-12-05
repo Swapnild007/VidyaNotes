@@ -527,141 +527,201 @@
           "id": "excel-03",
           "title": "Core functions: SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, ROUND and error handling",
           "order": 3,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-core-functions"
+          ],
+          "label": "Core functions: totals, averages, counts and rounding"
         },
         {
           "id": "excel-04",
           "title": "Logical functions: IF, nested IF, IFS, AND, OR, NOT, SWITCH, IFERROR and IFNA",
           "order": 4,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-logical-functions"
+          ],
+          "label": "Logical functions and reliable decision rules"
         },
         {
           "id": "excel-05",
           "title": "Conditional aggregation: SUMIF/SUMIFS, COUNTIF/COUNTIFS, AVERAGEIF/AVERAGEIFS",
           "order": 5,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-conditional-aggregation"
+          ],
+          "label": "SUMIFS, COUNTIFS and AVERAGEIFS"
         },
         {
           "id": "excel-06",
           "title": "Text processing: LEFT, RIGHT, MID, LEN, FIND, SEARCH, SUBSTITUTE, TRIM, TEXT, parsing and joins",
           "order": 6,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-text-functions"
+          ],
+          "label": "Text extraction, cleaning, parsing and formatting"
         },
         {
           "id": "excel-07",
           "title": "Dates and times: date serials, DATE, TODAY, NOW, EDATE, EOMONTH, NETWORKDAYS, WORKDAY and elapsed time",
           "order": 7,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-date-time-functions"
+          ],
+          "label": "Dates, times, calendars and working days"
         },
         {
           "id": "excel-08",
           "title": "Lookup functions: VLOOKUP, HLOOKUP, XLOOKUP, INDEX/MATCH, XMATCH, exact/approximate matches and error cases",
           "order": 8,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-lookups"
+          ],
+          "label": "Looking up data: VLOOKUP, XLOOKUP and INDEX/MATCH"
         },
         {
           "id": "excel-09",
           "title": "Dynamic arrays: FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, TAKE, DROP, CHOOSECOLS, spill ranges and compatibility",
           "order": 9,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-dynamic-arrays"
+          ],
+          "label": "Dynamic arrays: FILTER, UNIQUE, SORT and spill formulas"
         },
         {
           "id": "excel-10",
           "title": "Advanced formulas: LET, LAMBDA, named ranges, array logic, SUMPRODUCT and reusable formula design",
           "order": 10,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-advanced-formulas"
+          ],
+          "label": "LET, LAMBDA, named ranges and array calculation"
         },
         {
           "id": "excel-11",
           "title": "Excel tables, structured references, data validation, sorting, filtering and conditional formatting",
           "order": 11,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-tables-validation"
+          ],
+          "label": "Excel tables, sorting, filtering and validation"
         },
         {
           "id": "excel-12",
           "title": "PivotTables, grouping, calculated fields, slicers, timelines and PivotCharts",
           "order": 12,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-pivot-tables"
+          ],
+          "label": "PivotTables, grouping, slicers and PivotCharts"
         },
         {
           "id": "excel-13",
           "title": "Data cleaning and validation: missing values, duplicate keys, numeric text, reconciliation and imports",
           "order": 13,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-data-cleaning"
+          ],
+          "label": "Cleaning, validating and reconciling imported data"
         },
         {
           "id": "excel-14",
           "title": "Charts and dashboards: visual choice, responsive layout, formatting, KPI design and avoiding misleading charts",
           "order": 14,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-charts-dashboards"
+          ],
+          "label": "Charts, KPIs and trustworthy dashboards"
         },
         {
           "id": "excel-15",
           "title": "Statistics: distributions, descriptive statistics, correlation, regression, sampling and uncertainty",
           "order": 15,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-statistics"
+          ],
+          "label": "Descriptive statistics, distributions and regression"
         },
         {
           "id": "excel-16",
           "title": "Financial and analytical models: time value of money, scenario analysis, Goal Seek, Solver, sensitivity analysis, forecasting",
           "order": 16,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-financial-models"
+          ],
+          "label": "Financial modelling, what-if analysis and forecasting"
         },
         {
           "id": "excel-17",
           "title": "Power Query: connectors, steps, types, filtering, joins, append, pivot/unpivot, parameters, M language and refresh",
           "order": 17,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-power-query"
+          ],
+          "label": "Power Query: repeatable data preparation and M"
         },
         {
           "id": "excel-18",
           "title": "Power Pivot/Data Model: relationships, cardinality, star schema, DAX introduction and measures",
           "order": 18,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-power-pivot"
+          ],
+          "label": "Power Pivot, the Data Model and DAX measures"
         },
         {
           "id": "excel-19",
           "title": "Macros, VBA: recording, editor concepts, variables, conditions, loops, objects, ranges, events, error handling and macro security",
           "order": 19,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-vba-automation"
+          ],
+          "label": "Excel macros and VBA: objects, procedures and safe automation"
         },
         {
           "id": "excel-20",
           "title": "Office Scripts and automation concepts; identify version and license differences",
           "order": 20,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-office-scripts"
+          ],
+          "label": "Office Scripts and version-aware workbook automation"
         },
         {
           "id": "excel-21",
           "title": "Advanced workbook architecture: performance, documentation, data integrity, protection, accessibility and maintainability",
           "order": 21,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-workbook-engineering"
+          ],
+          "label": "Professional workbook architecture, performance and protection"
         },
         {
           "id": "excel-22",
           "title": "Fully worked spreadsheet examples with sample data, formulas, intermediate calculation and expected outputs. All examples use neutral realistic datasets, no occupation-specific requirement",
           "order": 22,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "excel-complete-case-studies"
+          ],
+          "label": "Three complete Excel case studies with reconciled outputs"
         }
       ]
     },
