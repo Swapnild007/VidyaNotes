@@ -112,3 +112,18 @@ test('sample arithmetic for spreadsheet, BI, Tableau, and AI evaluation is indep
   assert.equal(4*50,200);assert.equal(Math.abs(200-210),10);
   assert.equal((18+72)/100,.9);assert.equal(18/(18+2),.9);assert.equal((18/(18+8)*100).toFixed(1),'69.2');
 });
+
+test('mathematics foundations worked examples reconcile independently',()=>{
+  assert.equal(12-2*(3+1),4);
+  assert.equal(18/24,0.75); assert.equal(21/24,0.875);
+  assert.equal((21/24-18/24)*100,12.5);
+  assert.equal(3*((20-5)/3)+5,20);
+  assert.deepEqual([-1,0,3].map(x=>2*x+1),[-1,1,7]);
+  assert.equal(3*4+2,14);
+  assert.deepEqual([0,1,2,3,4].map(n=>2*2**n),[2,4,8,16,32]);
+  assert.equal(2**5,32); assert.ok(Math.abs(0.1*0.1-0.01)<1e-12);
+  assert.equal(Math.log10(0.1),-1);
+  assert.equal((11-5)/(4-1),2); assert.equal(5-2*1,3);
+  assert.equal(Math.hypot(4-1,6-2),5);
+  assert.deepEqual([(1+4)/2,(2+6)/2],[2.5,4]);
+});
