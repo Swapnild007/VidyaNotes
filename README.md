@@ -15,7 +15,7 @@ The approved, complete-scope specification is [CURRICULUM.md](CURRICULUM.md). Th
 
 ## Current development milestone
 
-The foundation is in active development. It has 21 original, structured introductory lesson manuscripts in eight modules across the six subject families. The remaining approved learning content has not yet been authored and all manuscript review states are explicit. This is not a finished curriculum or a released product. See [implementation status](docs/IMPLEMENTATION_STATUS.md).
+The foundation is in active development. It has 25 original, structured introductory lesson manuscripts in nine modules across the six subject families. The remaining approved learning content has not yet been authored and all manuscript review states are explicit. This is not a finished curriculum or a released product. See [implementation status](docs/IMPLEMENTATION_STATUS.md).
 
 ## Run locally
 
