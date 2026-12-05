@@ -562,5 +562,723 @@
       "editorialReview": "pending",
       "technicalReview": "pending"
     }
+  },
+  {
+    "id": "ai-number-foundations",
+    "track": "ai",
+    "module": "ai-02",
+    "title": "Numbers, arithmetic, ratios and mathematical notation",
+    "level": "Foundation",
+    "introduction": "Before describing how a model learns, we need to understand how quantities are represented, compared and combined. This lesson develops basic arithmetic from everyday measurements and introduces the conventions that make mathematical expressions unambiguous.",
+    "prerequisites": [
+      "ai-what-is-ai"
+    ],
+    "sections": [
+      {
+        "title": "Representing quantities",
+        "notes": [
+          "Integers include negative numbers, zero and positive whole numbers.",
+          "Fractions and decimals represent parts of a whole; units specify what a measurement means."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A number represents a quantity, position or value. Counting twelve books uses a whole number, whereas a temperature of −3 degrees requires a negative number. A length of 2.5 metres needs a fractional quantity. Integers are whole numbers, including negative numbers; rational numbers can be written as a ratio of two integers with a nonzero denominator. Real numbers additionally include values such as the square root of two."
+          },
+          {
+            "type": "table",
+            "title": "Number representations",
+            "headers": [
+              "Representation",
+              "Example",
+              "Interpretation"
+            ],
+            "rows": [
+              [
+                "Integer",
+                "−3",
+                "Three below zero"
+              ],
+              [
+                "Fraction",
+                "3/4",
+                "Three of four equal parts"
+              ],
+              [
+                "Decimal",
+                "0.75",
+                "Seventy-five hundredths"
+              ],
+              [
+                "Percentage",
+                "75%",
+                "Seventy-five per hundred"
+              ]
+            ]
+          },
+          {
+            "type": "definition",
+            "term": "Absolute value",
+            "text": "Distance from zero, written |x|. For example |−5| = 5."
+          }
+        ]
+      },
+      {
+        "title": "Arithmetic and order of operations",
+        "notes": [
+          "Evaluate parentheses first, then powers, then multiplication/division and addition/subtraction; tied operations proceed left to right."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Addition combines quantities, subtraction measures a difference, multiplication scales a quantity, and division shares or compares quantities. Parentheses specify grouping. Multiplication and division have equal precedence, as do addition and subtraction. Division by zero is undefined: no number multiplied by zero can produce a nonzero dividend, and zero divided by zero does not have a unique quotient."
+          },
+          {
+            "type": "example",
+            "title": "Evaluate 12 − 2 × (3 + 1)",
+            "steps": [
+              "Evaluate parentheses: 3 + 1 = 4.",
+              "Multiply: 2 × 4 = 8.",
+              "Subtract: 12 − 8 = 4."
+            ],
+            "result": "The expression equals 4."
+          },
+          {
+            "type": "callout",
+            "title": "Grouping changes meaning",
+            "text": "(12 − 2) × 4 equals 40, not 4. Write parentheses whenever the intended order might be ambiguous."
+          }
+        ]
+      },
+      {
+        "title": "Ratios, rates and percentages",
+        "notes": [
+          "Ratio = a/b with b nonzero. Rate includes a unit relationship; percent = ratio × 100."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A ratio compares two quantities. A rate compares quantities with different units, such as kilometres per hour. A proportion states that two ratios are equal. Percentages express a part relative to a defined base of one hundred. Percentage points measure the difference between percentage values; relative percentage change instead divides the difference by the starting value."
+          },
+          {
+            "type": "example",
+            "title": "Compare two introductory model results",
+            "steps": [
+              "Model A classifies 18 of 24 examples correctly: 18/24 = 0.75 = 75%.",
+              "Model B classifies 21 of 24 correctly: 21/24 = 0.875 = 87.5%.",
+              "Difference = 87.5 − 75 = 12.5 percentage points; relative increase = 12.5/75 × 100 ≈ 16.67%."
+            ],
+            "result": "Model B has 12.5 percentage points higher observed accuracy on this small dataset."
+          }
+        ]
+      },
+      {
+        "title": "Precision and units",
+        "notes": [
+          "Keep units consistent and round only when reporting a final result."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Measured values often have limited precision, and computers approximate many decimal numbers. A difference of one centimetre is not a difference of one metre; convert to a common unit before comparing. Rounding every intermediate value can change an answer, so retain more precision during calculation. In AI, an apparent difference between two scores may be too small to justify a conclusion without checking the dataset and uncertainty."
+          },
+          {
+            "type": "callout",
+            "title": "Accuracy is not certainty",
+            "text": "A percentage calculated on a small sample describes that sample; it does not guarantee the same result on future data."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Numbers encode quantities; different notations may represent the same value.",
+      "Operation precedence and grouping determine the expression result.",
+      "Ratios require a defined nonzero denominator; rates require clear units.",
+      "Percentage points differ from relative percentage change."
+    ],
+    "glossary": [
+      {
+        "term": "Rational number",
+        "definition": "Number expressible as a ratio of integers with nonzero denominator."
+      },
+      {
+        "term": "Ratio",
+        "definition": "Quotient comparing two quantities."
+      },
+      {
+        "term": "Percentage point",
+        "definition": "Arithmetic difference between percentages."
+      },
+      {
+        "term": "Precision",
+        "definition": "Extent to which a value is represented or measured finely."
+      }
+    ],
+    "references": [
+      {
+        "id": "IITM-DS",
+        "topic": "Mathematics foundations in the data science curriculum"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "technicalReview": "pending",
+      "editorialReview": "pending"
+    }
+  },
+  {
+    "id": "ai-equations-functions",
+    "track": "ai",
+    "module": "ai-02",
+    "title": "Algebra, equations and functions",
+    "level": "Foundation",
+    "introduction": "Algebra replaces particular numbers with symbols so that a relationship can be reused. We will learn to read expressions, rearrange simple equations and understand functions as input-to-output mappings, without assuming prior school algebra.",
+    "prerequisites": [
+      "ai-number-foundations"
+    ],
+    "sections": [
+      {
+        "title": "Symbols and expressions",
+        "notes": [
+          "A variable represents a possible value; a coefficient multiplies a variable; a constant does not vary within the expression."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The expression 3x + 2 represents a family of values, one for each allowed x. The symbol x is a variable, 3 is its coefficient and 2 is a constant. Substitution means replacing the symbol by a specified value. An expression can be evaluated without stating that it equals anything, whereas an equation states an equality between two expressions. Like terms may be combined because the distributive law gives 3x + 2x = (3 + 2)x."
+          },
+          {
+            "type": "table",
+            "title": "Algebra vocabulary",
+            "headers": [
+              "Notation",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "4x",
+                "Four times x"
+              ],
+              [
+                "x²",
+                "x multiplied by itself"
+              ],
+              [
+                "x + 5 = 12",
+                "An equality to solve"
+              ],
+              [
+                "2(x + 3)",
+                "Two times the entire sum"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Evaluate an expression",
+            "steps": [
+              "Take x = 4 in 3x + 2.",
+              "Multiply 3 × 4 = 12 and add 2."
+            ],
+            "result": "The expression evaluates to 14."
+          }
+        ]
+      },
+      {
+        "title": "Solving an equation",
+        "notes": [
+          "Apply the same reversible operation to both sides of an equality; verify by substitution."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Solving an equation means identifying the values that make the equality true. Think of a balanced scale: adding or subtracting the same quantity on both sides preserves balance. Multiplying or dividing both sides by the same nonzero quantity is also reversible. The aim is to isolate the unknown. Not every manipulation is reversible: squaring both sides can introduce an additional candidate solution that must be checked."
+          },
+          {
+            "type": "example",
+            "title": "Solve 3x + 5 = 20",
+            "steps": [
+              "Subtract 5 from both sides: 3x = 15.",
+              "Divide both sides by 3: x = 5.",
+              "Check: 3 × 5 + 5 = 20."
+            ],
+            "result": "The unique solution is x = 5."
+          },
+          {
+            "type": "callout",
+            "title": "Avoid cancellation errors",
+            "text": "Do not cancel x from x + 2 as if it were a factor. Cancellation applies to a common nonzero factor multiplying an entire numerator and denominator."
+          }
+        ]
+      },
+      {
+        "title": "Functions and domains",
+        "notes": [
+          "A function associates each allowed input with exactly one output; the domain is the set of allowed inputs."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A function is a rule assigning exactly one output to each input in its domain. The notation f(x) names the output of the function f when the input is x; it is not multiplication by f. For f(x) = 2x + 1, a choice of x determines the result. Different inputs may have the same output, as with f(x) = x². A domain restriction matters: the expression 1/x cannot be evaluated at x = 0."
+          },
+          {
+            "type": "table",
+            "title": "Evaluate f(x) = 2x + 1",
+            "headers": [
+              "x",
+              "Calculation",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−1",
+                "2(−1)+1",
+                "−1"
+              ],
+              [
+                "0",
+                "2(0)+1",
+                "1"
+              ],
+              [
+                "3",
+                "2(3)+1",
+                "7"
+              ]
+            ]
+          },
+          {
+            "type": "definition",
+            "term": "Range",
+            "text": "The set of outputs attained by a function on its domain."
+          }
+        ]
+      },
+      {
+        "title": "A first prediction function",
+        "notes": [
+          "A linear prediction has the form y = mx + b; m is the slope and b is the intercept."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A model may use a mathematical function to estimate an unknown quantity from input. Imagine a simplified physical sensor model estimating water collected by a pump from running time. If the pump begins with two litres and adds three litres each minute, a linear function predicts volume V(t) = 3t + 2. Its domain may be restricted to nonnegative running time and the tank capacity. The equation is not automatically a good model outside the measured operating range."
+          },
+          {
+            "type": "example",
+            "title": "Predict water volume",
+            "steps": [
+              "Set t = 4 minutes.",
+              "Compute V(4) = 3(4) + 2 = 14 litres."
+            ],
+            "result": "The prediction is 14 litres under the stated assumptions."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "An expression produces a value; an equation asserts equality.",
+      "Substitution evaluates expressions and verifies solutions.",
+      "Functions assign one output to each allowed input.",
+      "A linear prediction assumes a constant change per unit input."
+    ],
+    "glossary": [
+      {
+        "term": "Variable",
+        "definition": "Symbol representing a value."
+      },
+      {
+        "term": "Coefficient",
+        "definition": "Numerical multiplier of a term."
+      },
+      {
+        "term": "Domain",
+        "definition": "Set of allowed inputs."
+      },
+      {
+        "term": "Intercept",
+        "definition": "Output when the input is zero, if zero is in the domain."
+      }
+    ],
+    "references": [
+      {
+        "id": "IITM-DS",
+        "topic": "Mathematics foundations in the data science curriculum"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "technicalReview": "pending",
+      "editorialReview": "pending"
+    }
+  },
+  {
+    "id": "ai-exponents-logarithms",
+    "track": "ai",
+    "module": "ai-02",
+    "title": "Powers, roots, exponential growth and logarithms",
+    "level": "Foundation",
+    "introduction": "Powers and logarithms appear in computing, probability and machine learning because they express repeated multiplication and compress large scales. This lesson introduces both operations through small calculations before connecting them to model behavior.",
+    "prerequisites": [
+      "ai-equations-functions"
+    ],
+    "sections": [
+      {
+        "title": "Repeated multiplication and powers",
+        "notes": [
+          "For positive integer n, aⁿ multiplies a by itself n times; a⁰ = 1 for a ≠ 0."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "An exponent describes repeated multiplication. In 2³, the base is two and the exponent is three, so the value is 2 × 2 × 2 = 8. A negative integer exponent represents a reciprocal for a nonzero base: 2⁻³ = 1/8. A square root reverses squaring on nonnegative inputs: √9 = 3 is the principal nonnegative root. Parentheses matter when a base is negative; (−2)² is positive four while −2² is negative four."
+          },
+          {
+            "type": "table",
+            "title": "Useful identities",
+            "headers": [
+              "Rule",
+              "Example"
+            ],
+            "rows": [
+              [
+                "aᵐ × aⁿ = aᵐ⁺ⁿ",
+                "2² × 2³ = 32"
+              ],
+              [
+                "aᵐ / aⁿ = aᵐ⁻ⁿ (a ≠ 0)",
+                "2⁵/2² = 8"
+              ],
+              [
+                "(aᵐ)ⁿ = aᵐⁿ",
+                "(2²)³ = 64"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Addition is different",
+            "text": "2² + 2³ = 12, not 2⁵. Exponent addition rules apply to multiplication with a common base."
+          }
+        ]
+      },
+      {
+        "title": "Linear versus exponential change",
+        "notes": [
+          "Linear growth adds a constant amount each step; exponential growth multiplies by a constant factor."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A line increases by the same numerical amount whenever its input advances by one unit. An exponential relationship multiplies the earlier output by a fixed positive factor. Starting at two, a linear sequence that adds two becomes 2, 4, 6, 8, while a sequence that doubles becomes 2, 4, 8, 16. Factors between zero and one produce exponential decay. In computing, repeated doubling explains why a small increase in the number of binary choices can produce many more combinations."
+          },
+          {
+            "type": "table",
+            "title": "Compare growth",
+            "headers": [
+              "Step n",
+              "2 + 2n",
+              "2 × 2ⁿ"
+            ],
+            "rows": [
+              [
+                "0",
+                "2",
+                "2"
+              ],
+              [
+                "1",
+                "4",
+                "4"
+              ],
+              [
+                "2",
+                "6",
+                "8"
+              ],
+              [
+                "3",
+                "8",
+                "16"
+              ],
+              [
+                "4",
+                "10",
+                "32"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Binary combinations",
+            "steps": [
+              "A bit has two possible values.",
+              "Five independent bits allow 2⁵ combinations.",
+              "Compute 2 × 2 × 2 × 2 × 2 = 32."
+            ],
+            "result": "There are 32 distinct five-bit patterns."
+          }
+        ]
+      },
+      {
+        "title": "Logarithms undo powers",
+        "notes": [
+          "log_b(x) = y means bʸ = x; for real logarithms x > 0, b > 0 and b ≠ 1."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A logarithm answers the question of how many powers of a base produce a given positive number. For example, log₂(8) = 3 because 2³ = 8. Base ten logarithms compress decimal orders of magnitude, and the natural logarithm uses the constant e, approximately 2.71828. Logarithms convert multiplication of positive values to addition: ln(ab) = ln(a) + ln(b). They are useful for comparing widely different magnitudes and expressing probabilities in numerical algorithms."
+          },
+          {
+            "type": "example",
+            "title": "Interpret a probability product",
+            "steps": [
+              "Two independent events each have probability 0.1.",
+              "The probability both occur is 0.1 × 0.1 = 0.01.",
+              "Base-ten logs: log₁₀(0.1) = −1, and −1 + −1 = −2."
+            ],
+            "result": "10⁻² = 0.01, matching the probability product."
+          }
+        ]
+      },
+      {
+        "title": "Why models use logarithms",
+        "notes": [
+          "Log scales preserve ordering for positive values but change distances and cannot represent zero directly."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Multiplying many small probabilities can cause numerical underflow, where a computer cannot represent a sufficiently tiny positive value. Adding logarithms can instead keep the calculation in a more manageable numerical range. In classification, negative log probability penalizes a model that assigns low probability to an observed outcome. The meaning of these quantities becomes clearer in later probability and loss-function lessons; there is no need to memorize a training algorithm yet."
+          },
+          {
+            "type": "callout",
+            "title": "Zero and negatives",
+            "text": "A real logarithm is not defined at zero or negative input. Adding a small constant just to make a calculation run can change the intended mathematical model."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Powers express repeated multiplication.",
+      "Exponential and linear growth are distinct.",
+      "Logarithms invert exponential functions and convert positive products to sums.",
+      "Respect domains and distinguish mathematical limits from numerical approximations."
+    ],
+    "glossary": [
+      {
+        "term": "Exponent",
+        "definition": "Power to which a base is raised."
+      },
+      {
+        "term": "Exponential decay",
+        "definition": "Repeated multiplication by a factor between zero and one."
+      },
+      {
+        "term": "Logarithm",
+        "definition": "Exponent required to produce a positive value from a specified base."
+      },
+      {
+        "term": "Underflow",
+        "definition": "A computed magnitude too small for the chosen numerical representation."
+      }
+    ],
+    "references": [
+      {
+        "id": "IITM-DS",
+        "topic": "Mathematics foundations in the data science curriculum"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "technicalReview": "pending",
+      "editorialReview": "pending"
+    }
+  },
+  {
+    "id": "ai-coordinate-graphs",
+    "track": "ai",
+    "module": "ai-02",
+    "title": "Coordinates, graphs, slope and distance",
+    "level": "Foundation",
+    "introduction": "Graphs let us inspect a mathematical relationship visually, while coordinates let us describe observations precisely. This lesson builds the geometry needed for linear models, feature spaces and later discussions of optimization.",
+    "prerequisites": [
+      "ai-equations-functions",
+      "ai-exponents-logarithms"
+    ],
+    "sections": [
+      {
+        "title": "The coordinate plane",
+        "notes": [
+          "A point (x, y) lists its horizontal coordinate first, vertical coordinate second; the origin is (0, 0)."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A coordinate plane consists of two perpendicular number lines sharing an origin. The horizontal line is the x-axis and the vertical line is the y-axis. Each point is an ordered pair describing its positions on the two axes. The point (3, −2) lies three units to the right and two units below the origin. In data analysis a point can represent a pair of measured quantities, such as time and temperature. Axis labels and units establish the meaning of each coordinate."
+          },
+          {
+            "type": "table",
+            "title": "Points on a plane",
+            "headers": [
+              "Point",
+              "Horizontal location",
+              "Vertical location"
+            ],
+            "rows": [
+              [
+                "(2, 3)",
+                "2 right",
+                "3 up"
+              ],
+              [
+                "(−1, 4)",
+                "1 left",
+                "4 up"
+              ],
+              [
+                "(0, −2)",
+                "On vertical axis",
+                "2 down"
+              ],
+              [
+                "(0, 0)",
+                "Origin",
+                "Origin"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Axes are not interchangeable",
+            "text": "Swapping coordinates changes the plotted location and may reverse the interpretation of predictor and response."
+          }
+        ]
+      },
+      {
+        "title": "Graphing a function and finding slope",
+        "notes": [
+          "Slope m = (y₂ − y₁)/(x₂ − x₁), provided x₂ ≠ x₁. A line y = mx + b has vertical intercept b."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A graph of y = f(x) contains the points whose coordinates satisfy the function. For a linear function, these points form a straight line. Slope measures the signed change in output per unit change in input. A positive slope rises from left to right; a negative slope falls; zero slope is horizontal. A vertical line has undefined slope because the horizontal difference is zero, and it cannot be written as an ordinary single-valued function y of x."
+          },
+          {
+            "type": "example",
+            "title": "Find the equation from two points",
+            "steps": [
+              "Use A = (1, 5) and B = (4, 11).",
+              "Horizontal change = 4 − 1 = 3; vertical change = 11 − 5 = 6.",
+              "Slope m = 6/3 = 2. Substitute A: 5 = 2(1) + b, so b = 3.",
+              "Check B: 2(4) + 3 = 11."
+            ],
+            "result": "The line is y = 2x + 3."
+          },
+          {
+            "type": "table",
+            "title": "Points on the line",
+            "headers": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "0",
+                "3"
+              ],
+              [
+                "1",
+                "5"
+              ],
+              [
+                "2",
+                "7"
+              ],
+              [
+                "4",
+                "11"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Distance and midpoint",
+        "notes": [
+          "Euclidean distance = √((x₂−x₁)² + (y₂−y₁)²); midpoint averages corresponding coordinates."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "To find the straight-line distance between two points, form a right triangle using their horizontal and vertical differences. The Pythagorean theorem states that the square of its hypotenuse is the sum of the squares of the two perpendicular sides. Taking the nonnegative square root gives Euclidean distance. The midpoint lies halfway along the connecting segment and is obtained by averaging the two x coordinates and the two y coordinates separately."
+          },
+          {
+            "type": "example",
+            "title": "Distance from (1, 2) to (4, 6)",
+            "steps": [
+              "Horizontal difference = 3, vertical difference = 4.",
+              "Squared distance = 3² + 4² = 25; square root = 5.",
+              "Midpoint = ((1+4)/2, (2+6)/2) = (2.5, 4)."
+            ],
+            "result": "Distance is 5 coordinate units; midpoint is (2.5, 4)."
+          }
+        ]
+      },
+      {
+        "title": "Feature spaces in AI",
+        "notes": [
+          "Each feature becomes a coordinate; distance depends on the choice of units and scale."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A collection of observations can be represented as points in a feature space. Two features need two coordinates, three need three, and a model can work with many more coordinates than we can draw. A distance-based algorithm may compare these observations to locate similar examples. If one feature ranges from zero to one thousand and another from zero to one, the large-scale feature can dominate Euclidean distance. Later feature engineering explains how transformations and scaling can address that issue."
+          },
+          {
+            "type": "callout",
+            "title": "Correlation is not a slope rule",
+            "text": "A scatter plot can suggest a pattern, but the relationship is not necessarily linear or causal. Inspect the data and check model assumptions."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Coordinates represent locations or feature values.",
+      "Slope is signed change in output divided by change in input.",
+      "Euclidean distance comes from the Pythagorean theorem.",
+      "Units and scaling influence geometric comparisons."
+    ],
+    "glossary": [
+      {
+        "term": "Coordinate",
+        "definition": "Numerical location relative to an axis."
+      },
+      {
+        "term": "Slope",
+        "definition": "Ratio of vertical change to horizontal change."
+      },
+      {
+        "term": "Euclidean distance",
+        "definition": "Straight-line distance between points."
+      },
+      {
+        "term": "Feature space",
+        "definition": "Space whose axes represent measured model inputs."
+      }
+    ],
+    "references": [
+      {
+        "id": "IITM-DS",
+        "topic": "Mathematics foundations in the data science curriculum"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "technicalReview": "pending",
+      "editorialReview": "pending"
+    }
   }
 ]
