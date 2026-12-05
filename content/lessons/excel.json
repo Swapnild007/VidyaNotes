@@ -1117,5 +1117,2932 @@
       "editorialReview": "pending",
       "technicalReview": "pending"
     }
+  },
+  {
+    "id": "excel-core-functions",
+    "track": "excel",
+    "module": "excel-03",
+    "title": "Core functions: totals, averages, counts and rounding",
+    "level": "Foundation to intermediate",
+    "introduction": "Spreadsheet formulas become useful when they summarize an entire range rather than individual cells. This chapter explains the essential numerical functions, their treatment of text and blank cells, and how to verify each result.",
+    "prerequisites": [
+      "excel-formula-arithmetic"
+    ],
+    "sections": [
+      {
+        "title": "Summing and averaging",
+        "notes": [
+          "SUM adds numeric values; AVERAGE divides by the numeric count, including zero."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A function is a named operation with arguments inside parentheses. SUM(B2:B5) adds numeric cells in the indicated range; AVERAGE divides the sum of numeric values by their count, not by the number of visible rows. Numeric zero participates in an average, whereas a genuinely blank cell referenced through a range does not. Text in a referenced range is generally ignored by these two functions. If an error value is present, the error can propagate rather than being silently treated as zero."
+          },
+          {
+            "type": "table",
+            "title": "Core formula reference",
+            "headers": [
+              "Formula",
+              "Purpose",
+              "Expected result for B2:B5 = 10,20,0,blank"
+            ],
+            "rows": [
+              [
+                "=SUM(B2:B5)",
+                "Total",
+                "30"
+              ],
+              [
+                "=AVERAGE(B2:B5)",
+                "Mean",
+                "10"
+              ],
+              [
+                "=MIN(B2:B5)",
+                "Minimum",
+                "0"
+              ],
+              [
+                "=MAX(B2:B5)",
+                "Maximum",
+                "20"
+              ],
+              [
+                "=COUNT(B2:B5)",
+                "Numeric count",
+                "3"
+              ],
+              [
+                "=COUNTA(B2:B5)",
+                "Nonempty count",
+                "3"
+              ],
+              [
+                "=ROUND(12.345,2)",
+                "Round to two decimals",
+                "12.35"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Minimum, maximum and counts",
+        "notes": [
+          "COUNT counts numbers; COUNTA counts nonempty cells; use MIN and MAX for numerical extremes."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "MIN and MAX find the smallest and largest numeric values. COUNT counts numbers, including Excel date serials; COUNTA counts nonempty cells, including text, errors and formulas that return an empty text string. Neither COUNT nor COUNTA necessarily counts unique records. Choose a reliable identifier column when counting transactions, and investigate whether duplicate identifiers represent real repeat transactions or data defects."
+          }
+        ]
+      },
+      {
+        "title": "Rounding and presentation",
+        "notes": [
+          "ROUND changes a calculated value; formatting changes its appearance."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "ROUND(number,num_digits) changes the number returned by a formula. Positive digit counts round to decimal places, zero rounds to an integer, and negative counts round left of the decimal point. ROUNDUP rounds away from zero and ROUNDDOWN toward zero. Number formatting changes displayed appearance without normally changing stored numeric precision. Avoid repeatedly rounding intermediate ratios; retain the value needed by the calculation and format the display afterward."
+          },
+          {
+            "type": "example",
+            "title": "Analyze four measurements",
+            "steps": [
+              "Enter 10,20,0 in B2:B4; leave B5 empty.",
+              "Sum 10+20+0=30; divide by 3 for the numeric mean.",
+              "Compare the result to a false assumption that the blank is a zero, which gives 30/4=7.5."
+            ],
+            "result": "Correct mean of the three observed values is 10."
+          }
+        ]
+      },
+      {
+        "title": "Missing values and errors",
+        "notes": [
+          "Check blanks, text and errors before trusting a summary."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A missing measurement may not mean zero. Document which missing cells are excluded, and never use IFERROR to replace every error with zero merely to get a clean-looking total. First diagnose invalid references, division by zero or text-number conversion. A meaningful report includes the sum, the observed count and where appropriate the number of missing values, so the average can be interpreted correctly."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "AVERAGE returns #DIV/0! when a referenced range has no numeric observations; decide how missing data should be reported."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "SUM adds numeric values; AVERAGE divides by the numeric count, including zero.",
+      "COUNT counts numbers; COUNTA counts nonempty cells; use MIN and MAX for numerical extremes.",
+      "ROUND changes a calculated value; formatting changes its appearance.",
+      "Check blanks, text and errors before trusting a summary."
+    ],
+    "glossary": [
+      {
+        "term": "Argument",
+        "definition": "Input passed to a function."
+      },
+      {
+        "term": "Blank",
+        "definition": "A cell without a value or formula."
+      },
+      {
+        "term": "Rounding",
+        "definition": "Reducing a number to a specified precision."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Function syntax and version availability"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-logical-functions",
+    "track": "excel",
+    "module": "excel-04",
+    "title": "Logical functions and reliable decision rules",
+    "level": "Foundation to intermediate",
+    "introduction": "Logical formulas translate decision policies into explicit conditions and outcomes. Learn comparisons, branching, multiple conditions, and narrow error handling so spreadsheet classifications remain explainable and auditable.",
+    "prerequisites": [
+      "excel-core-functions"
+    ],
+    "sections": [
+      {
+        "title": "Truth values and branching",
+        "notes": [
+          "IF selects between two results; IFS chooses first true condition; SWITCH matches discrete values."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A comparison returns TRUE or FALSE: A2>=80 includes the boundary value 80, whereas A2>80 excludes it. IF(condition,value_if_true,value_if_false) chooses one of two results. A nested IF places a second IF in one branch. IFS checks condition/result pairs in order and returns the result for the first true condition; include TRUE as a final fallback if every valid value needs a category. SWITCH instead compares one expression against listed exact values and can include a default result."
+          },
+          {
+            "type": "table",
+            "title": "Logical formula patterns",
+            "headers": [
+              "Formula",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "=IF(A2>=80,\"Pass\",\"Review\")",
+                "Two-way branch"
+              ],
+              [
+                "=IFS(A2>=90,\"A\",A2>=80,\"B\",TRUE,\"C\")",
+                "Ordered bands"
+              ],
+              [
+                "=SWITCH(B2,\"N\",\"North\",\"S\",\"South\",\"Unknown\")",
+                "Exact category"
+              ],
+              [
+                "=AND(A2>=80,B2=\"Yes\")",
+                "Both conditions"
+              ],
+              [
+                "=OR(B2=\"N\",B2=\"S\")",
+                "Either condition"
+              ],
+              [
+                "=NOT(A2=0)",
+                "Not equal to zero"
+              ],
+              [
+                "=IFNA(lookup_formula,\"Not found\")",
+                "Handle #N/A"
+              ],
+              [
+                "=IFERROR(A2/B2,\"Check input\")",
+                "Handle errors with explanation"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Combining conditions",
+        "notes": [
+          "AND requires all conditions, OR at least one, NOT negates."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "AND returns true when every supplied logical condition is true; OR returns true when at least one is true; NOT reverses a Boolean result. For a stock record, AND(B2>0,C2=\"Approved\") checks both stock and approval. Use the quoted text exactly as defined by the business rule. Test overlapping intervals at their edges and choose conditions from most restrictive to least restrictive in ordered branches."
+          }
+        ]
+      },
+      {
+        "title": "Error policies",
+        "notes": [
+          "IFNA handles missing matches narrowly; IFERROR is broader."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "IFERROR(value,value_if_error) catches ordinary Excel error values broadly; IFNA catches only #N/A. A lookup missing a key can legitimately yield #N/A, but an unrelated invalid reference should remain visible for repair. Use explicit missing-data checks before numeric comparisons: a blank referenced cell can be treated as zero in some calculations, which may create unintended decisions. Keep an error flag separate from a numeric output where possible."
+          },
+          {
+            "type": "example",
+            "title": "Classify a result of 85",
+            "steps": [
+              "Evaluate A2>=90: FALSE.",
+              "Evaluate A2>=80: TRUE; the second result is B.",
+              "The TRUE fallback is not selected because an earlier condition matched."
+            ],
+            "result": "The IFS formula returns B."
+          }
+        ]
+      },
+      {
+        "title": "Design and testing",
+        "notes": [
+          "Test boundaries, missing values and priority explicitly."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Separate policy inputs such as thresholds into documented cells rather than scattering constants throughout formulas. Confirm boundary cases, blank values, unexpected text and numeric zero. A readable rule is easier to maintain than a deeply nested formula. For stable categorical codes use an exact lookup or SWITCH rather than many overlapping conditions; for numerical bands use ordered comparisons or an appropriately designed threshold table."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "Do not use TRUE as an early condition in IFS: it would mask subsequent branches."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "IF selects between two results; IFS chooses first true condition; SWITCH matches discrete values.",
+      "AND requires all conditions, OR at least one, NOT negates.",
+      "IFNA handles missing matches narrowly; IFERROR is broader.",
+      "Test boundaries, missing values and priority explicitly."
+    ],
+    "glossary": [
+      {
+        "term": "Boolean",
+        "definition": "TRUE or FALSE."
+      },
+      {
+        "term": "Nested function",
+        "definition": "Function used as an argument of another function."
+      },
+      {
+        "term": "Fallback",
+        "definition": "Result for otherwise unmatched conditions."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Function syntax and version availability"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-conditional-aggregation",
+    "track": "excel",
+    "module": "excel-05",
+    "title": "SUMIFS, COUNTIFS and AVERAGEIFS",
+    "level": "Foundation to intermediate",
+    "introduction": "Conditional aggregation answers a numerical question about only those records matching specified rules. This lesson develops single-criterion and multiple-criterion formulas with consistent range sizes, date filters and independently checked totals.",
+    "prerequisites": [
+      "excel-logical-functions"
+    ],
+    "sections": [
+      {
+        "title": "Single and multiple criteria",
+        "notes": [
+          "SUMIF takes the test range first; SUMIFS takes the sum range first."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "SUMIF(range,criteria,[sum_range]) tests one range and adds values from a corresponding sum range, or the tested range itself if no sum range is supplied. SUMIFS(sum_range,criteria_range1,criteria1,...) places the sum range first and applies all criteria together. COUNTIF(range,criteria) counts matches; COUNTIFS applies multiple conditions. Use equally sized, aligned ranges so each test corresponds to the same source record. A criteria argument may be a text string, number, cell reference or expression encoded as text."
+          },
+          {
+            "type": "table",
+            "title": "Illustrative sales data in A1:C5",
+            "headers": [
+              "Region",
+              "Product",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "North",
+                "Pen",
+                "30"
+              ],
+              [
+                "South",
+                "Pen",
+                "20"
+              ],
+              [
+                "North",
+                "Book",
+                "50"
+              ],
+              [
+                "North",
+                "Pen",
+                "40"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Criteria syntax and dates",
+        "notes": [
+          "Concatenate comparison operators with cell values; use inclusive start and exclusive next-month boundary."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Use \">=10\" for a constant comparison and \">=\"&F2 for a threshold stored in F2. An asterisk matches a sequence of characters and a question mark matches one character in wildcard-aware criteria; prefix either with a tilde to match the literal symbol. For a month of date-times, compare dates >= first day and < first day of the next month. This half-open interval includes every time on the last day without needing a guessed final timestamp."
+          }
+        ]
+      },
+      {
+        "title": "Conditional averages",
+        "notes": [
+          "AVERAGEIFS averages qualifying numeric observations rather than group summaries."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "AVERAGEIF(range,criteria,[average_range]) and AVERAGEIFS(average_range,criteria_range1,criteria1,...) calculate a mean over matching observations that contain numeric values in the averaged range. No qualifying numeric observations can produce #DIV/0!, not zero. A conditional average is not an average of group averages unless groups are equally weighted or explicitly weighted by their counts. Compare SUMIFS and a relevant numeric count when investigating group-level results."
+          },
+          {
+            "type": "example",
+            "title": "Filter by region and product",
+            "steps": [
+              "Use =SUMIFS(C2:C5,A2:A5,\"North\",B2:B5,\"Pen\").",
+              "Only the first and fourth records qualify: 30+40=70.",
+              "=COUNTIFS(A2:A5,\"North\",B2:B5,\"Pen\") returns 2; =AVERAGEIFS(C2:C5,A2:A5,\"North\",B2:B5,\"Pen\") returns 35."
+            ],
+            "result": "The qualifying total is 70, count 2 and average 35."
+          }
+        ]
+      },
+      {
+        "title": "Independent reconciliation",
+        "notes": [
+          "Reconcile source rows and prevent double counting when combining OR conditions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A criteria-based total should agree with a manually identified subset, a filter or a PivotTable built from the same source records. For OR conditions on mutually exclusive groups, addition of two SUMIF results works; overlapping conditions can count a record twice. Avoid mixing missing text, blank cells and zeros unintentionally. Source values that look numeric but are stored as text require cleaning before a numeric aggregation can be relied upon."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "The criteria ranges must line up with the sum/average range. SUMIFS combines criteria with AND, not OR."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "SUMIF takes the test range first; SUMIFS takes the sum range first.",
+      "Concatenate comparison operators with cell values; use inclusive start and exclusive next-month boundary.",
+      "AVERAGEIFS averages qualifying numeric observations rather than group summaries.",
+      "Reconcile source rows and prevent double counting when combining OR conditions."
+    ],
+    "glossary": [
+      {
+        "term": "Criterion",
+        "definition": "Condition used to select records."
+      },
+      {
+        "term": "Wildcard",
+        "definition": "Symbol matching a pattern."
+      },
+      {
+        "term": "Half-open interval",
+        "definition": "Includes start and excludes end."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Function syntax and version availability"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-text-functions",
+    "track": "excel",
+    "module": "excel-06",
+    "title": "Text extraction, cleaning, parsing and formatting",
+    "level": "Foundation to intermediate",
+    "introduction": "Text formulas turn inconsistent identifiers and descriptive strings into useful data fields. Learn character positions, extraction, search, replacement, whitespace normalization and controlled composition while preserving important identifiers.",
+    "prerequisites": [
+      "excel-conditional-aggregation"
+    ],
+    "sections": [
+      {
+        "title": "Extract parts of a string",
+        "notes": [
+          "LEFT and RIGHT extract ends; MID uses a one-based start; LEN counts characters."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "LEFT(text,[num_chars]) returns characters from the beginning, RIGHT returns from the end, and MID(text,start_num,num_chars) extracts from a one-based position. LEN counts characters, including spaces. These functions work well when a code has fixed width; a varying delimiter calls for a search-based formula. Text identifiers such as 00123 should be kept as text if leading zeros carry information. Converting them to numbers removes that distinction."
+          },
+          {
+            "type": "table",
+            "title": "Text syntax",
+            "headers": [
+              "Formula with direct input",
+              "Expected output"
+            ],
+            "rows": [
+              [
+                "=LEFT(\"AB-123\",2)",
+                "AB"
+              ],
+              [
+                "=RIGHT(\"AB-123\",3)",
+                "123"
+              ],
+              [
+                "=MID(\"AB-123\",4,3)",
+                "123"
+              ],
+              [
+                "=LEN(\"AB-123\")",
+                "6"
+              ],
+              [
+                "=FIND(\"-\",\"AB-123\")",
+                "3"
+              ],
+              [
+                "=SEARCH(\"ab\",\"AB-123\")",
+                "1"
+              ],
+              [
+                "=SUBSTITUTE(\"A-A-A\",\"A\",\"B\",2)",
+                "A-B-A"
+              ],
+              [
+                "=TRIM(\"  New   Delhi  \")",
+                "New Delhi"
+              ],
+              [
+                "=TEXTJOIN(\"-\",TRUE,\"AB\",\"123\")",
+                "AB-123"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Find and replace",
+        "notes": [
+          "FIND distinguishes case; SEARCH does not; SUBSTITUTE matches text; REPLACE targets positions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "FIND(find_text,within_text,[start_num]) is case-sensitive; SEARCH is case-insensitive and supports wildcards. Both return the first matching character position and yield #VALUE! if no match is found. SUBSTITUTE replaces matching text, optionally targeting a specified occurrence; REPLACE changes characters at a known position. Decide whether a delimiter is required or optional, and expose malformed records instead of treating every failure as a valid code."
+          }
+        ]
+      },
+      {
+        "title": "Whitespace and conversion",
+        "notes": [
+          "Clean whitespace cautiously; use VALUE or NUMBERVALUE only for genuine numeric quantities."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "TRIM removes ordinary leading and trailing spaces and reduces repeated ordinary internal spaces to one. It does not remove every Unicode whitespace character, including nonbreaking spaces; CLEAN removes certain nonprinting control characters, not all possible Unicode controls. SUBSTITUTE(A2,CHAR(160),\" \") can normalize a common nonbreaking space before TRIM. VALUE converts a recognized numeric text representation to a number according to parsing conventions; use NUMBERVALUE when decimal and group separators must be specified explicitly."
+          },
+          {
+            "type": "example",
+            "title": "Split a variable-length code",
+            "steps": [
+              "A2 contains WEST-0042.",
+              "Use =LEFT(A2,FIND(\"-\",A2)-1) to extract WEST.",
+              "Use =MID(A2,FIND(\"-\",A2)+1,LEN(A2)) to extract 0042 as text."
+            ],
+            "result": "WEST and 0042; the leading zeros are preserved."
+          }
+        ]
+      },
+      {
+        "title": "Joining and formatted labels",
+        "notes": [
+          "Join labels with & or TEXTJOIN; TEXT returns formatted text rather than a number."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The ampersand joins strings, CONCAT joins supplied text/ranges and TEXTJOIN combines text with a specified separator and optional empty-value exclusion. TEXT(value,format_text) converts a number into a formatted string, for example TEXT(DATE(2026,1,5),\"yyyy-mm-dd\") in an English-format environment. Because TEXT returns a string, retain the original date or number for calculation. Formatting codes may be locale-dependent; example formulas here use English function names and comma separators."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "Do not force identifier columns to numbers; use text output unless numerical meaning is intended."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "LEFT and RIGHT extract ends; MID uses a one-based start; LEN counts characters.",
+      "FIND distinguishes case; SEARCH does not; SUBSTITUTE matches text; REPLACE targets positions.",
+      "Clean whitespace cautiously; use VALUE or NUMBERVALUE only for genuine numeric quantities.",
+      "Join labels with & or TEXTJOIN; TEXT returns formatted text rather than a number."
+    ],
+    "glossary": [
+      {
+        "term": "Delimiter",
+        "definition": "Character separating parts of a string."
+      },
+      {
+        "term": "Case-sensitive",
+        "definition": "Distinguishes uppercase and lowercase."
+      },
+      {
+        "term": "Text normalization",
+        "definition": "Rules for making strings consistent."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Function syntax and version availability"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-date-time-functions",
+    "track": "excel",
+    "module": "excel-07",
+    "title": "Dates, times, calendars and working days",
+    "level": "Foundation to intermediate",
+    "introduction": "Excel represents dates and clock times mathematically, which lets us calculate duration and build reporting periods. This chapter teaches explicit date construction, month-end boundaries, working-day calculations and common date-system pitfalls.",
+    "prerequisites": [
+      "excel-text-functions"
+    ],
+    "sections": [
+      {
+        "title": "Serial dates and time fractions",
+        "notes": [
+          "Dates are serial day numbers and times are day fractions; confirm the workbook date system."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A recognized Excel date is a number representing a day in the workbook's date system; a time is a fraction of a day. Noon equals 0.5, and 06:00 equals 0.25. A date plus time combines a whole-day component with a fraction. Excel supports 1900 and 1904 date systems, so copying raw serials between unlike workbook settings may shift dates by 1,462 days. Use DATE(year,month,day) instead of ambiguous typed text when formulas must be portable. The 1900 system retains an historical compatibility anomaly around February 1900."
+          },
+          {
+            "type": "table",
+            "title": "Calendar formula patterns",
+            "headers": [
+              "Formula",
+              "Result or meaning"
+            ],
+            "rows": [
+              [
+                "=DATE(2026,2,1)",
+                "1 February 2026"
+              ],
+              [
+                "=EOMONTH(DATE(2026,2,1),0)",
+                "28 February 2026"
+              ],
+              [
+                "=EDATE(DATE(2026,1,31),1)",
+                "28 February 2026"
+              ],
+              [
+                "=NETWORKDAYS(DATE(2026,1,5),DATE(2026,1,9))",
+                "5 weekdays"
+              ],
+              [
+                "=WORKDAY(DATE(2026,1,9),1)",
+                "12 January 2026"
+              ],
+              [
+                "=TIME(6,0,0)*24",
+                "6 hours"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Calendar formulas",
+        "notes": [
+          "DATE constructs dates; EDATE shifts months; EOMONTH selects month end; TODAY/NOW recalculate."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "DATE builds a date from numeric parts, and YEAR, MONTH and DAY extract components. TODAY returns the current date, NOW the current date and time, at recalculation rather than as a continuously ticking clock. EDATE(date,months) moves by calendar months, subject to month-end adjustment when the target month lacks the original day; EOMONTH(date,months) returns the final day of the target month. Use EOMONTH(A2,-1)+1 to obtain the first day of the month containing A2."
+          }
+        ]
+      },
+      {
+        "title": "Working calendars",
+        "notes": [
+          "NETWORKDAYS counts weekdays; WORKDAY moves across weekdays; INTL allows custom weekends."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "NETWORKDAYS(start,end,[holidays]) counts qualifying weekdays inclusive of the start and end when those dates are workdays. WORKDAY(start,days,[holidays]) moves by workdays, excluding weekends and listed holidays. The INTL variants accept a configurable weekend pattern instead of assuming Saturday/Sunday. Maintain holiday dates as genuine date values, not descriptions. A working-day count is not equivalent to elapsed calendar days and should match the stated calendar."
+          },
+          {
+            "type": "example",
+            "title": "Calculate overnight duration",
+            "steps": [
+              "Start 5 January 2026 22:00; end 6 January 2026 03:30.",
+              "Difference is 5.5/24 days.",
+              "Multiply difference by 24 or display [h]:mm."
+            ],
+            "result": "5.5 decimal hours, equal to 5 hours 30 minutes."
+          }
+        ]
+      },
+      {
+        "title": "Duration and time errors",
+        "notes": [
+          "Elapsed hours=(end-start)*24; [h]:mm displays cumulative hours."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Subtract an earlier timestamp from a later timestamp to get elapsed days; multiply by 24 for decimal hours or 1440 for minutes. Format positive cumulative durations with [h]:mm when totals can exceed 24 hours. Subtracting time-only values around midnight needs an explicit overnight rule, for instance MOD(end-start,1) if intervals are assumed shorter than one day. Full dated timestamps are safer for multi-day intervals or negative durations. Decimal hours are not hours-and-minutes notation."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "Do not use a plain h:mm format for a cumulative total longer than one day; it wraps the displayed clock hours."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Dates are serial day numbers and times are day fractions; confirm the workbook date system.",
+      "DATE constructs dates; EDATE shifts months; EOMONTH selects month end; TODAY/NOW recalculate.",
+      "NETWORKDAYS counts weekdays; WORKDAY moves across weekdays; INTL allows custom weekends.",
+      "Elapsed hours=(end-start)*24; [h]:mm displays cumulative hours."
+    ],
+    "glossary": [
+      {
+        "term": "Serial date",
+        "definition": "Numeric day value under a date system."
+      },
+      {
+        "term": "Volatile function",
+        "definition": "A function recalculated during recalculation events."
+      },
+      {
+        "term": "Holiday calendar",
+        "definition": "Explicit list of excluded working dates."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Function syntax and version availability"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-lookups",
+    "track": "excel",
+    "module": "excel-08",
+    "title": "Looking up data: VLOOKUP, XLOOKUP and INDEX/MATCH",
+    "level": "Foundation to intermediate",
+    "introduction": "A lookup retrieves related data using a key, such as finding a product price from a product code. Learn exact matching, approximate threshold matching, positional retrieval, duplicate detection and version-aware alternatives.",
+    "prerequisites": [
+      "excel-text-functions"
+    ],
+    "sections": [
+      {
+        "title": "Legacy lookup patterns",
+        "notes": [
+          "Use FALSE for exact VLOOKUP/HLOOKUP; approximate matches require sorted thresholds."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "VLOOKUP(lookup_value,table_array,col_index_num,[range_lookup]) searches the first column and retrieves a value from another column of the same row. FALSE requests an exact match; leaving the last argument out permits approximate matching, which assumes an appropriately ascending first column. HLOOKUP performs the analogous horizontal search in the first row. Numeric column positions are brittle if columns are inserted or reordered, and VLOOKUP cannot directly retrieve from a column to the left of its search column."
+          },
+          {
+            "type": "table",
+            "title": "Product table A2:B4",
+            "headers": [
+              "Code",
+              "Price"
+            ],
+            "rows": [
+              [
+                "P01",
+                "12"
+              ],
+              [
+                "P02",
+                "25"
+              ],
+              [
+                "P03",
+                "40"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Modern lookup functions",
+        "notes": [
+          "XLOOKUP returns related values; XMATCH returns position; exact matching is default."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "XLOOKUP(lookup_value,lookup_array,return_array,[if_not_found],[match_mode],[search_mode]) defaults to exact matching and can return values on either side of the lookup column. It reports the first matching value by default; a reverse search can select the last. XMATCH returns a relative position rather than the associated value, with exact match by default. Match modes for XLOOKUP include exact, next smaller, next larger and wildcard; binary search modes require correctly sorted input. Modern function availability varies across Excel editions."
+          }
+        ]
+      },
+      {
+        "title": "INDEX and MATCH",
+        "notes": [
+          "=INDEX(return_range,MATCH(key,key_range,0)) is a flexible exact-lookup pattern."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "MATCH(key,range,0) finds the first exact matching position in a one-dimensional range; INDEX(return_range,position) retrieves the corresponding element. A two-dimensional INDEX can independently select a row and column using separate MATCH calls. The technique works even when the return column is to the left and is useful in older editions that lack XLOOKUP. MATCH defaults to approximate matching when the third argument is omitted; specify zero for exact matching."
+          },
+          {
+            "type": "example",
+            "title": "Find P02 and a missing code",
+            "steps": [
+              "=VLOOKUP(\"P02\",A2:B4,2,FALSE) returns 25.",
+              "=XLOOKUP(\"P02\",A2:A4,B2:B4,\"Missing\") returns 25.",
+              "=INDEX(B2:B4,MATCH(\"P02\",A2:A4,0)) returns 25.",
+              "=XLOOKUP(\"P99\",A2:A4,B2:B4,\"Missing\") returns Missing."
+            ],
+            "result": "All three valid exact lookups return 25; P99 is correctly flagged."
+          }
+        ]
+      },
+      {
+        "title": "Key integrity and approximate bands",
+        "notes": [
+          "Exact lookups need normalized keys; approximate lookups need explicit threshold rules."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A lookup result is valid only when the key uniquely identifies the intended record or when a deliberate first/last-match policy is documented. Use COUNTIF(key_range,key) to count occurrences, and reconcile unmatched keys. A rate-band example uses sorted lower bounds 0,100,200 with rates 1%,2%,3%; an input of 150 belongs to the 100 bound and returns 2%. Do not approximate identifier lookups: a nonexistent ID should be reported missing rather than assigned to another record."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "XLOOKUP is absent in Excel 2016 and Excel 2019; use INDEX/MATCH or exact VLOOKUP when supporting these versions."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Use FALSE for exact VLOOKUP/HLOOKUP; approximate matches require sorted thresholds.",
+      "XLOOKUP returns related values; XMATCH returns position; exact matching is default.",
+      "=INDEX(return_range,MATCH(key,key_range,0)) is a flexible exact-lookup pattern.",
+      "Exact lookups need normalized keys; approximate lookups need explicit threshold rules."
+    ],
+    "glossary": [
+      {
+        "term": "Key",
+        "definition": "Identifier used to match records."
+      },
+      {
+        "term": "Exact match",
+        "definition": "Match on equal lookup value."
+      },
+      {
+        "term": "Approximate match",
+        "definition": "Selection based on a documented threshold rule."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Function syntax and version availability"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-dynamic-arrays",
+    "track": "excel",
+    "module": "excel-09",
+    "title": "Dynamic arrays: FILTER, UNIQUE, SORT and spill formulas",
+    "level": "Foundation to intermediate",
+    "introduction": "Dynamic array formulas can return multiple results from a single formula cell. Understand array shapes, spill behavior, filtering, sorting and selection, with alternatives for workbooks that must support older versions.",
+    "prerequisites": [
+      "excel-lookups"
+    ],
+    "sections": [
+      {
+        "title": "Spill ranges",
+        "notes": [
+          "A spill formula has one anchor and multiple output cells; E2# references its result."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A dynamic array is a set of values of a potentially changing shape. When its formula returns multiple cells, Excel places the results into neighboring cells starting at the formula cell, known as the anchor. Only the anchor contains the editable formula. A blocked destination can cause #SPILL!, so clear unnecessary values or move the formula. A reference such as E2# denotes the entire spill range anchored at E2. Excel tables are useful sources, but spilled formulas should be placed outside the table body."
+          },
+          {
+            "type": "table",
+            "title": "One-column source A2:A6",
+            "headers": [
+              "Formula",
+              "Spilled output, in order"
+            ],
+            "rows": [
+              [
+                "=UNIQUE(A2:A6) for A,B,A,C,B",
+                "A; B; C"
+              ],
+              [
+                "=FILTER(A2:A6,A2:A6=\"B\",\"None\")",
+                "B; B"
+              ],
+              [
+                "=SORT(A2:A6)",
+                "A; A; B; B; C"
+              ],
+              [
+                "=SEQUENCE(5,1,10,2)",
+                "10; 12; 14; 16; 18"
+              ],
+              [
+                "=TAKE(A2:A6,2)",
+                "A; B"
+              ],
+              [
+                "=DROP(A2:A6,3)",
+                "C; B"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Filter and deduplicate",
+        "notes": [
+          "FILTER selects rows; UNIQUE returns distinct records or exactly-once records when requested."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "FILTER(array,include,[if_empty]) returns records selected by a Boolean include array aligned with the source. Combine two Boolean conditions using multiplication for AND or addition for OR, ensuring compatible dimensions. UNIQUE(array,[by_col],[exactly_once]) returns distinct values or rows; setting exactly_once to TRUE instead returns items appearing exactly one time. These represent different questions. Use FILTER to create a live subset without deleting rows; the source remains unchanged."
+          }
+        ]
+      },
+      {
+        "title": "Order and generate data",
+        "notes": [
+          "SORT/SORTBY order arrays; SEQUENCE generates regular numeric sequences."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "SORT(array,[sort_index],[sort_order],[by_col]) sorts an array by a relative row or column index. SORTBY(array,by_array1,[sort_order1],...) sorts by aligned keys, including keys not in the displayed output. Orders 1 and -1 mean ascending and descending. SEQUENCE(rows,[columns],[start],[step]) creates a numeric array, for example a five-row sequence from 10 stepping by 2. Order matters for reproducible output, and tie behavior should not be treated as an undocumented ranking policy."
+          },
+          {
+            "type": "example",
+            "title": "Create a live unique sorted list",
+            "steps": [
+              "A2:A6 contains A,B,A,C,B.",
+              "=UNIQUE(A2:A6) returns A,B,C.",
+              "=SORT(UNIQUE(A2:A6),1,-1) orders them descending."
+            ],
+            "result": "C, B, A spill into three cells."
+          }
+        ]
+      },
+      {
+        "title": "Select a shape and check compatibility",
+        "notes": [
+          "TAKE keeps, DROP removes, CHOOSECOLS chooses columns; verify the target version."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "TAKE(array,rows,[columns]) keeps a specified number of rows or columns from the beginning, with negative counts selecting from the end. DROP removes specified rows or columns in the analogous direction. CHOOSECOLS(array,col_num1,...) selects columns by one-based index, with negative indices counting from the end. These newer functions require compatible Excel builds. Excel 2021 includes many original dynamic-array functions but not every later function; Excel 2016 and 2019 lack the modern spill functions. A legacy workbook may require filters, helper columns or older formulas instead."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "A spill range needs empty cells and suitable placement; avoid hardcoding its size when the source changes."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "A spill formula has one anchor and multiple output cells; E2# references its result.",
+      "FILTER selects rows; UNIQUE returns distinct records or exactly-once records when requested.",
+      "SORT/SORTBY order arrays; SEQUENCE generates regular numeric sequences.",
+      "TAKE keeps, DROP removes, CHOOSECOLS chooses columns; verify the target version."
+    ],
+    "glossary": [
+      {
+        "term": "Anchor",
+        "definition": "Cell containing the array formula."
+      },
+      {
+        "term": "Spill",
+        "definition": "Output expanded into adjacent cells."
+      },
+      {
+        "term": "Array shape",
+        "definition": "Number of rows and columns."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Function syntax and version availability"
+      },
+      {
+        "id": "EXCEL-SPILL",
+        "topic": "Spill behavior and compatibility"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-advanced-formulas",
+    "track": "excel",
+    "module": "excel-10",
+    "title": "LET, LAMBDA, named ranges and array calculation",
+    "level": "Foundation to intermediate",
+    "introduction": "Complex spreadsheets benefit from meaningful names and reusable formula patterns. This chapter introduces LET and LAMBDA alongside named ranges and SUMPRODUCT, with a focus on correctness rather than clever formula length.",
+    "prerequisites": [
+      "excel-dynamic-arrays"
+    ],
+    "sections": [
+      {
+        "title": "Named cells and ranges",
+        "notes": [
+          "Defined names label inputs and reusable expressions; verify scope and references."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A defined name associates a readable identifier with a reference, constant or formula. For example define TaxRate as a reference to Settings!$B$2. Formula =Amount*TaxRate then describes intent more clearly than unexplained coordinates. Names may have workbook or worksheet scope, so identical names at different scopes can cause confusion. Use the Name Manager to inspect definitions and avoid misleading names. Document units and whether a reference should expand when source records are added."
+          },
+          {
+            "type": "table",
+            "title": "Reusable patterns",
+            "headers": [
+              "Formula",
+              "Output"
+            ],
+            "rows": [
+              [
+                "=LET(qty,3,price,20,qty*price)",
+                "60"
+              ],
+              [
+                "=LAMBDA(qty,price,qty*price)(3,20)",
+                "60"
+              ],
+              [
+                "=SUMPRODUCT({2;3},{10;20})",
+                "80 (English array separators)"
+              ],
+              [
+                "=SUMPRODUCT(A2:A3,B2:B3)",
+                "80 for quantity 2,3 and price 10,20"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "LET and intermediate calculations",
+        "notes": [
+          "LET binds local names and returns its final expression."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "LET(name1,value1,[name2,value2,...],calculation) assigns intermediate names within a formula, then returns the final expression. For example =LET(qty,3,price,20,subtotal,qty*price,subtotal*0.9) evaluates to 54. Names follow Excel naming rules; a name that conflicts with cell-reference syntax may be rejected. LET can avoid repeated computation and makes it possible to reason about each named subtotal. It does not create a global workbook name."
+          }
+        ]
+      },
+      {
+        "title": "LAMBDA as reusable functions",
+        "notes": [
+          "LAMBDA defines a callable formula; test it directly before naming it."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "LAMBDA(parameter1,[parameter2,...],calculation) creates a function from an expression. A direct invocation such as =LAMBDA(qty,price,qty*price)(3,20) returns 60. A workbook-level name can refer to the LAMBDA so other cells call it by name. Inputs, units, expected output and error behavior should be documented. Creating a LAMBDA without invoking it in a worksheet cell can produce #CALC!, because the function definition alone is not a displayed scalar value. Availability differs across versions."
+          },
+          {
+            "type": "example",
+            "title": "Calculate a weighted mean",
+            "steps": [
+              "A2:A3 values 10 and 20; B2:B3 weights 2 and 3.",
+              "=SUMPRODUCT(A2:A3,B2:B3)/SUM(B2:B3).",
+              "Numerator = 80 and denominator = 5."
+            ],
+            "result": "Weighted mean = 16."
+          }
+        ]
+      },
+      {
+        "title": "Array logic and SUMPRODUCT",
+        "notes": [
+          "SUMPRODUCT computes aligned products and can aggregate Boolean masks."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "SUMPRODUCT multiplies corresponding array entries and sums their products. With quantities 2,3 and prices 10,20, the total is 2×10 + 3×20 = 80. Boolean conditions can be converted to numeric masks using multiplication or double unary operators. Ranges must have equal dimensions; whole-column array calculations can be expensive. Compare the result with a regular calculated column and SUM, and use a readable formula if another analyst must maintain it."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "A zero total weight makes the weighted mean undefined. LET or LAMBDA may be unavailable on older Excel editions."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Defined names label inputs and reusable expressions; verify scope and references.",
+      "LET binds local names and returns its final expression.",
+      "LAMBDA defines a callable formula; test it directly before naming it.",
+      "SUMPRODUCT computes aligned products and can aggregate Boolean masks."
+    ],
+    "glossary": [
+      {
+        "term": "Defined name",
+        "definition": "Readable name for a range, constant or formula."
+      },
+      {
+        "term": "Parameter",
+        "definition": "Named input to a function."
+      },
+      {
+        "term": "Weight",
+        "definition": "Relative contribution to an aggregate."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Function syntax and version availability"
+      },
+      {
+        "id": "EXCEL-NAMES",
+        "topic": "Named ranges and reusable functions"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-tables-validation",
+    "track": "excel",
+    "module": "excel-11",
+    "title": "Excel tables, sorting, filtering and validation",
+    "level": "Intermediate",
+    "introduction": "A well-designed table turns a worksheet into a structured dataset with predictable field names and growing ranges. This chapter shows how to preserve row integrity, constrain inputs and use formatting as a visual signal.",
+    "prerequisites": [
+      "excel-references"
+    ],
+    "sections": [
+      {
+        "title": "Create and reference tables",
+        "notes": [
+          "Excel tables use named columns; [@Field] means this row."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Select a rectangular range with a single header row, use Insert > Table, confirm whether it has headers, and assign a meaningful table name in the table design controls. A structured reference such as Sales[Amount] refers to the data in an Amount column of table Sales. Inside a calculated column, [@Quantity] refers to the current row's Quantity field. Tables expand when data is added in supported ways and propagate calculated column formulas; check that the expanded table actually contains the intended new records."
+          },
+          {
+            "type": "table",
+            "title": "Common table operations",
+            "headers": [
+              "Action",
+              "Example or result"
+            ],
+            "rows": [
+              [
+                "Calculated column",
+                "=[@Quantity]*[@Price]"
+              ],
+              [
+                "Whole table amount",
+                "=SUM(Sales[Amount])"
+              ],
+              [
+                "Filtered visible total",
+                "=SUBTOTAL(109,Sales[Amount])"
+              ],
+              [
+                "Validation",
+                "Whole number 0 to 100"
+              ],
+              [
+                "Row highlight",
+                "=$C2<0"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sort and filter records",
+        "notes": [
+          "Sort whole records; filters hide rows; SUBTOTAL(109,range) sums visible values."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Sort changes the order of records; filter hides records not satisfying a selected condition without removing them. Always sort the entire table so a product code stays associated with its price. Multiple sort levels handle ties explicitly. A filter may conceal rows that SUM still includes, whereas SUBTOTAL with function number 109 sums visible rows while excluding filtered and manually hidden rows. A hidden record is not necessarily a deleted or invalid record."
+          }
+        ]
+      },
+      {
+        "title": "Data validation",
+        "notes": [
+          "Validation guides entry; independent checks are still necessary."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Select the input range and set a validation rule, for example a whole number between zero and one hundred or a list of permitted category codes. A stop-style alert can reject many invalid direct entries, but validation is not a guaranteed integrity constraint: copying/pasting or other operations may bypass it or replace the rule. Use separate formula checks for invalid values and a controlled source list rather than assuming every existing cell has been validated."
+          },
+          {
+            "type": "example",
+            "title": "Create a sales table",
+            "steps": [
+              "Enter headers Quantity, Price and Amount, then two rows 2,10 and 3,20.",
+              "Convert the range into a table named Sales; enter =[@Quantity]*[@Price] in Amount.",
+              "Calculated amounts are 20 and 60; total =SUM(Sales[Amount]) = 80.",
+              "Filter Quantity to 3; SUBTOTAL(109,Sales[Amount]) returns 60."
+            ],
+            "result": "Whole-table total 80; filtered visible total 60."
+          }
+        ]
+      },
+      {
+        "title": "Conditional formatting",
+        "notes": [
+          "Conditional formatting is visual, not a value transformation; audit rule references and ranges."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Conditional formatting changes appearance according to values or a logical formula. A color scale can indicate relative values, data bars show magnitude, and a formula rule can highlight records meeting a condition. For a row rule applied to A2:C20 using =$C2<0, the column C is fixed and the row number remains relative. Specify the intended range, order conflicting rules deliberately and avoid relying on color alone to communicate meaning."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "Do not sort a single selected column independently of its related fields."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Excel tables use named columns; [@Field] means this row.",
+      "Sort whole records; filters hide rows; SUBTOTAL(109,range) sums visible values.",
+      "Validation guides entry; independent checks are still necessary.",
+      "Conditional formatting is visual, not a value transformation; audit rule references and ranges."
+    ],
+    "glossary": [
+      {
+        "term": "Structured reference",
+        "definition": "Reference using a table and field name."
+      },
+      {
+        "term": "Filter",
+        "definition": "Condition controlling displayed records."
+      },
+      {
+        "term": "Validation",
+        "definition": "Rule constraining expected input."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-TABLES",
+        "topic": "Structured references"
+      },
+      {
+        "id": "EXCEL-CF",
+        "topic": "Conditional formatting"
+      },
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Function syntax and version availability"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-pivot-tables",
+    "track": "excel",
+    "module": "excel-12",
+    "title": "PivotTables, grouping, slicers and PivotCharts",
+    "level": "Intermediate",
+    "introduction": "PivotTables summarize records by categories without requiring a separate formula for every group. The reader will learn how to construct, interpret and reconcile a pivot, use interactive filters and handle refresh and aggregation subtleties.",
+    "prerequisites": [
+      "excel-tables-validation"
+    ],
+    "sections": [
+      {
+        "title": "Build the first pivot",
+        "notes": [
+          "Rows and Columns define groups; Values supplies aggregation; Filters limit the included records."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Begin with one header row, one transaction per source row, no merged cells and meaningful numeric fields. Convert the data to a table, select a cell and use Insert > PivotTable. Place categorical fields in Rows or Columns, numeric fields in Values and optional criteria in Filters. Inspect the aggregation setting: numeric fields commonly summarize by Sum, but text or mixed data can lead to Count. Changing a field's display format does not turn text into numbers."
+          },
+          {
+            "type": "table",
+            "title": "Example source table",
+            "headers": [
+              "Region",
+              "Month",
+              "Sales"
+            ],
+            "rows": [
+              [
+                "North",
+                "Jan",
+                "20"
+              ],
+              [
+                "South",
+                "Jan",
+                "35"
+              ],
+              [
+                "North",
+                "Feb",
+                "40"
+              ],
+              [
+                "South",
+                "Feb",
+                "15"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Grouping and calculations",
+        "notes": [
+          "Group meaningful dates or numeric bins; use source calculations or measures for accurate row-dependent results."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Date fields can often be grouped into months, quarters and years in a conventional PivotTable; grouping may fail if source dates are invalid or depending on data model source. Number grouping uses intervals such as 0–9, 10–19. Conventional PivotTable calculated fields use formulas based on other fields and can behave differently from row-level calculated columns, especially for multiplication or ratios. For a row-specific amount, calculate it in the source before aggregating, or use an appropriate Data Model measure."
+          }
+        ]
+      },
+      {
+        "title": "Interact and visualize",
+        "notes": [
+          "Slicers filter categories; timelines filter dates; PivotCharts reflect compatible pivot filters."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Slicers are visual category filters; timelines filter genuine date fields with a time-level control. Report connections can link supported slicers to compatible PivotTables sharing an appropriate source. A PivotChart visualizes its associated pivot summary and responds to relevant filters. Choose bar/column for categories and line for ordered time. Ensure the selected segment and filters are visible to the reader; otherwise a subtotal can be mistaken for the whole dataset."
+          },
+          {
+            "type": "example",
+            "title": "Create a region-by-month pivot",
+            "steps": [
+              "Rows = Region; Columns = Month; Values = Sum of Sales.",
+              "North: Jan 20, Feb 40, total 60. South: Jan 35, Feb 15, total 50.",
+              "January total 55; February total 55; compare 60+50 with raw total 110."
+            ],
+            "result": "Grand total = 110; every row and column total reconciles."
+          }
+        ]
+      },
+      {
+        "title": "Refresh and reconcile totals",
+        "notes": [
+          "Refresh after source updates; reconcile grand totals to the source under identical filter rules."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A pivot uses a cached source or model and may not immediately reflect source edits. Refresh after changes, verify that the range includes new rows and confirm the selected aggregation. Grand totals for averages and ratios may be recomputed across all underlying records rather than adding displayed subtotals. Compare a simple pivot sum with SUM or SUMIFS on the same selected dataset. Record the refresh date and exceptions for reliable reporting."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "A PivotTable count is not a distinct count. Check the aggregation and use a model distinct-count measure where appropriate."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Rows and Columns define groups; Values supplies aggregation; Filters limit the included records.",
+      "Group meaningful dates or numeric bins; use source calculations or measures for accurate row-dependent results.",
+      "Slicers filter categories; timelines filter dates; PivotCharts reflect compatible pivot filters.",
+      "Refresh after source updates; reconcile grand totals to the source under identical filter rules."
+    ],
+    "glossary": [
+      {
+        "term": "Pivot cache",
+        "definition": "Internal source representation used by a pivot."
+      },
+      {
+        "term": "Slicer",
+        "definition": "Interactive category filter."
+      },
+      {
+        "term": "Grand total",
+        "definition": "Aggregation over all included records."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-PIVOT",
+        "topic": "PivotTable and PivotChart behavior"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-data-cleaning",
+    "track": "excel",
+    "module": "excel-13",
+    "title": "Cleaning, validating and reconciling imported data",
+    "level": "Intermediate",
+    "introduction": "Data quality is the foundation of dependable spreadsheet analysis. Learn to define a record, identify incomplete or repeated keys, convert imported text correctly and reconcile every retained or rejected row.",
+    "prerequisites": [
+      "excel-text-functions",
+      "excel-tables-validation"
+    ],
+    "sections": [
+      {
+        "title": "Define the data contract",
+        "notes": [
+          "Define grain, types, mandatory fields and meaningful zeros before cleaning."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A dataset needs a grain: the meaning of one row, for example one order line rather than one order. Specify mandatory fields, valid types, permitted ranges and whether zero is meaningful. A blank amount might mean unknown; a zero might mean a genuinely free item. Use ISNUMBER, ISTEXT and ISBLANK to diagnose fields, but note that a formula returning empty text is not a physically blank cell. Account for that distinction when creating checks."
+          },
+          {
+            "type": "table",
+            "title": "Illustrative raw records",
+            "headers": [
+              "ID",
+              "Amount",
+              "Issue"
+            ],
+            "rows": [
+              [
+                "A01",
+                "20",
+                "None"
+              ],
+              [
+                "A02",
+                "30",
+                "None"
+              ],
+              [
+                "A02",
+                "30",
+                "Confirmed copied duplicate"
+              ],
+              [
+                "A03",
+                "blank",
+                "Missing amount"
+              ],
+              [
+                "A04",
+                "0",
+                "Valid zero"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Identify duplicate and missing keys",
+        "notes": [
+          "Test uniqueness against the intended grain; preserve raw data and exception records."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "For each identifier in A2:A100, COUNTIF($A$2:$A$100,A2) indicates how often the key occurs. If one order contains several line items, OrderID alone is not unique; a composite key such as OrderID plus LineNumber may be necessary. Use an explicit duplicate policy: confirm records are redundant before removal, preserve the raw extract and log rejected rows. Find missing keys separately because a blank key can recur across unrelated records."
+          }
+        ]
+      },
+      {
+        "title": "Import and normalize",
+        "notes": [
+          "Set types and locale deliberately; keep raw IDs and date text when parsing is uncertain."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When importing CSV or text, explicitly select delimiters, headers, encodings and column types. A CSV does not preserve formulas or workbook formatting, and source codes with leading zeros can be accidentally converted on opening. Use an import workflow or Power Query with text column types for these identifiers. Normalize spaces and category mappings with documented rules; parse numeric text using NUMBERVALUE when separators differ. Date text must be parsed according to the correct locale, not guessed from an ambiguous format."
+          },
+          {
+            "type": "example",
+            "title": "Reconcile a cleaned dataset",
+            "steps": [
+              "Raw rows = 5; raw numeric sum = 80.",
+              "Retain A01, A02 and A04: 20+30+0=50.",
+              "Reject the copied duplicate (30) and missing amount (no numeric value).",
+              "Accepted 3 + rejected 2 = 5; accepted numeric amount 50 + rejected numeric amount 30 = 80."
+            ],
+            "result": "The cleaned total is 50 with two documented exceptions."
+          }
+        ]
+      },
+      {
+        "title": "Quality controls and reconciliation",
+        "notes": [
+          "Accepted + rejected rows must equal raw rows; explain and reconcile adjustments."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Compare row counts and totals before and after transformation. If invalid records are excluded, retain a separate exception table with reason codes and amounts. Reconcile accepted plus rejected counts to the raw record count, and reconcile the monetary total only for raw values that were valid numbers. If a duplicate is confirmed, report its excluded amount explicitly. Add automated flags for future refreshes and do not silently fix unmatched categories by assigning a plausible value."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "Never remove duplicates based only on a repeated customer or order ID unless the intended row definition makes it unique."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Define grain, types, mandatory fields and meaningful zeros before cleaning.",
+      "Test uniqueness against the intended grain; preserve raw data and exception records.",
+      "Set types and locale deliberately; keep raw IDs and date text when parsing is uncertain.",
+      "Accepted + rejected rows must equal raw rows; explain and reconcile adjustments."
+    ],
+    "glossary": [
+      {
+        "term": "Grain",
+        "definition": "Meaning of one data row."
+      },
+      {
+        "term": "Exception",
+        "definition": "Record failing a documented quality rule."
+      },
+      {
+        "term": "Reconciliation",
+        "definition": "Independent comparison explaining all differences."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Worksheet function reference and version availability"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-charts-dashboards",
+    "track": "excel",
+    "module": "excel-14",
+    "title": "Charts, KPIs and trustworthy dashboards",
+    "level": "Intermediate",
+    "introduction": "A dashboard must help the reader understand a business or analytical question rather than decorate numbers. This chapter explains chart selection, metric definitions, visual layout and honest reporting using small reconciled examples.",
+    "prerequisites": [
+      "excel-pivot-tables",
+      "excel-data-cleaning"
+    ],
+    "sections": [
+      {
+        "title": "Select a visual by question",
+        "notes": [
+          "Bars compare groups; lines show time trends; scatter shows paired numerical relationships."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Use bars to compare category magnitudes, lines for ordered observations over time, scatterplots for the relationship between two numeric variables and histograms for distributions. Stacked bars compare additive parts of a meaningful total; a pie may work for a few nonnegative categories adding to one whole. Avoid three-dimensional effects that distort perceived values. Excel charts use source ranges or tables, so verify axis labels, series orientation and source updates whenever the data changes."
+          },
+          {
+            "type": "table",
+            "title": "Chart selection",
+            "headers": [
+              "Question",
+              "Suitable visual"
+            ],
+            "rows": [
+              [
+                "Regional totals",
+                "Bar or column"
+              ],
+              [
+                "Monthly sales",
+                "Line"
+              ],
+              [
+                "Price versus quantity",
+                "Scatter"
+              ],
+              [
+                "Distribution of delivery times",
+                "Histogram"
+              ],
+              [
+                "Product share of total",
+                "Stacked bar or a small pie"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Define each KPI",
+        "notes": [
+          "Every KPI needs numerator, denominator, inclusion rules, unit and period."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A key performance indicator is a measure with a precise definition, unit, time window and inclusion policy. Revenue and profit are not the same. Profit margin is profit divided by revenue, not the average of individual margins unless weighting is appropriate. Calculate values in a dedicated summary area, then connect the visuals to those values. Include labels that show whether figures are currency, percentage or count; document the reporting period and data freshness."
+          }
+        ]
+      },
+      {
+        "title": "Create a clear report layout",
+        "notes": [
+          "Design for the user's screen, readable labels and explicit filter context."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Place the most important summary at the top, a small set of aligned visuals underneath and details or filter context nearby. Excel is a worksheet canvas rather than an automatically responsive website, so test print areas, zoom levels and screen dimensions. Avoid merged cells in source tables, use clear names and avoid color as the only signal. Slicers, dropdowns or PivotTable filters can support focused exploration without displaying unnecessary controls."
+          },
+          {
+            "type": "example",
+            "title": "Calculate a dashboard total and margin",
+            "steps": [
+              "Product A: revenue 100, cost 60, profit 40. Product B: revenue 300, cost 240, profit 60.",
+              "Total revenue = 400; cost = 300; profit = 100.",
+              "Margin = 100/400 = 25%, not average of 40% and 20% (30%)."
+            ],
+            "result": "Dashboard: revenue 400, profit 100, overall margin 25%."
+          }
+        ]
+      },
+      {
+        "title": "Avoid misleading visual choices",
+        "notes": [
+          "Honest charts disclose scales, missing values, filters and relevant uncertainty."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A bar chart generally needs a zero baseline to preserve meaningful length comparisons; a line chart may use a restricted scale if the scale is clearly labelled and appropriate. Do not hide missing periods or treat them as zero without an explicit rule. Show sample size and uncertainty when measurements warrant it. Check that all charts use the intended filters and that totals agree. Use comparable denominators when charting percentages from groups with different sizes."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "Averages of percentages can be misleading when denominators differ; calculate the aggregate numerator divided by aggregate denominator."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Bars compare groups; lines show time trends; scatter shows paired numerical relationships.",
+      "Every KPI needs numerator, denominator, inclusion rules, unit and period.",
+      "Design for the user's screen, readable labels and explicit filter context.",
+      "Honest charts disclose scales, missing values, filters and relevant uncertainty."
+    ],
+    "glossary": [
+      {
+        "term": "KPI",
+        "definition": "Precisely defined key performance indicator."
+      },
+      {
+        "term": "Baseline",
+        "definition": "Reference level for an axis or comparison."
+      },
+      {
+        "term": "Filter context",
+        "definition": "Records included by selected reporting conditions."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-PIVOT",
+        "topic": "Chart and pivot integration"
+      },
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Worksheet function reference and version availability"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-statistics",
+    "track": "excel",
+    "module": "excel-15",
+    "title": "Descriptive statistics, distributions and regression",
+    "level": "Intermediate",
+    "introduction": "Statistical analysis helps describe variation and understand relationships in numerical observations. We distinguish sample from population calculations, examine distributions and explain what correlation and regression can and cannot establish.",
+    "prerequisites": [
+      "excel-core-functions",
+      "excel-charts-dashboards"
+    ],
+    "sections": [
+      {
+        "title": "Describe location and spread",
+        "notes": [
+          "Mean, median and percentile describe different summaries of location."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "AVERAGE gives the arithmetic mean, MEDIAN gives the middle value after sorting and MODE.SNGL returns a most frequent value when repetition exists. A few large observations can pull the mean away from the median. Range is MAX-MIN; quartiles and percentiles describe positions in the distribution. QUARTILE.INC and PERCENTILE.INC include endpoint percentiles under Excel's interpolation convention. Do not confuse a percentile rank with the percentage of a maximum possible score."
+          },
+          {
+            "type": "table",
+            "title": "Statistical functions",
+            "headers": [
+              "Formula or pattern",
+              "Interpretation"
+            ],
+            "rows": [
+              [
+                "=MEDIAN(2,4,6)",
+                "4"
+              ],
+              [
+                "=VAR.S(2,4,6)",
+                "4"
+              ],
+              [
+                "=STDEV.S(2,4,6)",
+                "2"
+              ],
+              [
+                "=VAR.P(2,4,6)",
+                "8/3"
+              ],
+              [
+                "=CORREL(x_range,y_range)",
+                "Pearson correlation"
+              ],
+              [
+                "=SLOPE(y_range,x_range)",
+                "Slope of fitted line"
+              ],
+              [
+                "=INTERCEPT(y_range,x_range)",
+                "Fitted intercept"
+              ],
+              [
+                "=FORECAST.LINEAR(new_x,y_range,x_range)",
+                "Linear prediction"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Population and sample variability",
+        "notes": [
+          "Use .P for a described population and .S for the usual sample estimator."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Variance averages squared deviations under a chosen denominator. VAR.P divides by n for a known population; VAR.S divides by n-1 for a sample variance. STDEV.P and STDEV.S take corresponding square roots and express spread in the original units. With values 2,4,6 the mean is 4 and squared deviations are 4,0,4. Population variance is 8/3 and sample variance is 8/2=4. Histograms group values into bins; a different bin width can alter the visible shape."
+          }
+        ]
+      },
+      {
+        "title": "Association and prediction",
+        "notes": [
+          "CORREL measures linear association; SLOPE and INTERCEPT define a fitted line."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "CORREL returns the Pearson correlation for aligned numerical observations, measuring linear association from -1 to 1 when both variables have positive variance. A value near zero does not rule out a nonlinear relationship, and a strong correlation does not imply causation. SLOPE and INTERCEPT estimate a simple least-squares line; FORECAST.LINEAR predicts y at a specified x using that fitted line. RSQ reports squared correlation for the two-variable linear relationship. Check outliers, residuals and plausible input domains."
+          },
+          {
+            "type": "example",
+            "title": "Fit a simple example",
+            "steps": [
+              "x values 1,2,3; y values 2,4,6.",
+              "Mean x=2 and mean y=4; sum of paired deviations=4, sum of squared x deviations=2.",
+              "Slope=4/2=2; intercept=4−2×2=0.",
+              "Predicted y at x=4 is 2×4+0."
+            ],
+            "result": "Prediction 8, correlation 1 for the three points; this does not prove the relationship holds outside the sample."
+          }
+        ]
+      },
+      {
+        "title": "Sampling and uncertainty",
+        "notes": [
+          "Standard error estimates sampling variability; interval claims require assumptions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A sample is a subset of a population. Random or otherwise well-designed sampling can reduce selection bias, whereas convenience observations may not represent the target population. Under suitable independent and approximately normal assumptions, a confidence interval for a mean can use sample standard deviation and a t critical value; CONFIDENCE.T(alpha,standard_dev,size) returns a margin under its documented conditions. With n=25 and sample SD=10, the standard error is 2; a 95% t multiplier near 2.064 yields approximately 4.13 as a margin. This interval is not a guarantee about each individual observation."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "Do not report a correlation for constant variables or assume a confidence interval is valid for biased or dependent observations."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Mean, median and percentile describe different summaries of location.",
+      "Use .P for a described population and .S for the usual sample estimator.",
+      "CORREL measures linear association; SLOPE and INTERCEPT define a fitted line.",
+      "Standard error estimates sampling variability; interval claims require assumptions."
+    ],
+    "glossary": [
+      {
+        "term": "Variance",
+        "definition": "Measure of squared deviations."
+      },
+      {
+        "term": "Correlation",
+        "definition": "Measure of association."
+      },
+      {
+        "term": "Standard error",
+        "definition": "Estimated variability of an estimator."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-STATS",
+        "topic": "Statistical functions"
+      },
+      {
+        "id": "EXCEL-FORECAST",
+        "topic": "Linear forecast behavior"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-financial-models",
+    "track": "excel",
+    "module": "excel-16",
+    "title": "Financial modelling, what-if analysis and forecasting",
+    "level": "Advanced",
+    "introduction": "This lesson teaches the mathematics and spreadsheet design behind time value of money, scenario tables, goal seeking, constrained optimization and simple forecasting. The examples are educational calculations using fictional values, not financial recommendations.",
+    "prerequisites": [
+      "excel-statistics",
+      "excel-advanced-formulas"
+    ],
+    "sections": [
+      {
+        "title": "Time value of money",
+        "notes": [
+          "Match rate to period; respect cash-flow signs; NPV usually starts discounting at period one."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "With principal P, periodic rate r and n equal periods, future value under compounding without payments is P(1+r)^n. Present value reverses the compounding. Excel FV(rate,nper,pmt,[pv],[type]) and PV(rate,nper,pmt,[fv],[type]) use cash-flow signs: a payment out and receipt in normally have opposite signs. PMT computes a constant payment under constant rate and equal-period assumptions. Use consistent units: a stated annual nominal rate divided by twelve is a monthly rate only under that stated convention. NPV discounts future evenly spaced period-end cash flows; include an initial time-zero cash flow separately. XNPV handles dated cash flows under its own conventions."
+          },
+          {
+            "type": "table",
+            "title": "Model formulas",
+            "headers": [
+              "Pattern",
+              "Illustrative result"
+            ],
+            "rows": [
+              [
+                "=FV(5%,2,0,-1000)",
+                "1102.50"
+              ],
+              [
+                "=PV(5%,2,0,-1102.5)",
+                "1000"
+              ],
+              [
+                "=PMT(0%,10,-1000)",
+                "100"
+              ],
+              [
+                "=-100+NPV(10%,110)",
+                "0"
+              ],
+              [
+                "=FORECAST.LINEAR(4,{2;4;6},{1;2;3})",
+                "8"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Goal Seek and Solver",
+        "notes": [
+          "Goal Seek adjusts one input for a target; Solver optimizes under explicit constraints."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Goal Seek finds an input cell value that makes one formula cell reach a specified target. Set a formula such as Profit=Quantity×(Price−UnitCost)−FixedCost; choose the target profit and the single changing quantity cell. Solver is a separate add-in for optimizing a formula subject to constraints on decision variables. For linear problems use a suitable linear method; nonlinear or integer models need corresponding methods and settings. Solver availability and menus differ by platform. An optimization result is only as trustworthy as the objective, bounds and constraints provided."
+          }
+        ]
+      },
+      {
+        "title": "Scenario and sensitivity analysis",
+        "notes": [
+          "Scenario analysis changes assumptions; sensitivity analysis maps outputs as inputs vary."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Keep assumptions in designated cells and calculate outcomes with stable formulas. A scenario compares coordinated sets of assumptions; sensitivity analysis varies one or more inputs to see how results respond. Excel What-If Data Tables can evaluate a formula over one or two input variables in supported desktop editions. A manual scenario table works in any spreadsheet: create rows for quantities and columns for prices, with a consistent fixed cost and unit cost. Label assumptions, units and base case; do not change the historical input data to manufacture a favourable result."
+          },
+          {
+            "type": "example",
+            "title": "Break-even and goal seeking",
+            "steps": [
+              "Price=20, unit cost=12, fixed cost=400; contribution per unit=8.",
+              "Set target profit 0 in Profit=8×Quantity−400.",
+              "0=8Q−400, hence Q=50. At Q=60, profit=80."
+            ],
+            "result": "Break-even quantity 50; 60 units yield profit 80."
+          }
+        ]
+      },
+      {
+        "title": "Forecasting and limits",
+        "notes": [
+          "Validate forecasts on later data and state the assumptions and uncertainty."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A basic linear forecast uses paired historical times and observations to fit a straight line. Use FORECAST.LINEAR(x,known_y,known_x) for a new x when its assumptions are reasonable. A moving average smooths recent observations but introduces delay; seasonal models require adequate repeated seasonal history. Evaluate forecasts on later held-out periods rather than the data used to fit the model. Forecasts are estimates, not guaranteed future outcomes; do not extrapolate a trend indefinitely or treat future unknowns as measured values."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "Do not assume constant rates, prices or demand in real-world forecasts. These examples are mathematical illustrations, not investment advice."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Match rate to period; respect cash-flow signs; NPV usually starts discounting at period one.",
+      "Goal Seek adjusts one input for a target; Solver optimizes under explicit constraints.",
+      "Scenario analysis changes assumptions; sensitivity analysis maps outputs as inputs vary.",
+      "Validate forecasts on later data and state the assumptions and uncertainty."
+    ],
+    "glossary": [
+      {
+        "term": "Present value",
+        "definition": "Current equivalent of a future amount under a discount rate."
+      },
+      {
+        "term": "Decision variable",
+        "definition": "Input selected by an optimization model."
+      },
+      {
+        "term": "Sensitivity",
+        "definition": "Change in outcome when an assumption changes."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Worksheet function reference and version availability"
+      },
+      {
+        "id": "EXCEL-SOLVER",
+        "topic": "Constrained optimization"
+      },
+      {
+        "id": "EXCEL-FORECAST",
+        "topic": "Forecast function"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-power-query",
+    "track": "excel",
+    "module": "excel-17",
+    "title": "Power Query: repeatable data preparation and M",
+    "level": "Advanced",
+    "introduction": "Power Query is a repeatable transformation layer between raw sources and a worksheet or data model. This chapter follows a small dataset through connection, type conversion, filtering, joins, unpivoting, parameterization and controlled refresh.",
+    "prerequisites": [
+      "excel-data-cleaning"
+    ],
+    "sections": [
+      {
+        "title": "Connect and shape a source",
+        "notes": [
+          "Connect → inspect → type → clean → load; retain the raw source and exception trail."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Use an available Get Data or From Table/Range connector to open a tabular source in Power Query Editor. A query stores transformation instructions rather than requiring manual edits to each imported file. Inspect Applied Steps, rename columns deliberately, assign types with the correct locale and filter invalid records into a documented exception workflow. A null represents missing data in M and is distinct from numeric zero or empty text. Converting text to numbers can produce error values; inspect those errors rather than automatically discarding them."
+          },
+          {
+            "type": "table",
+            "title": "Query operations",
+            "headers": [
+              "Operation",
+              "Effect"
+            ],
+            "rows": [
+              [
+                "Filter",
+                "Select qualifying rows"
+              ],
+              [
+                "Append",
+                "Stack tables by field names"
+              ],
+              [
+                "Left merge",
+                "Keep first-table rows and attach matching data"
+              ],
+              [
+                "Unpivot",
+                "Convert selected columns into attributes and values"
+              ],
+              [
+                "Pivot",
+                "Convert category values into columns"
+              ],
+              [
+                "Close & Load",
+                "Load the configured query output"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Combine datasets safely",
+        "notes": [
+          "Append stacks records; merge matches keys; inspect unmatched and multi-match records."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Append stacks rows, aligning fields by column name, not their position. A missing field in one input becomes null for that input's rows. Merge matches keys across two tables with a chosen join kind: left outer preserves rows from the first table, inner keeps matches, full outer keeps rows from both, and anti joins expose unmatched rows. Expanding multiple matching rows can multiply records, so verify right-side uniqueness when one result per source row is expected. Normalize key types and text before matching."
+          }
+        ]
+      },
+      {
+        "title": "Pivot, unpivot and M expressions",
+        "notes": [
+          "M let binds transformation steps; in selects the result. Unpivot makes wider data longer."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Unpivot turns selected columns such as Jan and Feb into attribute/value rows while retaining identifier fields. Pivot turns category values into column headings and may require an aggregation when several rows share the same key and category. In M, a let expression defines named steps and in returns the final value. For a query named SalesRaw, the expression let Source=SalesRaw, Typed=Table.TransformColumnTypes(Source,{{\"Qty\",Int64.Type},{\"Price\",type number}}), Added=Table.AddColumn(Typed,\"Amount\",each [Qty]*[Price],type number) in Added returns a table with an amount column. Names and field references are case-sensitive in M contexts."
+          },
+          {
+            "type": "example",
+            "title": "Unpivot monthly quantities",
+            "steps": [
+              "Source rows: Product A, Jan 2, Feb 3; Product B, Jan 4, Feb 1.",
+              "Keep Product and unpivot Jan/Feb.",
+              "Output A-Jan 2, A-Feb 3, B-Jan 4, B-Feb 1.",
+              "Original sum 2+3+4+1=10; new sum remains 10."
+            ],
+            "result": "Two wide rows become four long rows; total quantity remains 10."
+          },
+          {
+            "type": "code",
+            "language": "power-query-m",
+            "source": "let\n    Source = #table(\n        type table [Qty = number, Price = number],\n        {{2, 10}, {3, 20}}\n    ),\n    Added = Table.AddColumn(\n        Source, \"Amount\", each [Qty] * [Price], type number\n    )\nin\n    Added",
+            "output": "Qty | Price | Amount\n2   | 10    | 20\n3   | 20    | 60",
+            "explanation": "A self-contained M query constructs a two-row table, adds a numeric calculated column, and returns the table. The output total is 80. Paste into a new blank query's Advanced Editor in a compatible installation; this expected result was calculated independently, not executed in Power Query."
+          }
+        ]
+      },
+      {
+        "title": "Parameters, loading and refresh",
+        "notes": [
+          "Parameters make query inputs explicit; refresh reruns steps and requires verification."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A parameter stores a reusable input such as period start, folder path or threshold; it can be referenced by transformations. Set a compatible parameter type and document its default. Load to a worksheet, connection or supported Data Model according to the reporting need. Refresh reruns the query using accessible sources and credentials, which may fail after schemas, privacy settings, permissions or paths change. Inspect row counts, error rows, missing keys and totals after each refresh. Connector and authoring capabilities vary by platform; do not assume a desktop Excel workflow is available everywhere."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "A left join can still increase row count after expanding one-to-many matches. Validate join cardinality before using the output."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Connect → inspect → type → clean → load; retain the raw source and exception trail.",
+      "Append stacks records; merge matches keys; inspect unmatched and multi-match records.",
+      "M let binds transformation steps; in selects the result. Unpivot makes wider data longer.",
+      "Parameters make query inputs explicit; refresh reruns steps and requires verification."
+    ],
+    "glossary": [
+      {
+        "term": "Query",
+        "definition": "Named sequence of extraction and transformation operations."
+      },
+      {
+        "term": "Join",
+        "definition": "Match records according to key values."
+      },
+      {
+        "term": "Parameter",
+        "definition": "Reusable input to a query."
+      }
+    ],
+    "references": [
+      {
+        "id": "MS-EXCEL",
+        "topic": "Power Query and Power Pivot roles"
+      },
+      {
+        "id": "EXCEL-MERGE",
+        "topic": "Merge and append"
+      },
+      {
+        "id": "EXCEL-UNPIVOT",
+        "topic": "Unpivoting"
+      },
+      {
+        "id": "EXCEL-M",
+        "topic": "M formula language"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-power-pivot",
+    "track": "excel",
+    "module": "excel-18",
+    "title": "Power Pivot, the Data Model and DAX measures",
+    "level": "Advanced",
+    "introduction": "The Excel Data Model relates multiple tables without flattening them into a single worksheet. This lesson explains fact and dimension tables, relationship direction, cardinality, row context and introductory DAX measures for pivot analysis.",
+    "prerequisites": [
+      "excel-power-query",
+      "excel-lookups"
+    ],
+    "sections": [
+      {
+        "title": "Choose grain and relationships",
+        "notes": [
+          "Fact = events; dimension = descriptive keys; one-to-many relationships need unique lookup keys."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A fact table stores events or observations at a stated grain, such as one sales line. A dimension table stores descriptive attributes such as product code and category. A one-to-many relationship from the dimension's unique key to repeated fact keys allows a product selection to filter the related sales rows. Ensure matching data types and unique dimension keys; unmatched fact keys may appear in a blank grouping or otherwise need explicit quality handling. A star schema places fact tables at the center with descriptive dimensions around them."
+          },
+          {
+            "type": "table",
+            "title": "Sample dimensions and facts",
+            "headers": [
+              "Table",
+              "Fields and sample data"
+            ],
+            "rows": [
+              [
+                "Products",
+                "P1 Pen; P2 Book"
+              ],
+              [
+                "Sales line 1",
+                "P1, Qty 2, Price 10"
+              ],
+              [
+                "Sales line 2",
+                "P1, Qty 3, Price 10"
+              ],
+              [
+                "Sales line 3",
+                "P2, Qty 1, Price 25"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Load and inspect the model",
+        "notes": [
+          "Inspect model keys and relationships rather than assuming matching field names prove a valid join."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "In supported Excel editions, load a source table or Power Query output into the Data Model and create relationships using the available model or Power Pivot interface. Establish a separate Date dimension when time analysis requires consistent dates. Use the model's relationships rather than creating a duplicate fact row for each matched attribute. Power Pivot availability and capabilities vary by platform and edition. A conventional sheet can still use lookups or pre-aggregated data if a model is unavailable."
+          }
+        ]
+      },
+      {
+        "title": "Calculated columns and measures",
+        "notes": [
+          "Columns evaluate by row; measures respond to filter context; SUMX iterates an expression per row."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A calculated column computes a value for each model row and may be stored as part of the model; a measure evaluates an expression in the current filter context. In DAX, SUM(Sales[Amount]) aggregates a numeric column. SUMX(Sales,Sales[Qty]*Sales[Price]) iterates rows and sums the row-specific products. DIVIDE([Profit],[Revenue]) returns a ratio with controlled zero-denominator behavior. In a PivotTable, changing category or date filters changes measure results rather than permanently changing the fact data."
+          },
+          {
+            "type": "example",
+            "title": "Build and verify a sales measure",
+            "steps": [
+              "Create a Products[ProductID] one-to-many Sales[ProductID] relationship.",
+              "Define Revenue := SUMX(Sales,Sales[Qty]*Sales[Price]) (measure name and formula syntax vary by editor).",
+              "Pen rows total 20+30=50; Book row total 25.",
+              "A PivotTable by product category returns 50 and 25."
+            ],
+            "result": "Revenue grand total is 75; each category matches the source."
+          }
+        ]
+      },
+      {
+        "title": "Verify total behavior",
+        "notes": [
+          "Validate each filter context and grand total independently."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A measure can return a ratio or distinct count whose grand total must be computed across all included rows rather than summing subtotals. CALCULATE can evaluate an expression under modified filters, but it deserves careful testing before altering existing context. Keep measure names clear, document data sources and compare model results to independently calculated totals under the same filters. Avoid bidirectional or complex relationship paths unless their filter effects are understood and supported by the chosen model."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "A many-to-many match is not automatically a correct replacement for a unique dimension key. Investigate duplicates and grain first."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Fact = events; dimension = descriptive keys; one-to-many relationships need unique lookup keys.",
+      "Inspect model keys and relationships rather than assuming matching field names prove a valid join.",
+      "Columns evaluate by row; measures respond to filter context; SUMX iterates an expression per row.",
+      "Validate each filter context and grand total independently."
+    ],
+    "glossary": [
+      {
+        "term": "Fact table",
+        "definition": "Table storing measurable events."
+      },
+      {
+        "term": "Dimension",
+        "definition": "Table storing descriptive attributes."
+      },
+      {
+        "term": "Filter context",
+        "definition": "Filters affecting measure evaluation."
+      }
+    ],
+    "references": [
+      {
+        "id": "MS-EXCEL",
+        "topic": "Data Model and Power Pivot"
+      },
+      {
+        "id": "EXCEL-DAX",
+        "topic": "DAX measures"
+      },
+      {
+        "id": "PBI-STAR",
+        "topic": "Star schema principles"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-vba-automation",
+    "track": "excel",
+    "module": "excel-19",
+    "title": "Excel macros and VBA: objects, procedures and safe automation",
+    "level": "Advanced",
+    "introduction": "VBA automates desktop Excel through a programming model of workbooks, worksheets and ranges. This chapter provides annotated read-only and controlled-write examples, explains error handling and events, and emphasizes security before execution.",
+    "prerequisites": [
+      "excel-tables-validation",
+      "excel-advanced-formulas"
+    ],
+    "sections": [
+      {
+        "title": "Macro recorder and object model",
+        "notes": [
+          "Record to learn operations; prefer explicit workbook and range references."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A macro is a stored sequence of actions. On supported desktop Excel, the Developer tab can expose recording and the Visual Basic editor. Record a small repetitive operation and inspect the generated procedure; recorded code may depend on selections and active sheets, so replace ambiguous references with explicit workbook, worksheet and range objects. VBA code normally requires a macro-capable format such as .xlsm; saving as .xlsx does not preserve embedded VBA. Keep a copy of data before automating writes."
+          },
+          {
+            "type": "table",
+            "title": "VBA essentials",
+            "headers": [
+              "Construct",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "Option Explicit",
+                "Require declarations"
+              ],
+              [
+                "Dim total As Double",
+                "Numeric accumulator"
+              ],
+              [
+                "For i = 2 To 4",
+                "Loop over three rows"
+              ],
+              [
+                "If IsNumeric(v) Then",
+                "Conditional test"
+              ],
+              [
+                "Range(\"B2:B4\").Value",
+                "Qualified range values when preceded by worksheet"
+              ],
+              [
+                "On Error GoTo Failed",
+                "Handle run-time failure"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Variables, decisions and loops",
+        "notes": [
+          "Declare variables, use clear conditions, and qualify workbook/worksheet/range objects."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A Sub performs an action, while a Function returns a value. Option Explicit requires variable declarations and helps detect misspelled names. Dim declares variables; Long is appropriate for ordinary row indexes, Double for floating-point calculations and String for text. If...Then...Else selects branches, and For...Next repeats actions with a defined loop variable. Workbook and worksheet objects give context to the range. A qualified expression such as ThisWorkbook.Worksheets(\"Data\").Range(\"B2\").Value refers to the workbook containing the code, not necessarily the active workbook."
+          }
+        ]
+      },
+      {
+        "title": "Error handling and events",
+        "notes": [
+          "Handle failures explicitly; event code must avoid recurrence and restore application state."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "On Error GoTo Handler transfers control to a labelled section when a runtime error occurs. Provide a normal Exit Sub before the handler to avoid accidentally running error code on success. Worksheet_Change can respond to direct edits of cells, not normal recalculation of their formulas. Event procedures can trigger other events when writing cells; conditionally disable events and guarantee restoration on both normal and error paths if such writes are necessary. Do not use broad On Error Resume Next to conceal an unknown failure."
+          },
+          {
+            "type": "example",
+            "title": "Trace an illustrative macro",
+            "steps": [
+              "Assume a worksheet Data with numeric B2:B4 values 10,20,30.",
+              "Inside Sub ReportTotal, declare ws As Worksheet; Set ws = ThisWorkbook.Worksheets(\"Data\").",
+              "Read ws.Range(\"B2:B4\") using WorksheetFunction.Sum, then Debug.Print the result; this example writes no cells.",
+              "The loop-equivalent total is 10+20+30."
+            ],
+            "result": "Expected Immediate Window output: 60; no data cells are changed."
+          },
+          {
+            "type": "code",
+            "language": "vba",
+            "source": "Option Explicit\n\nPublic Sub ReportTotal()\n    On Error GoTo Failed\n    Dim ws As Worksheet\n    Dim total As Double\n    Set ws = ThisWorkbook.Worksheets(\"Data\")\n    total = Application.WorksheetFunction.Sum(ws.Range(\"B2:B4\"))\n    Debug.Print total\n    Exit Sub\nFailed:\n    Debug.Print \"Unable to calculate: \" & Err.Description\nEnd Sub",
+            "output": "60",
+            "explanation": "In a workbook with a Data worksheet and numeric B2:B4 values 10, 20, 30, the procedure reads only that range, uses Excel's SUM behavior and prints the result. It catches runtime errors and reports them. It does not validate blanks or text as record errors; that would require a separate validation policy. Expected output is independently calculated, not VBA-runtime tested."
+          }
+        ]
+      },
+      {
+        "title": "Safety and maintainability",
+        "notes": [
+          "Keep macro policy intact; review and test on a copy; document paths, input and outputs."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Macros can modify files and data, so run only trusted code under appropriate policy; do not enable all macros indiscriminately. Read the source, verify inputs, work on a copy, limit the ranges modified and use explicit error messages. VBA is desktop-oriented and not executed by Excel for the web. Deployment may be restricted by organization policy even on compatible desktop software. Annotate code with input requirements and expected output so changes can be tested before use."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "Do not run unknown macros or bypass enterprise trust policy. The example is explained and not executed in a desktop VBA runtime."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Record to learn operations; prefer explicit workbook and range references.",
+      "Declare variables, use clear conditions, and qualify workbook/worksheet/range objects.",
+      "Handle failures explicitly; event code must avoid recurrence and restore application state.",
+      "Keep macro policy intact; review and test on a copy; document paths, input and outputs."
+    ],
+    "glossary": [
+      {
+        "term": "Macro",
+        "definition": "Recorded or authored automation procedure."
+      },
+      {
+        "term": "Object",
+        "definition": "Programmatic representation of a workbook element."
+      },
+      {
+        "term": "Event",
+        "definition": "Notification that invokes an associated procedure."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-VBA",
+        "topic": "Worksheet change event behavior"
+      },
+      {
+        "id": "EXCEL-SCRIPT-VBA",
+        "topic": "VBA versus Office Scripts"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-office-scripts",
+    "track": "excel",
+    "module": "excel-20",
+    "title": "Office Scripts and version-aware workbook automation",
+    "level": "Advanced",
+    "introduction": "Office Scripts automates supported Excel environments using TypeScript and an Excel workbook object model. Learn the script entry point, range access, controlled transformations, error handling and the boundaries between Scripts and VBA.",
+    "prerequisites": [
+      "excel-vba-automation"
+    ],
+    "sections": [
+      {
+        "title": "Execution environment",
+        "notes": [
+          "Office Scripts uses TypeScript and main(workbook: ExcelScript.Workbook); eligibility varies."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A script begins with a main function whose first argument is an ExcelScript.Workbook. The host calls main with the workbook; it is not automatically a standalone browser JavaScript program. Scripts can be authored or recorded in supported Excel interfaces and may integrate with Power Automate when allowed. Availability depends on account, license, organization settings, supported app version and platform. Mobile Excel does not provide the same script-authoring environment. Always review the exact operations before running them on data."
+          },
+          {
+            "type": "table",
+            "title": "TypeScript workbook operations",
+            "headers": [
+              "Expression",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "workbook.getWorksheet(\"Data\")",
+                "Look up named worksheet"
+              ],
+              [
+                "sheet.getRange(\"B2:B4\")",
+                "Select explicit range"
+              ],
+              [
+                "range.getValues()",
+                "Read values as 2D array"
+              ],
+              [
+                "range.setValues([[60]])",
+                "Write one-cell rectangular array when destination is 1×1"
+              ],
+              [
+                "typeof v === \"number\"",
+                "Check numeric type"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Workbook objects and ranges",
+        "notes": [
+          "Read arrays in batches; validate expected sheet, range, types and shape before writes."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Use workbook.getWorksheet(\"Data\") to identify a named worksheet and verify it exists before proceeding. getRange(\"B2:B4\").getValues() returns a two-dimensional array, one entry per cell. A script can loop through values or use array operations and write a rectangular shape with setValues. Batch reads and writes rather than repeatedly calling APIs inside loops. Use explicit range addresses or validated table references and check array dimensions before writing; avoid overwriting source values where an output sheet will serve."
+          }
+        ]
+      },
+      {
+        "title": "Handle errors and protect data",
+        "notes": [
+          "Fail clearly, avoid partial writes, and design repeated execution deliberately."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Use TypeScript type checks, such as typeof v === \"number\", rather than converting every value into a number. A blank, nonnumeric entry or formula error may need an exception record. Throw a clear error when expected workbook structure is absent and use try/catch when you can handle a failure meaningfully. For automated flows, explicitly define retry behavior and whether a repeated run should replace output or append it. An idempotent script produces the same resulting state for the same input rather than duplicating results."
+          },
+          {
+            "type": "example",
+            "title": "Trace a script that sums values",
+            "steps": [
+              "Read B2:B4 as [[10],[20],[30]].",
+              "Check each row's first element is a number, sum to 60.",
+              "Return or log 60; if a nonnumeric value occurs, throw an explanatory error before writing.",
+              "An optional output cell could receive [[60]] after checks."
+            ],
+            "result": "Expected numeric total 60."
+          },
+          {
+            "type": "code",
+            "language": "typescript",
+            "source": "function main(workbook: ExcelScript.Workbook): number {\n  const sheet = workbook.getWorksheet(\"Data\");\n  if (!sheet) throw new Error(\"Missing Data worksheet\");\n  const rows = sheet.getRange(\"B2:B4\").getValues();\n  let total = 0;\n  for (const row of rows) {\n    const value = row[0];\n    if (typeof value !== \"number\" || !Number.isFinite(value)) {\n      throw new Error(\"Expected a number in B2:B4\");\n    }\n    total += value;\n  }\n  console.log(total);\n  return total;\n}",
+            "output": "60",
+            "explanation": "The script reads a fixed range, checks each cell for a finite numeric value, accumulates and returns the sum. It writes no workbook cells. With 10, 20, 30, its expected result is 60; the actual Office Scripts host has not been run."
+          }
+        ]
+      },
+      {
+        "title": "Compare Scripts with VBA",
+        "notes": [
+          "VBA and Office Scripts use different languages, APIs, execution models and platform requirements."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "VBA uses desktop-oriented VBA syntax and macro procedures, can respond to workbook events and integrates with desktop object capabilities. Office Scripts uses its own TypeScript API and is designed for supported connected workbook workflows; it is not a direct VBA replacement. An existing VBA procedure cannot be executed merely by pasting it into the Office Scripts editor. Check licensing and administrator controls, and keep the manual spreadsheet calculation visible so the learner does not need the automation service to follow the result."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "Do not assume office automation is available on every license or mobile device. These scripts are not executed by this learning platform."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Office Scripts uses TypeScript and main(workbook: ExcelScript.Workbook); eligibility varies.",
+      "Read arrays in batches; validate expected sheet, range, types and shape before writes.",
+      "Fail clearly, avoid partial writes, and design repeated execution deliberately.",
+      "VBA and Office Scripts use different languages, APIs, execution models and platform requirements."
+    ],
+    "glossary": [
+      {
+        "term": "TypeScript",
+        "definition": "Typed extension of JavaScript."
+      },
+      {
+        "term": "Idempotence",
+        "definition": "Repeated execution yields the same state for the same input."
+      },
+      {
+        "term": "Host API",
+        "definition": "Operations provided by the workbook environment."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-SCRIPT",
+        "topic": "Office Scripts fundamentals"
+      },
+      {
+        "id": "EXCEL-SCRIPT-LIMITS",
+        "topic": "Supported platforms and requirements"
+      },
+      {
+        "id": "EXCEL-SCRIPT-VBA",
+        "topic": "Automation differences"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-workbook-engineering",
+    "track": "excel",
+    "module": "excel-21",
+    "title": "Professional workbook architecture, performance and protection",
+    "level": "Advanced",
+    "introduction": "An advanced workbook must be understandable, reproducible and resilient to changes in its data. Build habits for modular design, efficient calculation, integrity checks, safe protection settings and accessible presentation.",
+    "prerequisites": [
+      "excel-power-pivot",
+      "excel-office-scripts"
+    ],
+    "sections": [
+      {
+        "title": "Separate responsibilities",
+        "notes": [
+          "Separate raw data, assumptions, transformations and output; document ownership and refresh procedure."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A reliable workbook distinguishes raw input, controlled assumptions, transformation, calculations and report outputs. Use tables with stable names for data and clearly named settings for assumptions. Avoid using a visually formatted report as the source of truth. Include a README sheet with purpose, owner, sample data definitions, refresh procedure, version requirements and change log. Keep external connections documented with appropriate access control; never embed unnecessary credentials or sensitive information in shared files."
+          },
+          {
+            "type": "table",
+            "title": "Workbook architecture",
+            "headers": [
+              "Sheet",
+              "Responsibility"
+            ],
+            "rows": [
+              [
+                "ReadMe",
+                "Definitions, version and instructions"
+              ],
+              [
+                "Raw",
+                "Preserved input records"
+              ],
+              [
+                "Settings",
+                "Assumptions and thresholds"
+              ],
+              [
+                "Clean",
+                "Validated transformations"
+              ],
+              [
+                "Model",
+                "Formulas and measures"
+              ],
+              [
+                "Report",
+                "Charts and summaries"
+              ],
+              [
+                "Checks",
+                "Reconciliation and exceptions"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Reduce calculation cost",
+        "notes": [
+          "Reduce redundant work, use bounded ranges where appropriate, and confirm calculation mode."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Excel tracks dependencies among formula cells and can recalculate affected expressions. Volatile functions such as NOW and some reference-generating functions can increase recalculation work. Avoid repeatedly performing large range scans in formulas when a helper column, efficient lookup, LET or model aggregation would suffice. Whole-column references are convenient but may be costly in large array operations. Use manual calculation mode only deliberately; stale results can mislead users. Measure performance with realistic data instead of promising a fixed speed improvement."
+          }
+        ]
+      },
+      {
+        "title": "Verify data and logic",
+        "notes": [
+          "Reconcile multiple paths and document assumptions, exceptions and changes."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Use independent totals, uniqueness checks, range checks and sample row calculations. Maintain an exception view rather than deleting unexpected data silently. In a model with quantity and price, compare SUMPRODUCT against the sum of row amounts and reconcile both to a pivot result. Define named input cells, check circular references and document any intentional iterative calculation with test cases. Save a validated copy before structural changes and use version history or a controlled change log to track corrections."
+          },
+          {
+            "type": "example",
+            "title": "Audit a small report",
+            "steps": [
+              "Raw transactions have quantities 2,3 and prices 10,20.",
+              "Model calculates 20 and 60; sum=80.",
+              "Independent SUMPRODUCT gives 80; a pivot filtered to both transactions reports 80.",
+              "Checks compare report total and independent total: 80−80=0."
+            ],
+            "result": "All three totals reconcile; document the date, source and filter conditions."
+          }
+        ]
+      },
+      {
+        "title": "Protection and accessibility",
+        "notes": [
+          "Worksheet protection is editing control, not a confidentiality guarantee; use accessible labels."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Worksheet protection prevents many ordinary editing operations and workbook structure protection can restrict adding or deleting sheets, but neither should be treated as confidentiality protection. Use appropriate access permissions or file encryption where sensitive data must be protected, and avoid distributing unnecessary personal data. Make output readable with meaningful headings, sufficient contrast, textual status indicators and accessible chart labels. Check keyboard navigation, zoom, print/export and language requirements. Protect only intended calculation cells and leave approved input cells editable."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "A hidden sheet or password-protected worksheet is not a secure method for distributing confidential source records."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Separate raw data, assumptions, transformations and output; document ownership and refresh procedure.",
+      "Reduce redundant work, use bounded ranges where appropriate, and confirm calculation mode.",
+      "Reconcile multiple paths and document assumptions, exceptions and changes.",
+      "Worksheet protection is editing control, not a confidentiality guarantee; use accessible labels."
+    ],
+    "glossary": [
+      {
+        "term": "Dependency",
+        "definition": "A formula's reliance on referenced inputs."
+      },
+      {
+        "term": "Reconciliation",
+        "definition": "Verification that independent figures agree."
+      },
+      {
+        "term": "Access control",
+        "definition": "Permissions determining who can access data."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-PROTECT",
+        "topic": "Protection and security distinctions"
+      },
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Worksheet function reference and version availability"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-complete-case-studies",
+    "track": "excel",
+    "module": "excel-22",
+    "title": "Three complete Excel case studies with reconciled outputs",
+    "level": "Advanced",
+    "introduction": "These self-contained examples connect formula foundations, conditional aggregation, forecasting assumptions and refreshable data modelling. Each case supplies original sample data, the exact calculation, expected result and an independent check.",
+    "prerequisites": [
+      "excel-workbook-engineering",
+      "excel-financial-models"
+    ],
+    "sections": [
+      {
+        "title": "Case one: clean and summarize sales",
+        "notes": [
+          "Sales report: accepted total 100, rejected duplicate 20, raw numeric total 120."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Create a Raw sheet with four records: S1 North Pen Qty 2 Price 10; S2 South Book Qty 3 Price 20; S3 North Book Qty 1 Price 20; duplicate copy S3 North Book Qty 1 Price 20. Determine that the last row is a confirmed copied duplicate, not another transaction. Preserve it in Exceptions. In Clean, calculate Amount as Qty*Price for each accepted row, then use SUMIFS to aggregate North and South. North = 20+20=40 and South=60. Raw numeric amount is 120 and rejected copy amount is 20, so accepted total 100 reconciles."
+          },
+          {
+            "type": "table",
+            "title": "Scenario sensitivity table: profit",
+            "headers": [
+              "Quantity",
+              "Price 20",
+              "Price 25",
+              "Price 30"
+            ],
+            "rows": [
+              [
+                "10",
+                "-150",
+                "-100",
+                "-50"
+              ],
+              [
+                "20",
+                "-100",
+                "0",
+                "100"
+              ],
+              [
+                "30",
+                "-50",
+                "100",
+                "250"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Case two: a financial scenario model",
+        "notes": [
+          "Case model: base break-even 20 units; target profit 100 requires 30 units."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "In Settings, set selling price 25, variable cost 15 and fixed cost 200. Create the formula Profit=Quantity×(Price−Cost)−FixedCost. A scenario table with quantities 10,20,30 and prices 20,25,30 produces profits by substitution: at quantity 20, profits are -100,0,100 respectively. The base case, price 25 and quantity 20, breaks even. To evaluate target profit 100 under that base price and cost, solve 10×Quantity−200=100, yielding 30 units. Compare the spreadsheet formula to arithmetic and label all values fictional."
+          }
+        ]
+      },
+      {
+        "title": "Case three: a refreshable data model",
+        "notes": [
+          "Model revenue: Jan 50, Feb 90; Pen 50, Notebook 90; grand total 140."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Create Products with P1 Pen and P2 Notebook. Create January sales P1 Qty 2 Price 10 and P2 Qty 1 Price 30; February sales P1 Qty 3 Price 10 and P2 Qty 2 Price 30. Append the two transaction datasets with a Month field, confirm four rows, type quantities and prices, and create a relationship from unique product keys to fact product keys. Define Revenue with SUMX on quantity times price, or a worksheet calculated column and SUM. A pivot by Month returns January 50 and February 90; by product it returns Pen 50 and Notebook 90."
+          },
+          {
+            "type": "example",
+            "title": "Cross-check the complete model",
+            "steps": [
+              "Case 1: 120 raw −20 duplicate =100 accepted; North 40 + South 60 =100.",
+              "Case 2: 30×(25−15)−200=100 target profit.",
+              "Case 3: January 2×10+1×30=50; February 3×10+2×30=90.",
+              "Product revenue: P1=(2+3)×10=50 and P2=(1+2)×30=90."
+            ],
+            "result": "All case totals reconcile: 100, 100 target profit, and 140 revenue respectively."
+          }
+        ]
+      },
+      {
+        "title": "Operational controls for every case",
+        "notes": [
+          "Every case reconciles accepted, excluded and aggregate data; report assumptions and exceptions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Place the expected totals and actual results side by side in a Checks sheet. Record rejected rows, refresh status, source date, included categories and any scenario assumptions. If totals do not agree, inspect the source, data type, filter state, duplicate policy and formula references in that order. Do not hide errors with blanket zero replacements. Validate workbook portability and access before sharing; the learner can reproduce each numerical output manually from the tables and does not need a paid tool to understand the reasoning."
+          },
+          {
+            "type": "callout",
+            "title": "Important limitation or common mistake",
+            "text": "These datasets are simplified teaching examples, not a claim that a live workbook, external connector or licensed Excel add-in was executed."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Sales report: accepted total 100, rejected duplicate 20, raw numeric total 120.",
+      "Case model: base break-even 20 units; target profit 100 requires 30 units.",
+      "Model revenue: Jan 50, Feb 90; Pen 50, Notebook 90; grand total 140.",
+      "Every case reconciles accepted, excluded and aggregate data; report assumptions and exceptions."
+    ],
+    "glossary": [
+      {
+        "term": "Case study",
+        "definition": "Worked example connecting multiple concepts."
+      },
+      {
+        "term": "Base case",
+        "definition": "Reference combination of model assumptions."
+      },
+      {
+        "term": "Control total",
+        "definition": "Independently calculated figure used for reconciliation."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FUNCTIONS",
+        "topic": "Worksheet function reference and version availability"
+      },
+      {
+        "id": "EXCEL-MERGE",
+        "topic": "Append and merge behavior"
+      },
+      {
+        "id": "EXCEL-DAX",
+        "topic": "Model measures"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
   }
 ]
