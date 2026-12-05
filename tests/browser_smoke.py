@@ -66,6 +66,10 @@ def check_routes(browser, base, width, height, exhaustive=False):
     for track in TRACKS:
         expect_view(page, base, "#/course/" + track["id"], track["title"])
         expect(page.locator(".lesson-row")).to_have_count(sum(len(m["lessons"]) for m in track["modules"]))
+        page.locator(".course-cheat-toggle").click()
+        expect(page.locator(".course-cheat-entry")).to_have_count(sum(len(m["lessons"]) for m in track["modules"]))
+        assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth + 1"), "Cheat sheet overflow"
+        page.locator(".course-cheat-toggle").click()
     readings = LESSONS if exhaustive else [next(l for l in LESSONS if l["track"]==t["id"]) for t in TRACKS]
     for lesson in readings:
         expect_view(page, base, "#/read/" + lesson["id"], lesson["title"])
@@ -98,6 +102,19 @@ def check_interactions(browser, base):
     dialog.get_by_role("link",name="Course contents",exact=True).click()
     expect(page.locator("main h1")).to_have_text("Microsoft Excel")
     expect(dialog).not_to_be_visible()
+    page.locator(".course-cheat-toggle").click()
+    page.get_by_role("button",name="Copy cheat sheet",exact=True).click()
+    page.wait_for_function("() => document.querySelector('#copy-dialog').open || (document.querySelector('#notification').hidden === false && document.querySelector('#notification').textContent === 'Cheat sheet copied.')")
+    try:
+        cheat=page.evaluate("() => navigator.clipboard.readText()")
+    except Exception:
+        cheat=""
+    if "Microsoft Excel — Cheat sheet" not in cheat:
+        expect(page.get_by_role("dialog",name="Copy text")).to_be_visible()
+        cheat=page.locator("#copy-text").input_value()
+        page.get_by_role("button",name="Close copy text").click()
+    assert "Microsoft Excel — Cheat sheet" in cheat and "=SUM(B2:B5)" in cheat and "Three complete Excel case studies" in cheat
+    page.locator(".course-cheat-toggle").click()
     page.get_by_role("link",name="Relative, absolute and mixed cell references").click()
     expect(page.locator("main h1")).to_have_text(IDS["excel-references"]["title"])
     page.get_by_role("button",name="Notebook",exact=True).click()
