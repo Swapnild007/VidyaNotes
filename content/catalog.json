@@ -25,8 +25,14 @@
           "id": "ai-02",
           "title": "Mathematics from zero: arithmetic, algebra, functions, exponents, logarithms and graphs",
           "order": 2,
-          "status": "planned",
-          "lessons": []
+          "status": "drafted",
+          "lessons": [
+            "ai-number-foundations",
+            "ai-equations-functions",
+            "ai-exponents-logarithms",
+            "ai-coordinate-graphs"
+          ],
+          "label": "Mathematics from zero"
         },
         {
           "id": "ai-03",
