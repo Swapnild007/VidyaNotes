@@ -53,9 +53,9 @@ Lesson text, diagrams, examples, output, glossary, notebook summaries and refere
 
 Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. The repository workflow is already defined at `.github/workflows/verify-and-pages.yml`. No template or outside service is required.
 
-The workflow verifies manuscripts, source/runtime integrity, examples, a 14-point baseline, and browser functionality. Packaging and Pages deployment run only on main when all curriculum modules have been completed, reviewed against scope and explicitly published, and all lesson review evidence exists. `npm run release:check` intentionally exits nonzero for an incomplete collection. This prevents publishing a partial product simply because the frontend builds.
+The workflow verifies manuscripts, source/runtime integrity, examples, a 14-point baseline, and browser functionality. After all software and browser checks pass on main, GitHub Pages may serve a clearly labelled, non-indexed development preview for UI review. A complete academic release still requires all curriculum modules to be completed, reviewed against scope and explicitly published, with lesson review evidence. `npm run release:check` intentionally exits nonzero for an incomplete collection; the workflow runs this full-release check whenever the curriculum is marked ready. The preview is not a completed academic release.
 
-Expected project URL after the first approved deployment: `https://swapnild007.github.io/VidyaNotes/`.
+UI preview and eventual release URL after successful GitHub Pages deployment: `https://swapnild007.github.io/VidyaNotes/`.
 
 There is no Vercel configuration or backend requirement. Browsing, search, themes, personal notes and bookmarks are local. Offline reopening depends on successful caching and browser storage retention; there is no automatic cross-device sync. The backup controls work on local files.
 
