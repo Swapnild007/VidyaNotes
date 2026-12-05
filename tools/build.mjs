@@ -42,6 +42,8 @@ const indexPath=path.join(dist,'index.html');
 const indexHtml=(await fs.readFile(indexPath,'utf8')).replaceAll('./assets/app.js','./'+releaseDir+'/app.js').replaceAll('./assets/app.css','./'+releaseDir+'/app.css').replace('<head>','<head>\n  <meta name="vidyanotes-version" content="'+version+'">');
 const shellFile='release-'+version+'.html';
 await fs.writeFile(indexPath,indexHtml);
+// Stable recovery entry: legacy workers only intercepted root/index.html.
+await fs.writeFile(path.join(dist,'latest.html'),indexHtml);
 await fs.writeFile(path.join(dist,shellFile),indexHtml);
 await fs.writeFile(path.join(dist, '.nojekyll'), '');
 const staticFiles = [shellFile,'manifest.webmanifest','assets/logo.svg', ...assets.map(f=>releaseDir+'/'+f), releaseDir+'/content.js'];
@@ -49,6 +51,7 @@ const sw = `const VERSION = ${JSON.stringify(version)};
 const PREFIX = 'vidyanotes-v1-' + self.registration.scope;
 const CACHE = PREFIX + '-' + VERSION;
 const INDEX = new URL('index.html', self.registration.scope).href;
+const LATEST = new URL('latest.html', self.registration.scope).href;
 const SHELL = new URL(${JSON.stringify('release-'+version+'.html')},self.registration.scope).href;
 const ASSETS = ${JSON.stringify(staticFiles)};
 self.addEventListener('install', event => {
@@ -74,7 +77,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
   if (req.mode === 'navigate') {
-    if (url.pathname !== new URL(self.registration.scope).pathname && url.pathname !== new URL(INDEX).pathname) return;
+    if (url.pathname !== new URL(self.registration.scope).pathname && url.pathname !== new URL(INDEX).pathname && url.pathname !== new URL(LATEST).pathname) return;
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       // Online navigation checks the server. Keep the installed shell as an
