@@ -16,6 +16,7 @@ test('build is static and compatible with a GitHub Pages project subdirectory',a
   assert.ok(html.includes('href="./'+releaseDir+'/app.css"'));
   assert.ok(html.includes('name="vidyanotes-version" content="'+version+'"'));
   assert.equal(await read('release-'+version+'.html'),html);
+  assert.equal(await read('latest.html'),html);
   assert.match(html,/Content-Security-Policy/);
   assert.doesNotMatch(html,/(?:src|href)="https?:\/\//);
   await fs.access(path.join(dist,'.nojekyll'));
