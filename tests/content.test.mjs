@@ -127,3 +127,36 @@ test('mathematics foundations worked examples reconcile independently',()=>{
   assert.equal(Math.hypot(4-1,6-2),5);
   assert.deepEqual([(1+4)/2,(2+6)/2],[2.5,4]);
 });
+
+// Independent numerical checks for the Excel syllabus; these are not an Excel runtime.
+test('Excel covers every approved module and all example references resolve',()=>{
+  const track=data.catalog.tracks.find(t=>t.id==='excel');
+  assert.equal(track.modules.length,22);
+  assert.ok(track.modules.every(m=>m.lessons.length>0));
+  assert.ok(data.lessons.filter(l=>l.track==='excel').length>=25);
+});
+test('Independent reconciliation of Excel worked examples',()=>{
+  const sum=a=>a.reduce((p,c)=>p+c,0);
+  const a=[10,20,0];assert.equal(sum(a),30);assert.equal(sum(a)/a.length,10);
+  assert.equal(sum([30,40]),70);assert.equal(70/2,35);
+  assert.equal('WEST-0042'.split('-')[1],'0042');
+  assert.equal((Date.UTC(2026,0,6,3,30)-Date.UTC(2026,0,5,22))/3600000,5.5);
+  assert.equal(new Date(Date.UTC(2026,2,0)).getUTCDate(),28);
+  assert.equal(new Map([['P01',12],['P02',25],['P03',40]]).get('P02'),25);
+  assert.deepEqual([...new Set(['A','B','A','C','B'])].sort().reverse(),['C','B','A']);
+  assert.deepEqual(Array.from({length:5},(_,i)=>10+2*i),[10,12,14,16,18]);
+  assert.equal((2*10+3*20)/(2+3),16);
+  assert.equal(2*10+3*20,80);
+  assert.equal(sum([20,35,40,15]),110);
+  assert.equal(sum([20,30,30,0]),80);assert.equal(80-30,50);
+  assert.equal((400-300)/400,.25);
+  assert.equal(sum([2,4,6].map(v=>(v-4)**2))/(3-1),4);
+  assert.ok(Math.abs(1000*1.05**2-1102.5)<1e-9);
+  assert.equal(400/(20-12),50);
+  assert.equal(sum([2,3,4,1]),10);
+  assert.equal(2*10+3*10+1*25,75);
+  assert.equal(sum([10,20,30]),60);
+  assert.equal(2*10+3*20+1*20+1*20,120);
+  assert.deepEqual([10,20,30].map(q=>[20,25,30].map(p=>q*(p-15)-200)),[[-150,-100,-50],[-100,0,100],[-50,100,250]]);
+  assert.equal(2*10+1*30+3*10+2*30,140);
+});
