@@ -160,3 +160,25 @@ test('Independent reconciliation of Excel worked examples',()=>{
   assert.deepEqual([10,20,30].map(q=>[20,25,30].map(p=>q*(p-15)-200)),[[-150,-100,-50],[-100,0,100],[-50,100,250]]);
   assert.equal(2*10+1*30+3*10+2*30,140);
 });
+
+test('Excel detailed readings retain substantive explanatory depth',()=>{
+  const excel=data.lessons.filter(l=>l.track==='excel');
+  assert.ok(excel.length>=25);
+  for(const lesson of excel){
+    const prose=lesson.sections.flatMap(s=>s.blocks.filter(b=>b.type==='paragraph').map(b=>b.text)).join(' ');
+    assert.ok(prose.trim().split(/\s+/u).length>=500,lesson.id+' lacks explanatory depth');
+    assert.ok(lesson.sections.length>=7,lesson.id+' lacks sectional development');
+  }
+});
+test('expanded Excel figures reconcile independently',()=>{
+  assert.equal(3*10+2*40+4*15,170);assert.equal(3*10+3*40+4*15,210);
+  assert.equal(1234.5*2,2469);assert.equal(2*150+3*80,540);
+  assert.equal(5*40*.9*1.05,189);assert.ok(Math.abs(6*40*.9*1.05-226.8)<1e-9);
+  assert.deepEqual([2,4,6].map(q=>[10,15,20].map(p=>q*p)),[[20,30,40],[40,60,80],[60,90,120]]);
+  assert.equal((20+240)/10,26);assert.equal(120+90-70,140);
+  assert.equal(50+60+10+30,150);assert.equal(150+25,175);
+  assert.equal((2500-1900)/2500,.24);
+  const vals=[2,4,4,6,8,12];assert.equal(vals.reduce((a,b)=>a+b,0)/vals.length,6);assert.equal(vals.reduce((a,b)=>a+(b-6)**2,0)/5,12.8);
+  assert.equal((5*10+3*25)/8,15.625);assert.equal(65*8-400,120);
+  assert.deepEqual([40,50,60].map(q=>[18,20,22].map(p=>q*(p-12)-400)),[[-160,-80,0],[-100,0,100],[-40,80,200]]);
+});
