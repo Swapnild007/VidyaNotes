@@ -63,9 +63,9 @@ jobs:
         run: node tools/release-check.mjs --github-output >> "$GITHUB_OUTPUT"
 
   package:
-    name: Package verified complete library
+    name: Package verified reader (preview or full release)
     needs: verify
-    if: ${{ needs.verify.outputs.release_ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -79,10 +79,22 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Recheck publication conditions
+      - name: Recheck full-release conditions
+        if: ${{ needs.verify.outputs.release_ready == 'true' }}
         run: npm run release:check
       - name: Build publishable static library
         run: npm run build
+      - name: Mark incomplete curriculum as UI preview
+        if: ${{ needs.verify.outputs.release_ready != 'true' }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('dist/index.html')
+          h = p.read_text()
+          h = h.replace('<head>', '<head>\n  <meta name="robots" content="noindex, nofollow">')
+          h = h.replace('<body>', '<body>\n  <div role="status" class="notice">Development preview — UI review only. Full curriculum and academic review are in progress.</div>')
+          p.write_text(h)
+          PY
       - name: Configure existing GitHub Pages site
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Upload only built site files
@@ -91,9 +103,9 @@ jobs:
           path: dist
 
   deploy:
-    name: Publish on GitHub Pages
+    name: Deploy verified UI preview or complete release on GitHub Pages
     needs: [verify, package]
-    if: ${{ needs.verify.outputs.release_ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
