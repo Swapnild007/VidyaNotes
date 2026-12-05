@@ -893,3 +893,10 @@ These are optional, in-platform explanatory extensions of the canonical modules,
 ### Editorial and release evidence
 
 For each canonical module, record the chapter topics covered by specific lesson IDs in its scope review and identify any gaps. AI topic additions in this annexure (e.g. formal hypothesis tests, recommendation systems, speech/DSP, named learning frameworks, MCP tool discovery and production monitoring) are explicit obligations of the existing modules, not new, duplicate modules. No change to the existing publication gate: the reader remains unreleased until all required modules and manuscripts meet Sections 4–6. The planned phases and chapter topics do not imply that the lessons or application are complete.
+
+
+## 9. Course cheat sheets and evidence standard
+
+Every subject course must provide a local, copyable quick-reference cheat sheet derived from its authored chapters, with links back to full explanations and worked examples. It must grow with the actual content, distinguish current draft coverage from the full planned syllabus, and include syntax, formulas or other reusable patterns where appropriate. A cheat sheet supplements rather than replaces the textbook readings.
+
+Factual claims must be checked against primary academic or vendor sources at the relevant version. Each lesson must explain the prerequisite concepts internally. References are optional verification, not required reading. Numerical and executable examples must be independently checked; proprietary runtime behavior that has not actually been tested must be identified as such. No guarantee of infallibility or unlimited topical coverage is made; record uncertainty, exceptions, compatibility limits and corrections. A course is complete only against its defined scope after substantive editorial and technical review, not merely because every module has text.
