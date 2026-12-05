@@ -1,0 +1,5 @@
+# VidyaNotes engineering instructions
+
+Read CURRICULUM.md before implementation. Treat its six subject families and content acceptance requirements as mandatory. Build from zero. No quizzes, labs, gated lessons, mandatory accounts, occupation assumptions, paywalls, external learning dependencies, or placeholder content represented as completed.
+
+Deployment: GitHub Pages only, with GitHub Actions for build, test and publishing. No Vercel or other hosting, paid backend, mandatory API or cloud service. Use repository-relative assets, project base path `/VidyaNotes/`, and static-compatible routing. Verify mobile, offline cache, accessibility, search, copy and reader navigation. Keep all curriculum content and essential assets in the repository. Do not deploy or call the product complete until curriculum and engineering acceptance gates pass. No claims of university affiliation. Use original visuals and appropriately licensed icons, inspired by AllCSNotes without copying its proprietary interface.
