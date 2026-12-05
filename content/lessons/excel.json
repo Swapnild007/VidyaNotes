@@ -159,12 +159,232 @@
             "text": "Keep source data separate from analysis when that improves clarity. A small table could use a worksheet called Items and a summary sheet called Summary. Do not hide important assumptions in font colors or ambiguous abbreviations. Store explanatory labels where another reader can understand the dataset."
           }
         ]
+      },
+      {
+        "title": "Understanding the Excel workspace before entering data",
+        "notes": [
+          "The ribbon organizes commands; the formula bar shows underlying content; the name box identifies or navigates to a location."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Begin with a blank workbook in a supported Excel installation. The workbook is the file that you save; the visible sheet occupies a tab within that file. The ribbon groups commands around common tasks such as Home for editing and formatting, Insert for tables and charts, Data for import and transformation, Formulas for calculations and View for display controls. The exact controls vary between desktop, web and mobile. The sheet tab at the bottom identifies your current worksheet, and the scroll bars expose another part of the same grid without creating new rows."
+          },
+          {
+            "type": "paragraph",
+            "text": "When you select B3, the name box normally identifies B3 and the formula bar shows its actual entry. If B3 contains =2+3, the grid shows 5 while the formula bar shows =2+3. This distinction is fundamental: reading the displayed value is not enough to understand how the result was produced. Selecting a different cell changes the focus, not the stored contents of B3. Similarly, zooming changes the size of the display rather than the number of cells in the sheet."
+          },
+          {
+            "type": "table",
+            "title": "Workspace vocabulary",
+            "headers": [
+              "Area",
+              "Reason to use it"
+            ],
+            "rows": [
+              [
+                "Ribbon",
+                "Find commands by task"
+              ],
+              [
+                "Name box",
+                "Inspect or navigate to an address"
+              ],
+              [
+                "Formula bar",
+                "Read or edit actual value/formula"
+              ],
+              [
+                "Worksheet tabs",
+                "Switch between tables and reports"
+              ],
+              [
+                "Status bar",
+                "Inspect selected data or workbook status"
+              ],
+              [
+                "Grid",
+                "Enter or view the individual cell values"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Addresses, column labels and practical worksheet limits",
+        "notes": [
+          "Modern Excel worksheets have 1,048,576 rows and 16,384 columns, ending at XFD; available memory imposes practical limits."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A column label is not a number written in standard decimal notation. Excel continues Z with AA, AB and eventually AZ, BA. The first 26 columns use one letter; the next set uses two. You can refer to an entire row, such as 5:5, or an entire column, such as C:C. A workbook can contain multiple sheets, so a complete address can include a sheet name as well as a cell coordinate. For example Items!C3 points to C3 specifically on Items."
+          },
+          {
+            "type": "paragraph",
+            "text": "Modern worksheet limits are substantial but not an invitation to use the entire grid in every formula. A rectangular table with fifty thousand rows is not the same thing as a sheet that has one million rows available. The number of possible rows does not guarantee the computer can calculate or display equally complex formulas across all of them efficiently. Older .xls files have lower grid limits; use an appropriate file format and check the intended Excel version."
+          },
+          {
+            "type": "table",
+            "title": "Address examples",
+            "headers": [
+              "Notation",
+              "What it selects"
+            ],
+            "rows": [
+              [
+                "B3",
+                "One cell"
+              ],
+              [
+                "A2:A5",
+                "Four cells in a single column"
+              ],
+              [
+                "A1:C4",
+                "Twelve cells across three columns and four rows"
+              ],
+              [
+                "C:C",
+                "Entire column C"
+              ],
+              [
+                "5:5",
+                "Entire row five"
+              ],
+              [
+                "Items!C3",
+                "Cell C3 on Items"
+              ],
+              [
+                "'Monthly Sales'!D5",
+                "Cell D5 on a sheet name with a space"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A workbook from scratch: source, calculations and summary",
+        "notes": [
+          "Preserve one row per transaction and compute row amounts before summarizing."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Imagine a small stationery shop entering transactions. The order number is an identifier, the item is a category, quantity is a count and price is a currency amount per item. These columns have different meanings and must not be merged into one text description. The amount column represents a derived value rather than a separately typed estimate. The design should make the reader able to inspect the source record and verify the amount. Use descriptive worksheet names such as Transactions and Summary, rather than relying on color or position to indicate meaning."
+          },
+          {
+            "type": "paragraph",
+            "text": "A summary cell can aggregate a range from another worksheet without duplicating the source. In Summary!B2 enter =SUM(Transactions!E2:E4). The sheet reference specifies the origin of the values; the range restricts the records. When the source changes, normal automatic recalculation updates the total, provided the formula still includes the appropriate rows. This is a fixed-range illustration; later chapters introduce Excel Tables so growing data can be handled more reliably."
+          },
+          {
+            "type": "table",
+            "title": "Transactions worksheet A1:E4",
+            "headers": [
+              "Order ID",
+              "Item",
+              "Quantity",
+              "Price",
+              "Amount formula/result"
+            ],
+            "rows": [
+              [
+                "T001",
+                "Pen",
+                "3",
+                "10",
+                "=C2*D2 → 30"
+              ],
+              [
+                "T002",
+                "Book",
+                "2",
+                "40",
+                "=C3*D3 → 80"
+              ],
+              [
+                "T003",
+                "Folder",
+                "4",
+                "15",
+                "=C4*D4 → 60"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Trace the total from source to report",
+            "steps": [
+              "Each line amount is quantity times price: 3×10, 2×40, 4×15.",
+              "Expected amounts are 30,80,60.",
+              "Summary!B2 contains =SUM(Transactions!E2:E4).",
+              "Change the second quantity from 2 to 3; its amount becomes 120 and total becomes 210 under automatic calculation."
+            ],
+            "result": "Initial total = 170. After the change, total = 210."
+          }
+        ]
+      },
+      {
+        "title": "Save, export and recover the correct file",
+        "notes": [
+          "Save the editable original as an appropriate workbook file; export CSV only when a flat data exchange is intended."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "An .xlsx workbook stores worksheet structure, formulas, formatting and supported workbook features. An .xlsm workbook can also preserve VBA code. A CSV is a text representation of a single table, not a full Excel workbook: it cannot preserve multiple worksheets, workbook formulas as live Excel logic, charts or formatting. An exported CSV should therefore be treated as a data exchange output, not the only backup of a calculation model. .xlsb is a binary workbook format; compatibility or policy may affect which workbook format is appropriate."
+          },
+          {
+            "type": "paragraph",
+            "text": "Before experimenting with changes to important data, save a separate version or use version history when available. A meaningful filename can include the purpose and period, such as Stationery_2026_01.xlsx. Do not re-open an exported CSV and assume it is the original workbook with functioning formulas. Ensure the saved file is the one you intend to edit, particularly when there are downloaded copies and cloud-synced copies."
+          },
+          {
+            "type": "table",
+            "title": "Common formats",
+            "headers": [
+              "Extension",
+              "Appropriate use"
+            ],
+            "rows": [
+              [
+                ".xlsx",
+                "Ordinary Excel workbook"
+              ],
+              [
+                ".xlsm",
+                "Workbook containing VBA automation"
+              ],
+              [
+                ".xlsb",
+                "Binary workbook format"
+              ],
+              [
+                ".csv",
+                "Flat tabular text exchange"
+              ],
+              [
+                ".xltx",
+                "Workbook template without VBA"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Preserve the master",
+            "text": "Do not save a macro workbook as .xlsx if VBA must be retained. Do not use CSV as the sole backup for a multi-sheet workbook."
+          }
+        ]
       }
     ],
     "summary": [
       "A workbook is a spreadsheet document with one or more worksheets.",
       "A cell has a coordinate formed from its column and row, such as B3. A range identifies a group of cells.",
-      "For analysis, keep one observation per row and a named attribute per column."
+      "For analysis, keep one observation per row and a named attribute per column.",
+      "The ribbon organizes commands; the formula bar shows underlying content; the name box identifies or navigates to a location.",
+      "Modern Excel worksheets have 1,048,576 rows and 16,384 columns, ending at XFD; available memory imposes practical limits.",
+      "Preserve one row per transaction and compute row amounts before summarizing.",
+      "Save the editable original as an appropriate workbook file; export CSV only when a flat data exchange is intended."
     ],
     "glossary": [
       {
@@ -192,6 +412,14 @@
       {
         "id": "EXCEL-FORMULAS",
         "topic": "Cell-referenced calculations and formula structure"
+      },
+      {
+        "id": "EXCEL-LIMITS",
+        "topic": "Worksheet grid limits"
+      },
+      {
+        "id": "EXCEL-FILE-FORMATS",
+        "topic": "File formats and CSV export"
       }
     ],
     "review": {
@@ -357,12 +585,204 @@
             "text": "Before creating a report, verify the grain, range and types of the data. A result displayed with two decimal places may still have more precision underneath. For monetary models where explicit rounding is required, specify when and why rounding should occur rather than trusting appearance."
           }
         ]
+      },
+      {
+        "title": "Stored values, display and calculation behavior",
+        "notes": [
+          "Use ISNUMBER, ISTEXT and ISBLANK to confirm storage; alignment is only a hint."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A spreadsheet's display is a representation of the underlying value rather than the value itself. If you enter the number 120 and apply currency format, the worksheet may show ₹120.00 depending on locale, but multiplication still uses numeric 120. If you enter an identifier as text, such as 00120, its characters are preserved and it should not be included in arithmetic. Applying a Number format after a text value is stored may not convert it; inspect with ISNUMBER and explicitly parse genuine numeric data."
+          },
+          {
+            "type": "paragraph",
+            "text": "The default alignment of numeric cells often differs from text cells, but a custom alignment overrides that clue. A formula such as =ISNUMBER(A2) provides a direct check. ISBLANK tests whether the cell is actually empty; a formula =\"\" returns zero-length text and is not a physically empty cell. This difference affects COUNTA, validation and later formulas that count records. Excel error values are another category rather than ordinary text messages."
+          },
+          {
+            "type": "table",
+            "title": "Type tests with specific entries",
+            "headers": [
+              "Entry in A2",
+              "Formula",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "120 (number)",
+                "=ISNUMBER(A2)",
+                "TRUE"
+              ],
+              [
+                "'00120 (text)",
+                "=ISTEXT(A2)",
+                "TRUE"
+              ],
+              [
+                "Empty untouched cell",
+                "=ISBLANK(A2)",
+                "TRUE"
+              ],
+              [
+                "Formula =\"\"",
+                "=ISBLANK(A2)",
+                "FALSE"
+              ],
+              [
+                "=1/0",
+                "=ISERROR(A2)",
+                "TRUE"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Number format codes and representation",
+        "notes": [
+          "0 requires a digit; # displays an optional digit; percent displays a fraction as a percentage."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Number formats can have placeholders and literal symbols. For example 0.00 displays two decimal positions; 00000 displays a positive integer with at least five digits; #,##0 uses grouping separators under an appropriate locale. A format can have separate sections for positive, negative, zero and text values. For example 0.0;[Red](0.0);0.0 specifies a red parenthesized display for negatives in compatible Excel environments. The value is unchanged by the display formatting, which is why a code shown with leading zeros may still lose them in a data exchange or lookup if the stored type is numeric."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dates use format tokens such as yyyy, mm and dd; minute tokens are context-dependent when used alongside time. Percentage format displays 0.125 as 12.5% with one decimal place. Entering 12.5 into a normally formatted cell and then applying percent format instead displays 1250%. If the desired rate is 12.5%, enter 12.5% or 0.125. Number-format availability and separators vary between software versions and locales; the examples use familiar English-format conventions."
+          },
+          {
+            "type": "table",
+            "title": "Same numerical value, different styles",
+            "headers": [
+              "Stored value",
+              "Format",
+              "Typical display"
+            ],
+            "rows": [
+              [
+                "12",
+                "00000",
+                "00012"
+              ],
+              [
+                "12.3456",
+                "0.00",
+                "12.35"
+              ],
+              [
+                "0.125",
+                "0.0%",
+                "12.5%"
+              ],
+              [
+                "1234",
+                "#,##0",
+                "1,234"
+              ],
+              [
+                "0.5",
+                "hh:mm",
+                "12:00"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Display precision is not rounding",
+            "text": "If a cell stores 12.3456, arithmetic uses it even when a format shows 12.35; use ROUND when the intended business calculation actually requires rounding."
+          }
+        ]
+      },
+      {
+        "title": "Diagnose and convert imported numeric text",
+        "notes": [
+          "Convert a measurement only after confirming separator conventions; leave codes and long identifiers textual."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Imported values may contain grouping separators, decimal separators, a leading apostrophe, spaces or nonprinting characters. For example a European-style amount 1.234,50 should be parsed using decimal comma and group period, while 1,234.50 uses a decimal point and group comma. NUMBERVALUE allows the intended separators to be stated explicitly. First preserve the original column, then create a calculated clean column. Check whether each result is numeric and compare the resulting total with a manually reconciled sample."
+          },
+          {
+            "type": "paragraph",
+            "text": "Use a separate exception field for values that cannot be parsed safely. A malformed value must stay identifiable instead of being changed to zero by blanket IFERROR. Long identifiers can lose precision when stored numerically; Excel's typical numeric precision is 15 significant digits. Therefore treat identifiers such as reference numbers with significant leading digits or more than 15 digits as text from the point of entry or import. Once digits have been lost, applying a format cannot reconstruct the original value."
+          },
+          {
+            "type": "example",
+            "title": "Parse two different number conventions",
+            "steps": [
+              "A2 contains text 1,234.50; use =NUMBERVALUE(A2,\".\",\",\").",
+              "A3 contains text 1.234,50; use =NUMBERVALUE(A3,\",\",\".\").",
+              "Both inputs represent one thousand two hundred thirty-four and one half.",
+              "Verify ISNUMBER on both parsed results and add them."
+            ],
+            "result": "Both clean values are 1234.5; their sum is 2469."
+          }
+        ]
+      },
+      {
+        "title": "Build a controlled input table",
+        "notes": [
+          "Define the expected type, units and missing-value policy for every field before analysis."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Consider a library inventory: BookCode is text; Copies is an integer greater than or equal to zero; UnitCost is numeric; ReceivedDate is a valid date; Active is logical. The cell grid does not automatically enforce this schema simply because a heading has been typed. Formatting Copies with zero decimal places makes values visually tidy but may hide invalid fractional quantities. Data validation can guide entry, while independent type and range checks confirm the existing values. Preserve a raw source if corrections are necessary."
+          },
+          {
+            "type": "paragraph",
+            "text": "A formula for quantity quality could use =IF(AND(ISNUMBER(B2),B2>=0,B2=INT(B2)),\"OK\",\"Check\") when the input is known numeric or blank; for arbitrary source text, use a nested IF that checks ISNUMBER before calling INT so invalid text does not cause an error. This teaches an important principle: separate checks by dependency, rather than assuming all inputs are clean. For B2 equal to 4, the result is OK; for 4.5 or -1 it is Check."
+          },
+          {
+            "type": "table",
+            "title": "Schema checklist",
+            "headers": [
+              "Field",
+              "Type",
+              "Validation intent"
+            ],
+            "rows": [
+              [
+                "BookCode",
+                "Text",
+                "Required; preserve zeros"
+              ],
+              [
+                "Copies",
+                "Whole number",
+                "Nonnegative"
+              ],
+              [
+                "UnitCost",
+                "Number",
+                "Nonnegative currency"
+              ],
+              [
+                "ReceivedDate",
+                "Date",
+                "Valid date within expected period"
+              ],
+              [
+                "Active",
+                "Logical",
+                "TRUE/FALSE"
+              ]
+            ]
+          }
+        ]
       }
     ],
     "summary": [
       "Numbers, text, logical values, dates and error values have different meanings. Blank is not necessarily numeric zero.",
       "A number format changes the display of an underlying value, not normally the value itself.",
-      "Percentage 25% represents 0.25. Dates and times are represented numerically in Excel date systems."
+      "Percentage 25% represents 0.25. Dates and times are represented numerically in Excel date systems.",
+      "Use ISNUMBER, ISTEXT and ISBLANK to confirm storage; alignment is only a hint.",
+      "0 requires a digit; # displays an optional digit; percent displays a fraction as a percentage.",
+      "Convert a measurement only after confirming separator conventions; leave codes and long identifiers textual.",
+      "Define the expected type, units and missing-value policy for every field before analysis."
     ],
     "glossary": [
       {
@@ -390,6 +810,18 @@
       {
         "id": "IIMB-EXCEL",
         "topic": "Data analysis using spreadsheets"
+      },
+      {
+        "id": "EXCEL-LIMITS",
+        "topic": "Numerical precision"
+      },
+      {
+        "id": "EXCEL-FORMATS",
+        "topic": "Display formats"
+      },
+      {
+        "id": "EXCEL-TEXT-NUMBERS",
+        "topic": "Text to number conversion"
       }
     ],
     "review": {
@@ -583,12 +1015,177 @@
             "result": "The result remains 300."
           }
         ]
+      },
+      {
+        "title": "Selecting, entering and editing precisely",
+        "notes": [
+          "Use selection deliberately: typing replaces selected cell content; editing a cell changes only the intended entry."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A single click selects a cell; typing normally replaces its contents. To edit the existing entry, use the formula bar or an available edit command such as F2 in desktop Windows Excel. Enter commits the edit, Esc cancels it in normal editing mode, and Tab typically moves to an adjacent cell. When selecting a range through the name box, type a specific reference such as A1:D10. Choosing an entire row or column can be useful for formatting or structural operations, but check whether other data is present before modifying more than the intended range."
+          },
+          {
+            "type": "paragraph",
+            "text": "A multi-cell selection differs from the active cell within that selection. Copying a range preserves its rectangular shape. Before filling or pasting, confirm the destination size, orientation and existing contents. An accidental paste can replace data and formulas. Undo may help with recent actions, but it is not a substitute for a saved copy or version history when a large transformation is irreversible."
+          },
+          {
+            "type": "table",
+            "title": "Common desktop Windows controls",
+            "headers": [
+              "Action",
+              "Typical shortcut"
+            ],
+            "rows": [
+              [
+                "Save workbook",
+                "Ctrl+S"
+              ],
+              [
+                "Copy / paste",
+                "Ctrl+C / Ctrl+V"
+              ],
+              [
+                "Undo / redo",
+                "Ctrl+Z / Ctrl+Y"
+              ],
+              [
+                "Go to location",
+                "Ctrl+G"
+              ],
+              [
+                "Edit selected cell",
+                "F2"
+              ],
+              [
+                "Format Cells dialog",
+                "Ctrl+1"
+              ],
+              [
+                "Find",
+                "Ctrl+F"
+              ],
+              [
+                "Select to boundary",
+                "Ctrl+Shift+Arrow (depends on surrounding data)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Paste Special: formulas, values, formatting and transpose",
+        "notes": [
+          "Choose the paste mode based on the destination; values-only paste removes the live formula relationship."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Ordinary paste carries content and may carry formatting. Paste Special provides deliberate alternatives in compatible desktop Excel. Values paste copies the calculated result of a formula as a constant. Formulas paste copies formulas and allows relative references to adjust according to the new location. Formats paste changes appearance without copying source cell values. Transpose exchanges rows and columns; use it when a small input layout has the wrong orientation, not as a substitute for repeatable data transformation."
+          },
+          {
+            "type": "paragraph",
+            "text": "For example A1 contains 10, B1 contains 20, C1 contains =A1+B1. Copy C1 and paste values into E1; E1 will contain 30. If A1 later changes to 15, C1 becomes 35 while E1 remains 30. This can be useful for archiving a reconciled output, but a values-only export is no longer a living calculation. If you need E1 to remain linked to C1, enter =C1 instead. Paste modes vary by Excel version and platform, so inspect the resulting entry using the formula bar."
+          },
+          {
+            "type": "example",
+            "title": "Compare a static snapshot with a live reference",
+            "steps": [
+              "A1=10; B1=20; C1 =A1+B1.",
+              "Paste C1 as Values in E1. Enter =C1 in F1.",
+              "Change A1 to 15.",
+              "C1 and F1 recalculate to 35, while E1 remains 30."
+            ],
+            "result": "Static E1=30; formula-linked F1=35."
+          }
+        ]
+      },
+      {
+        "title": "Freeze panes, worksheet views and print layout",
+        "notes": [
+          "Freeze panes keeps headers visible; it does not move, hide or duplicate the underlying rows."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Long tables can be difficult to read while scrolling. Freeze Top Row keeps the upper row visible while scrolling vertically; Freeze First Column keeps the first column visible horizontally. In desktop Excel, selecting B2 before using Freeze Panes can preserve both row one and column A, because the rows above and columns to the left of that location are retained. Remove freezing when it obstructs reading a presentation layout. Independent sheet views and platform capabilities can differ; the function is about display, not data."
+          },
+          {
+            "type": "paragraph",
+            "text": "Zoom changes the on-screen display scale. Print settings are separate: the printed page may need a print area, orientation, margins, page breaks and appropriate scaling. A wide workbook can be made unreadable by shrinking every column onto one page. Use the print preview, preserve readable text and place meaningful labels on repeatable pages where appropriate. Avoid merging cells within an analytical table; merge may discard multiple values if several cells contain data."
+          },
+          {
+            "type": "table",
+            "title": "Display options versus data operations",
+            "headers": [
+              "Tool",
+              "Effect"
+            ],
+            "rows": [
+              [
+                "Freeze panes",
+                "Keeps part of the grid visible while scrolling"
+              ],
+              [
+                "Zoom",
+                "Changes visible size"
+              ],
+              [
+                "Hide row",
+                "Changes display, not source existence"
+              ],
+              [
+                "Filter",
+                "Changes displayed matching records"
+              ],
+              [
+                "Delete row",
+                "Removes row and can alter references"
+              ],
+              [
+                "Print area",
+                "Controls which region is printed"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Format a complete worksheet for analysis",
+        "notes": [
+          "Use headers, appropriate widths, consistent number formats and visible control totals without encoding data solely by color."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Create a table with Product, Quantity, Price and Amount. Make row one bold, set width so each header is readable, apply integer display to quantity and two-decimal currency to price and amount. Keep cell values numeric. Add a heading to a report area separate from the data table and indicate the total formula. Use a neutral text flag such as Review rather than red fill alone when a record needs attention, because color may not be visible to every reader."
+          },
+          {
+            "type": "paragraph",
+            "text": "Inspect a representative row before and after formatting. In Excel, an apparently truncated text value can still remain in the cell, while numeric hashes often indicate insufficient display width or a date/time display issue. Check the formula bar and resize the relevant column rather than deleting or retyping the value immediately. Read the sheet using a modest zoom and verify the control total independently."
+          },
+          {
+            "type": "example",
+            "title": "Verify a formatted report",
+            "steps": [
+              "Row 2 quantity=2, price=150; row 3 quantity=3, price=80.",
+              "Amounts = 300 and 240. Format price and amount as currency; the numerical entries do not change.",
+              "Total = 300+240. Check the formula bar and print preview."
+            ],
+            "result": "Report total = 540, unchanged by display formatting."
+          }
+        ]
       }
     ],
     "summary": [
       "Click a cell or use a coordinate to locate it. Select contiguous ranges for consistent formatting or operations.",
       "Formatting is presentation; calculations should use underlying data values.",
-      "Shortcuts differ by operating system and product edition."
+      "Shortcuts differ by operating system and product edition.",
+      "Use selection deliberately: typing replaces selected cell content; editing a cell changes only the intended entry.",
+      "Choose the paste mode based on the destination; values-only paste removes the live formula relationship.",
+      "Freeze panes keeps headers visible; it does not move, hide or duplicate the underlying rows.",
+      "Use headers, appropriate widths, consistent number formats and visible control totals without encoding data solely by color."
     ],
     "glossary": [
       {
@@ -838,12 +1435,232 @@
             "text": "An undefined ratio should not automatically become zero. Decide how missing or invalid input should be represented and explain that choice."
           }
         ]
+      },
+      {
+        "title": "Read formula syntax from left to right",
+        "notes": [
+          "Excel arithmetic uses +, -, *, /, ^ and %; comparison and text operators serve different purposes."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A formula normally begins with an equals sign, followed by expressions. Arithmetic operators combine numbers, comparison operators such as =, <>, > and >= return logical values, and & concatenates text. A reference identifies a cell whose underlying value participates in the expression. A function is a named computation with its arguments inside parentheses. In English-locale examples arguments are separated with commas; Excel may use another separator elsewhere. Put text literals inside quotation marks, not unquoted names unless they are defined references."
+          },
+          {
+            "type": "paragraph",
+            "text": "Excel applies operator precedence rather than evaluating every expression strictly left to right. Parentheses clarify grouping. Excel also treats the unary negative sign and exponentiation according to its own precedence rules, which may differ from a school algebra convention or some programming languages. Prefer explicit parentheses when raising negative values to powers, and when applying a percentage discount to a value. Use small test values to confirm a complicated expression before copying it to many rows."
+          },
+          {
+            "type": "table",
+            "title": "Expression reference",
+            "headers": [
+              "Expression",
+              "Result"
+            ],
+            "rows": [
+              [
+                "=7+3*2",
+                "13"
+              ],
+              [
+                "=(7+3)*2",
+                "20"
+              ],
+              [
+                "=2^3",
+                "8"
+              ],
+              [
+                "=100*15%",
+                "15"
+              ],
+              [
+                "=10<>5",
+                "TRUE"
+              ],
+              [
+                "=\"Item \"&3",
+                "Item 3"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Build formulas as a dependency chain",
+        "notes": [
+          "Store assumptions separately; use intermediate formulas when they improve auditability."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Consider an invoice with Quantity, UnitPrice, DiscountRate, TaxRate, Gross, Discount, Net and FinalTotal. Gross uses quantity times price. Discount is gross times discount rate; net is gross minus discount; tax is net times tax rate under the simplified rule used here; final total is net plus tax. Storing each figure separately makes it possible to reconcile line by line. If pricing or tax rules differ in a real transaction, the model must use the actual documented rule rather than this educational assumption."
+          },
+          {
+            "type": "paragraph",
+            "text": "A hard-coded formula such as =5*40*.9*1.05 computes one value but does not expose which assumptions can change. A reference-based formula lets the reader inspect the quantity, price and rates. Changing a source cell normally recalculates downstream formulas in automatic mode. Check the calculation mode if values appear stale, and avoid enabling iterative calculations to silence an accidental circular reference."
+          },
+          {
+            "type": "table",
+            "title": "Invoice model",
+            "headers": [
+              "Cell",
+              "Value/formula",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "A2",
+                "5",
+                "Quantity"
+              ],
+              [
+                "B2",
+                "40",
+                "Unit price"
+              ],
+              [
+                "C2",
+                "10%",
+                "Discount rate"
+              ],
+              [
+                "D2",
+                "5%",
+                "Tax rate"
+              ],
+              [
+                "E2",
+                "=A2*B2",
+                "200"
+              ],
+              [
+                "F2",
+                "=E2*C2",
+                "20"
+              ],
+              [
+                "G2",
+                "=E2-F2",
+                "180"
+              ],
+              [
+                "H2",
+                "=G2*(1+D2)",
+                "189"
+              ]
+            ]
+          },
+          {
+            "type": "diagram",
+            "title": "Calculation path",
+            "steps": [
+              {
+                "title": "Inputs",
+                "text": "Quantity and price"
+              },
+              {
+                "title": "Gross",
+                "text": "Quantity × price"
+              },
+              {
+                "title": "Net",
+                "text": "Gross minus discount"
+              },
+              {
+                "title": "Final",
+                "text": "Net plus calculated tax"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Recognize and investigate formula errors",
+        "notes": [
+          "Errors indicate a failed or unavailable computation; diagnose the specific cause before replacing it."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "An error result is a signal. #DIV/0! arises when a divisor is zero or effectively blank; #VALUE! often indicates an incompatible value type; #REF! identifies an invalid reference; #NAME? may indicate an unrecognized function or a misspelled name; #N/A often indicates an unavailable match; #NUM! can signal invalid numeric arguments or failed mathematical calculation. #SPILL! appears with a dynamic result blocked from occupying its intended area. The exact errors can depend on the formula and version."
+          },
+          {
+            "type": "paragraph",
+            "text": "Investigate the source inputs rather than wrapping the whole workbook in IFERROR. If =A2/B2 gives #DIV/0!, inspect whether B2 is zero, unavailable, or an invalid quantity. If a missing lookup is expected, report a clear missing category and keep it out of the numerical total until its policy is established. A report that contains zeroes instead of visible errors may look accurate while concealing missing data."
+          },
+          {
+            "type": "table",
+            "title": "Error examples",
+            "headers": [
+              "Formula or condition",
+              "Error/diagnosis"
+            ],
+            "rows": [
+              [
+                "=10/0",
+                "#DIV/0!"
+              ],
+              [
+                "=\"abc\"+1",
+                "#VALUE!"
+              ],
+              [
+                "=MISSINGFUNCTION(1)",
+                "#NAME? (unrecognized name)"
+              ],
+              [
+                "=SQRT(-1)",
+                "#NUM!"
+              ],
+              [
+                "Lookup absent key",
+                "#N/A if no fallback"
+              ],
+              [
+                "Blocked dynamic array",
+                "#SPILL!"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Formula auditing and a controlled recalculation check",
+        "notes": [
+          "Trace precedents to inputs; trace dependents to affected outputs; reconcile a known example before distributing."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Desktop Excel provides formula auditing controls, including tracing the cells read by a formula and those that depend on it. In a calculation chain, precedents of FinalTotal may include Net and TaxRate, and dependents of Gross include Discount and Net. Tracer arrows help identify accidental references. Evaluate Formula in supported desktop Excel can step through an expression, but volatile or externally linked values can make evaluation behavior differ from the final calculated cell. Show Formulas can reveal the actual expressions instead of their results."
+          },
+          {
+            "type": "paragraph",
+            "text": "A circular reference occurs if an expression refers to itself directly or through another cell. If E2 contains =SUM(A2:E2), E2 is within its own sum range, which creates a circular reference. The correct range might instead be A2:D2. Do not accept iterative calculation merely to avoid resolving the design error. After fixing it, check representative formulas, ensure automatic recalculation is appropriate and compare the final result with an independent calculation."
+          },
+          {
+            "type": "example",
+            "title": "Check the invoice calculation after a source change",
+            "steps": [
+              "Initially 5×40=200; 10% discount reduces this to 180.",
+              "Add 5% tax: 180×1.05=189.",
+              "Change quantity to 6 while keeping other assumptions: gross=240, discount=24, net=216.",
+              "Tax-inclusive result is 216×1.05."
+            ],
+            "result": "Expected new total = 226.80."
+          }
+        ]
       }
     ],
     "summary": [
       "Excel formulas begin with =. References provide input values and operators describe transformations.",
       "Parentheses express intended grouping. The displayed value is a result, not the source formula.",
-      "Validate calculations using small examples and handle invalid denominators explicitly."
+      "Validate calculations using small examples and handle invalid denominators explicitly.",
+      "Excel arithmetic uses +, -, *, /, ^ and %; comparison and text operators serve different purposes.",
+      "Store assumptions separately; use intermediate formulas when they improve auditability.",
+      "Errors indicate a failed or unavailable computation; diagnose the specific cause before replacing it.",
+      "Trace precedents to inputs; trace dependents to affected outputs; reconcile a known example before distributing."
     ],
     "glossary": [
       {
@@ -871,6 +1688,14 @@
       {
         "id": "EXCEL-REF",
         "topic": "Formula accuracy and references"
+      },
+      {
+        "id": "EXCEL-AUDITING",
+        "topic": "Trace dependency arrows"
+      },
+      {
+        "id": "EXCEL-CIRCULAR",
+        "topic": "Circular reference diagnosis"
       }
     ],
     "review": {
@@ -1077,12 +1902,168 @@
             "text": "An absolute reference pointing to the wrong cell is still wrong. Manually verify at least one representative result and one boundary case."
           }
         ]
+      },
+      {
+        "title": "Reference components and a systematic copy rule",
+        "notes": [
+          "Relative components shift by the copy offset; dollar signs lock individual row or column components."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Every ordinary cell reference consists of a column and a row. In A2 both components are relative. In $A$2 both are absolute. In $A2 the column is fixed but the row can change; in A$2 the row is fixed but the column can change. When copying from D4 to F7, the destination moves two columns right and three rows down, so every relative component changes by that offset. Absolute components remain unchanged. Moving a formula via cut and paste and inserting or deleting rows are different operations and can update references according to structural rules."
+          },
+          {
+            "type": "paragraph",
+            "text": "A useful way to predict copied formulas is to write the offset first, then apply it separately to each component. For example copying a formula referring to $B3 from D4 to F7 yields $B6; the fixed B stays B, while row 3 increases to 6. Predicting the new addresses before copying helps catch errors that still produce a plausible-looking number. Formula auditing is essential when several cells have the same values, because incorrect and correct references may temporarily return equal outputs."
+          },
+          {
+            "type": "table",
+            "title": "Copy from D4 to F7",
+            "headers": [
+              "Original",
+              "Copied reference",
+              "Reason"
+            ],
+            "rows": [
+              [
+                "B3",
+                "D6",
+                "Both shift"
+              ],
+              [
+                "$B3",
+                "$B6",
+                "Only row shifts"
+              ],
+              [
+                "B$3",
+                "D$3",
+                "Only column shifts"
+              ],
+              [
+                "$B$3",
+                "$B$3",
+                "Both fixed"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cross-sheet and named references",
+        "notes": [
+          "A sheet-qualified reference identifies the intended worksheet; use a quoted sheet name when it contains spaces."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A reference to another worksheet includes the sheet name followed by an exclamation mark. If the worksheet is named Settings, =Settings!B2 reads its B2 value. If the user copies the formula down and the rate is meant to remain fixed, use =Settings!$B$2. A sheet name containing a space needs quotation marks around the sheet name, such as ='Rate Card'!$B$2. Excel can also define a meaningful name referring to a cell or range, which makes the formula easier to understand and maintain."
+          },
+          {
+            "type": "paragraph",
+            "text": "External workbook links can include a workbook path or file reference and may require access to another file. Those links can fail or become stale when the source is moved or unavailable. Prefer explicit, documented connections when a workflow depends on another workbook; do not assume the values are fresh merely because a cached result is displayed. Within a self-contained workbook, references to named source sheets are generally easier to distribute and inspect."
+          },
+          {
+            "type": "example",
+            "title": "Use one shared rate across rows",
+            "steps": [
+              "Settings!B2 contains 0.08.",
+              "Sales!A2 contains 100 and Sales!A3 contains 250.",
+              "Sales!B2 contains =A2*Settings!$B$2; fill down to B3.",
+              "A2 changes to A3; Settings!$B$2 remains fixed."
+            ],
+            "result": "Results 8 and 20; a total of 28."
+          }
+        ]
+      },
+      {
+        "title": "A mixed-reference price and quantity matrix",
+        "notes": [
+          "A matrix formula can fix its row header's column and its column header's row."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Suppose a small producer wants to compare the total revenue at several prices and quantities. Row 1 contains price options in B1:D1; column A contains quantity options in A2:A4. The first formula goes into B2 as =$A2*B$1. The reference to quantity fixes column A, because all quantity headers are in that column; the reference to price fixes row 1, because all price headers are in that row. Both variable components shift appropriately when the formula is filled across and down."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is often clearer than typing each product by hand. Place sample values 10, 15 and 20 as price headers and 2, 4 and 6 as quantity headers. Check the first and opposite corner to ensure both directions use the correct input. An incorrect fixed cell can make an entire row or column repeat a result invisibly, especially when several headers happen to have the same values."
+          },
+          {
+            "type": "table",
+            "title": "Revenue matrix output",
+            "headers": [
+              "Qty / price",
+              "10",
+              "15",
+              "20"
+            ],
+            "rows": [
+              [
+                "2",
+                "20",
+                "30",
+                "40"
+              ],
+              [
+                "4",
+                "40",
+                "60",
+                "80"
+              ],
+              [
+                "6",
+                "60",
+                "90",
+                "120"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Trace the bottom-right formula",
+            "steps": [
+              "B2 begins with =$A2*B$1.",
+              "Copy to D4, shifting two columns and two rows.",
+              "Expected formula =$A4*D$1.",
+              "A4 is 6 and D1 is 20."
+            ],
+            "result": "D4 = 120."
+          }
+        ]
+      },
+      {
+        "title": "Check range boundaries and copied formulas before release",
+        "notes": [
+          "Test the first, middle and last copied formula; include newly added source records intentionally."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Formula references may be syntactically valid yet point to the wrong range. For example =SUM(B2:B5) excludes B6 even if a new record is appended there. Check the last included record and compare the result with the expected row count. When a table is appropriate, use structured references to make a growing data source easier to maintain; the later tables chapter explains that design. For a fixed period or controlled snapshot, a deliberately bounded range may instead be preferable."
+          },
+          {
+            "type": "paragraph",
+            "text": "When auditing copied calculations, use varied test values rather than equal entries, inspect the formula bar and compare to a manually calculated example. If each row should multiply its own quantity by a shared rate, the expected formula pattern is a relative row reference plus an absolute rate reference. Source changes should update every intended result with no unexpected affected cells. Keep an independent control total in the workbook and document assumptions beside their input values."
+          },
+          {
+            "type": "callout",
+            "title": "A correct-looking number is not proof",
+            "text": "Two references may point at different cells containing the same value. Verify formula addresses and test a changed input, not only the current returned number."
+          }
+        ]
       }
     ],
     "summary": [
       "A1 is a relative reference; $A$1 fixes both coordinate components; $A1 fixes the column; A$1 fixes the row.",
       "When a formula is copied, relative components shift according to the displacement. Fixed components do not.",
-      "Use absolute references for shared constants and mixed references for two-dimensional patterns."
+      "Use absolute references for shared constants and mixed references for two-dimensional patterns.",
+      "Relative components shift by the copy offset; dollar signs lock individual row or column components.",
+      "A sheet-qualified reference identifies the intended worksheet; use a quoted sheet name when it contains spaces.",
+      "A matrix formula can fix its row header's column and its column header's row.",
+      "Test the first, middle and last copied formula; include newly added source records intentionally."
     ],
     "glossary": [
       {
@@ -1110,6 +2091,10 @@
       {
         "id": "EXCEL-FORMULAS",
         "topic": "Cell-reference formulas"
+      },
+      {
+        "id": "EXCEL-AUDITING",
+        "topic": "Cell dependencies"
       }
     ],
     "review": {
@@ -1237,13 +2222,141 @@
             "text": "AVERAGE returns #DIV/0! when a referenced range has no numeric observations; decide how missing data should be reported."
           }
         ]
+      },
+      {
+        "title": "Build and interpret a complete summary table",
+        "notes": [
+          "Use count, sum, minimum, maximum and mean together; report missing observations separately."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A meaningful summary begins with a defined set of records and measurement units. Enter daily readings 18,22,20, blank, and 0 in B2:B6. The zero is an observed value, not absent data. SUM is 60, COUNT is four and AVERAGE is 15. If instead the missing cell is filled with zero without evidence, the mean becomes 12. This difference is not a formula problem: it is a change to the meaning of the dataset. Count blank and text entries separately to understand the denominator. A control table can show the total source rows, number of valid observations and number of missing values so a reader knows which observations were included."
+          },
+          {
+            "type": "table",
+            "title": "Daily reading audit",
+            "headers": [
+              "Metric",
+              "Formula",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Total",
+                "=SUM(B2:B6)",
+                "60"
+              ],
+              [
+                "Numeric observations",
+                "=COUNT(B2:B6)",
+                "4"
+              ],
+              [
+                "Mean",
+                "=AVERAGE(B2:B6)",
+                "15"
+              ],
+              [
+                "Minimum",
+                "=MIN(B2:B6)",
+                "0"
+              ],
+              [
+                "Maximum",
+                "=MAX(B2:B6)",
+                "22"
+              ],
+              [
+                "Blank count",
+                "=COUNTBLANK(B2:B6)",
+                "1"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Additional useful numerical operations",
+        "notes": [
+          "ABS returns magnitude; MOD returns a remainder; INT rounds down; TRUNC discards fractional digits."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Absolute value is useful when comparing the magnitude of signed deviations: ABS(-12) gives 12. MOD can classify positions or compute a remainder when a repeating cycle is defined. INT differs from TRUNC for negative fractional numbers: INT(-2.7) returns -3, whereas TRUNC(-2.7) returns -2. Rounding down toward negative infinity is not the same as dropping decimal digits. When calculating an average or ratio, keep intermediate precision unless your policy specifically requires rounding at each line. If monetary amounts are rounded at the line level, summing rounded line amounts may differ from rounding one aggregate value; record which approach the workbook uses."
+          },
+          {
+            "type": "table",
+            "title": "Numerical patterns",
+            "headers": [
+              "Formula",
+              "Output"
+            ],
+            "rows": [
+              [
+                "=ABS(-12)",
+                "12"
+              ],
+              [
+                "=MOD(17,5)",
+                "2"
+              ],
+              [
+                "=INT(-2.7)",
+                "-3"
+              ],
+              [
+                "=TRUNC(-2.7)",
+                "-2"
+              ],
+              [
+                "=ROUND(126,-1)",
+                "130"
+              ],
+              [
+                "=ROUNDUP(-2.31,1)",
+                "-2.4"
+              ],
+              [
+                "=ROUNDDOWN(-2.39,1)",
+                "-2.3"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Reconcile a report before distributing it",
+        "notes": [
+          "Check a formula independently against a sample of source rows, especially where errors or text may be mixed with numbers."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "For an invoice dataset with amounts 19.95, 20.05, 10 and a missing entry, the known subtotal is 50. A report that lists four completed transactions would be misleading if the fourth amount is unknown. A clean reporting summary might show amount 50, three valid amounts, one missing amount and a separate state for the missing transaction. These formulas do not establish that the underlying entries are correct; they verify aggregation of the supplied records. Investigate values outside plausible ranges and trace unexpected changes before trusting the report."
+          },
+          {
+            "type": "example",
+            "title": "Compare precision policies",
+            "steps": [
+              "Two original line quantities are 1.234 and 1.234.",
+              "Rounding each to two decimals produces 1.23+1.23=2.46.",
+              "Adding unrounded values gives 2.468, rounded to two decimals = 2.47."
+            ],
+            "result": "The totals differ by 0.01; choose and document the intended calculation policy."
+          }
+        ]
       }
     ],
     "summary": [
       "SUM adds numeric values; AVERAGE divides by the numeric count, including zero.",
       "COUNT counts numbers; COUNTA counts nonempty cells; use MIN and MAX for numerical extremes.",
       "ROUND changes a calculated value; formatting changes its appearance.",
-      "Check blanks, text and errors before trusting a summary."
+      "Check blanks, text and errors before trusting a summary.",
+      "Use count, sum, minimum, maximum and mean together; report missing observations separately.",
+      "ABS returns magnitude; MOD returns a remainder; INT rounds down; TRUNC discards fractional digits.",
+      "Check a formula independently against a sample of source rows, especially where errors or text may be mixed with numbers."
     ],
     "glossary": [
       {
@@ -1386,13 +2499,119 @@
             "text": "Do not use TRUE as an early condition in IFS: it would mask subsequent branches."
           }
         ]
+      },
+      {
+        "title": "Translate a policy to a decision table",
+        "notes": [
+          "Separate eligibility, classification and missing data; test exact boundaries before implementing nested conditions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Suppose a course completion record has score in B2 and attendance in C2, expressed as a percentage. The illustrative policy classifies a record as complete only when score is at least 60 and attendance at least 75%. If score or attendance is missing or nonnumeric, the classification must be Missing rather than Failed. Start with the missing-data rule, then evaluate the numeric rule only on valid inputs. Separating these branches prevents accidentally treating an empty cell as a zero and assigning the wrong status. The same design is useful for any model driven by thresholds rather than hand-entered labels."
+          },
+          {
+            "type": "table",
+            "title": "Decision table",
+            "headers": [
+              "Score",
+              "Attendance",
+              "Expected status"
+            ],
+            "rows": [
+              [
+                "60",
+                "75%",
+                "Complete"
+              ],
+              [
+                "59",
+                "95%",
+                "Incomplete"
+              ],
+              [
+                "90",
+                "74%",
+                "Incomplete"
+              ],
+              [
+                "blank",
+                "90%",
+                "Missing"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Build the rule",
+            "steps": [
+              "Use =IF(AND(ISNUMBER(B2),ISNUMBER(C2)),IF(AND(B2>=60,C2>=75%),\"Complete\",\"Incomplete\"),\"Missing\").",
+              "For 60 and 75%, both comparisons are true.",
+              "For a blank score, ISNUMBER returns false before the inner decision is selected."
+            ],
+            "result": "Valid boundary result Complete; missing result Missing."
+          }
+        ]
+      },
+      {
+        "title": "Design maintainable branching rather than formula puzzles",
+        "notes": [
+          "Store ordered thresholds in an assumptions table and select the rule according to the type of decision."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A nested conditional becomes difficult to edit when each branch contains another full branch. For ordered score bands, list conditions from highest to lowest: if score >= 90, return A; else if score >= 80, return B; else return the remaining category. Reversing the order causes a score of 95 to match the >=80 condition prematurely. For discrete codes such as R, G and B, SWITCH or an exact mapping table is clearer than range conditions. A fallback category should identify unexpected input explicitly, not silently assign a common valid category. When policies change frequently, maintain a documented lookup table rather than editing hundreds of formulas."
+          }
+        ]
+      },
+      {
+        "title": "Difference between missing matches and calculation failures",
+        "notes": [
+          "Use a narrow missing-match branch; preserve genuine calculation errors to investigate them."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A missing key is a legitimate possibility in a lookup; IFNA can express an explicit Not found message. A #REF! error, however, may indicate a deleted source column or broken reference, and an automatic replacement by blank can conceal a structural defect. In a calculation report, an error flag can coexist with separate output fields. This allows the totals to remain interpretable and the exceptions to be corrected. Avoid combining unrelated exceptions into a single unknown status without retaining the original reason. The goal is not to remove visible errors at any cost, but to make the workbook's response predictable."
+          },
+          {
+            "type": "table",
+            "title": "Policy examples",
+            "headers": [
+              "Situation",
+              "Preferred handling"
+            ],
+            "rows": [
+              [
+                "Missing lookup key",
+                "IFNA or XLOOKUP missing fallback"
+              ],
+              [
+                "Broken input reference",
+                "Investigate #REF!"
+              ],
+              [
+                "Zero denominator",
+                "Explicit denominator check"
+              ],
+              [
+                "Unexpected text",
+                "Type check and exception status"
+              ]
+            ]
+          }
+        ]
       }
     ],
     "summary": [
       "IF selects between two results; IFS chooses first true condition; SWITCH matches discrete values.",
       "AND requires all conditions, OR at least one, NOT negates.",
       "IFNA handles missing matches narrowly; IFERROR is broader.",
-      "Test boundaries, missing values and priority explicitly."
+      "Test boundaries, missing values and priority explicitly.",
+      "Separate eligibility, classification and missing data; test exact boundaries before implementing nested conditions.",
+      "Store ordered thresholds in an assumptions table and select the rule according to the type of decision.",
+      "Use a narrow missing-match branch; preserve genuine calculation errors to investigate them."
     ],
     "glossary": [
       {
@@ -1524,13 +2743,133 @@
             "text": "The criteria ranges must line up with the sum/average range. SUMIFS combines criteria with AND, not OR."
           }
         ]
+      },
+      {
+        "title": "Conditional date reports from an original dataset",
+        "notes": [
+          "Use an inclusive start date and exclusive next-period date; keep actual timestamps numeric."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A transaction on 31 January at 18:00 has a time fraction after the midnight serial for 31 January. A criterion <=DATE(2026,1,31) excludes that evening because the boundary is midnight. The robust month filter is >=DATE(2026,1,1) and <DATE(2026,2,1). The expression can be generalized using a start date in F2 and EDATE(F2,1) as the end boundary, provided F2 is the first day of the month. The same pattern works across month lengths and includes every valid time within the month."
+          },
+          {
+            "type": "table",
+            "title": "Source A2:C5",
+            "headers": [
+              "Timestamp",
+              "Region",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "2026-01-01 09:00",
+                "North",
+                "30"
+              ],
+              [
+                "2026-01-31 18:00",
+                "North",
+                "50"
+              ],
+              [
+                "2026-02-01 00:00",
+                "North",
+                "70"
+              ],
+              [
+                "2026-01-15 12:00",
+                "South",
+                "20"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Calculate January North sales",
+            "steps": [
+              "Use =SUMIFS(C2:C5,B2:B5,\"North\",A2:A5,\">=\"&DATE(2026,1,1),A2:A5,\"<\"&DATE(2026,2,1)).",
+              "Include rows 2 and 3, exclude February boundary and South.",
+              "30+50=80."
+            ],
+            "result": "January North sales = 80."
+          }
+        ]
+      },
+      {
+        "title": "OR logic and overlap reconciliation",
+        "notes": [
+          "SUMIFS uses AND across criteria; use mutually exclusive categories or subtract overlap for OR conditions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Suppose you need records where Region is North OR Product is Pen. Adding the North total to the Pen total counts North-Pen rows twice. The inclusion-exclusion identity corrects this: total of A or B = total of A + total of B − total of A and B. In the earlier four-row dataset, North amounts are 30,50,40, giving 120; Pen amounts are 30,20,40, giving 90; the overlap North-Pen is 70. The union is therefore 140. This is the whole dataset in that example. If categories are disjoint, overlap is zero, but it must be established, not assumed."
+          },
+          {
+            "type": "example",
+            "title": "Verify the union",
+            "steps": [
+              "North =120; Pen=90; North and Pen=70.",
+              "120+90−70=140.",
+              "Manually sum the four source rows: 30+20+50+40=140."
+            ],
+            "result": "Both paths give 140."
+          }
+        ]
+      },
+      {
+        "title": "Group summaries must preserve denominators",
+        "notes": [
+          "Compare conditional totals and counts rather than averaging subgroup means blindly."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Suppose two categories have average amounts 10 and 30, based on two and eight observations respectively. A simple average of the category averages gives 20, but the underlying weighted mean is (2×10+8×30)/10=26. Report the number of numeric observations as well as the average. If some matching source records do not contain valid numeric values, COUNTIFS on category alone may include records excluded by AVERAGEIFS. Use clean numeric values and a deliberate quality flag for valid observations so the total and denominator refer to the same subset. Keeping source definitions explicit prevents apparently reasonable but incorrect summaries."
+          },
+          {
+            "type": "table",
+            "title": "Weighted reconciliation",
+            "headers": [
+              "Group",
+              "Observations",
+              "Mean",
+              "Total"
+            ],
+            "rows": [
+              [
+                "A",
+                "2",
+                "10",
+                "20"
+              ],
+              [
+                "B",
+                "8",
+                "30",
+                "240"
+              ],
+              [
+                "Combined",
+                "10",
+                "26",
+                "260"
+              ]
+            ]
+          }
+        ]
       }
     ],
     "summary": [
       "SUMIF takes the test range first; SUMIFS takes the sum range first.",
       "Concatenate comparison operators with cell values; use inclusive start and exclusive next-month boundary.",
       "AVERAGEIFS averages qualifying numeric observations rather than group summaries.",
-      "Reconcile source rows and prevent double counting when combining OR conditions."
+      "Reconcile source rows and prevent double counting when combining OR conditions.",
+      "Use an inclusive start date and exclusive next-period date; keep actual timestamps numeric.",
+      "SUMIFS uses AND across criteria; use mutually exclusive categories or subtract overlap for OR conditions.",
+      "Compare conditional totals and counts rather than averaging subgroup means blindly."
     ],
     "glossary": [
       {
@@ -1677,13 +3016,98 @@
             "text": "Do not force identifier columns to numbers; use text output unless numerical meaning is intended."
           }
         ]
+      },
+      {
+        "title": "Parse changing lengths using delimiters",
+        "notes": [
+          "Locate the delimiter, then extract by position rather than assuming every code has the same length."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Text operations use positions relative to the start of the string. A fixed formula LEFT(A2,4) works for a four-character prefix but fails when prefixes vary. A more general formula uses FIND to locate a separator, then extracts the substring preceding it. For delimiter-free values, FIND returns #VALUE!, so validate expected structure before treating the result as a real code. If there are multiple separators, the first occurrence may not be the right boundary; define the expected format and preserve the original. Modern Excel TEXTBEFORE and TEXTAFTER can simplify this for supported versions, but the traditional FIND/MID method remains useful."
+          },
+          {
+            "type": "table",
+            "title": "Variable codes",
+            "headers": [
+              "Input",
+              "Prefix via LEFT/FIND",
+              "Suffix via MID/FIND"
+            ],
+            "rows": [
+              [
+                "N-001",
+                "N",
+                "001"
+              ],
+              [
+                "WEST-0042",
+                "WEST",
+                "0042"
+              ],
+              [
+                "SOUTH-25",
+                "SOUTH",
+                "25"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Extract the suffix",
+            "steps": [
+              "Use =MID(A2,FIND(\"-\",A2)+1,LEN(A2)).",
+              "For WEST-0042, the hyphen is position 5; extraction begins at position 6.",
+              "The returned substring is textual, preserving the leading zeros."
+            ],
+            "result": "Result = 0042."
+          }
+        ]
+      },
+      {
+        "title": "Construct keys without accidental collisions",
+        "notes": [
+          "Join normalized fields using a separator that cannot occur unescaped in the inputs."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A composite key combines multiple fields to identify a record at its actual grain. Concatenating AB and C produces ABC, which is indistinguishable from A and BC. Concatenating with a delimiter produces AB|C and A|BC. The delimiter itself must not be ambiguous: either prohibit it within the parts, escape it deliberately, or use separate key columns rather than a joined key. Normalize spaces and casing only when the source policy says those differences do not matter. A text key should remain textual, particularly when codes contain leading zeros. COUNTIF can flag repeated generated keys, but a true duplicate decision still depends on the data grain."
+          }
+        ]
+      },
+      {
+        "title": "Build controlled cleanup and output labels",
+        "notes": [
+          "Keep source, normalized text and validation status as separate fields when cleaning imported descriptions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A practical cleanup pipeline might retain raw A2, place =TRIM(SUBSTITUTE(A2,CHAR(160),\" \")) in B2, standardize categories using a controlled mapping table in C2, and use D2 to flag unmapped descriptions. Do not automatically replace similar-looking descriptions without checking whether they refer to distinct categories. For human-readable labels, TEXT can format a recognized date or number without changing the source; use a separate label column so calculations still operate on the numeric date or quantity. Check output lengths and representative examples, including blanks and non-ASCII characters."
+          },
+          {
+            "type": "example",
+            "title": "Generate a label while retaining numerical data",
+            "steps": [
+              "A2 is DATE(2026,1,5); B2 contains text P001.",
+              "Use =B2&\" | \"&TEXT(A2,\"yyyy-mm-dd\") in a label column.",
+              "Keep the date itself in A2 for sorting and period calculations."
+            ],
+            "result": "Label: P001 | 2026-01-05."
+          }
+        ]
       }
     ],
     "summary": [
       "LEFT and RIGHT extract ends; MID uses a one-based start; LEN counts characters.",
       "FIND distinguishes case; SEARCH does not; SUBSTITUTE matches text; REPLACE targets positions.",
       "Clean whitespace cautiously; use VALUE or NUMBERVALUE only for genuine numeric quantities.",
-      "Join labels with & or TEXTJOIN; TEXT returns formatted text rather than a number."
+      "Join labels with & or TEXTJOIN; TEXT returns formatted text rather than a number.",
+      "Locate the delimiter, then extract by position rather than assuming every code has the same length.",
+      "Join normalized fields using a separator that cannot occur unescaped in the inputs.",
+      "Keep source, normalized text and validation status as separate fields when cleaning imported descriptions."
     ],
     "glossary": [
       {
@@ -1818,13 +3242,98 @@
             "text": "Do not use a plain h:mm format for a cumulative total longer than one day; it wraps the displayed clock hours."
           }
         ]
+      },
+      {
+        "title": "Construct reporting periods and active date ranges",
+        "notes": [
+          "Build calendar boundaries with DATE, EDATE and EOMONTH rather than hard-coded day counts."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Calendar months contain different numbers of days, so adding 30 days is not equivalent to advancing a month. If a report date is 18 February 2026, EOMONTH(date,-1)+1 yields 1 February, EOMONTH(date,0) yields 28 February and EDATE(first_day,1) yields 1 March. To filter timestamps belonging to the month, compare >= first day and < next first day. These formulas depend on valid Excel date values, not text that merely resembles dates. Report dates can be stored as explicit parameters instead of TODAY when reproducible historical reporting is required."
+          },
+          {
+            "type": "table",
+            "title": "Date boundary examples",
+            "headers": [
+              "Formula",
+              "Result"
+            ],
+            "rows": [
+              [
+                "=EOMONTH(DATE(2026,2,18),-1)+1",
+                "1 February 2026"
+              ],
+              [
+                "=EOMONTH(DATE(2026,2,18),0)",
+                "28 February 2026"
+              ],
+              [
+                "=EDATE(DATE(2026,2,1),1)",
+                "1 March 2026"
+              ],
+              [
+                "=DATE(2028,2,29)",
+                "29 February 2028"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Working-day calculations with an explicit holiday list",
+        "notes": [
+          "Specify weekend policy and excluded dates; validate the endpoints."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Consider the period Monday 5 January 2026 through Friday 9 January 2026. With ordinary Saturday/Sunday weekends and no holidays, NETWORKDAYS returns five. If 7 January is listed as a holiday, it returns four. WORKDAY starting on Friday 9 January with one workday advances to Monday 12 January unless that Monday is excluded. The INTL variants support different weekend patterns, which matters when a business or region has a nonstandard workweek. Store genuine date values in the holiday range and avoid entering the same date as plain text."
+          },
+          {
+            "type": "example",
+            "title": "Calculate working days",
+            "steps": [
+              "A2=DATE(2026,1,5), B2=DATE(2026,1,9), H2=DATE(2026,1,7).",
+              "Use =NETWORKDAYS(A2,B2,H2).",
+              "Five weekdays exist; Wednesday is excluded."
+            ],
+            "result": "Four workdays."
+          }
+        ]
+      },
+      {
+        "title": "Time accounting and cross-midnight records",
+        "notes": [
+          "Use complete timestamps for any duration that can cross dates; convert units explicitly."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "If start and end are clock times without dates, an overnight interval looks negative under simple subtraction. MOD(end-start,1) treats an assumed short negative interval as wrapping around one day, but it cannot recover an interval of more than twenty-four hours or distinguish mistaken chronological order. Complete timestamps retain the date as well as time. For example a journey beginning 5 January at 22:00 and ending 7 January at 01:00 lasts 27 hours, not 3 hours. Use [h]:mm for a cumulative duration and multiply the numerical difference by 24 for decimal hours. A decimal fraction of an hour must be multiplied by 60 to convert to minutes."
+          },
+          {
+            "type": "example",
+            "title": "Verify a multiday duration",
+            "steps": [
+              "Start 5 Jan 22:00; end 7 Jan 01:00.",
+              "From 5 Jan 22:00 to 6 Jan 22:00 is 24 hours; add three hours.",
+              "Excel date difference is 27/24 = 1.125 days."
+            ],
+            "result": "27 hours; [h]:mm displays 27:00."
+          }
+        ]
       }
     ],
     "summary": [
       "Dates are serial day numbers and times are day fractions; confirm the workbook date system.",
       "DATE constructs dates; EDATE shifts months; EOMONTH selects month end; TODAY/NOW recalculate.",
       "NETWORKDAYS counts weekdays; WORKDAY moves across weekdays; INTL allows custom weekends.",
-      "Elapsed hours=(end-start)*24; [h]:mm displays cumulative hours."
+      "Elapsed hours=(end-start)*24; [h]:mm displays cumulative hours.",
+      "Build calendar boundaries with DATE, EDATE and EOMONTH rather than hard-coded day counts.",
+      "Specify weekend policy and excluded dates; validate the endpoints.",
+      "Use complete timestamps for any duration that can cross dates; convert units explicitly."
     ],
     "glossary": [
       {
@@ -1948,13 +3457,138 @@
             "text": "XLOOKUP is absent in Excel 2016 and Excel 2019; use INDEX/MATCH or exact VLOOKUP when supporting these versions."
           }
         ]
+      },
+      {
+        "title": "Design the lookup table and distinguish lookup data from facts",
+        "notes": [
+          "A lookup table has unique keys; a transaction table may repeat the same key many times."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Assume a product table contains P01 Pen 12, P02 Book 25, P03 Folder 40. A transaction table may contain multiple P02 rows because multiple purchases are different events. Lookup the price from the unique product table, then multiply the transaction quantity by the returned price. If the product table contains duplicate P02 entries with conflicting prices, a first-match lookup hides that conflict; it does not resolve it. Check key uniqueness and matching types before calculating amounts. If prices vary over time, the intended key may need product and date or a documented effective-date rule rather than product alone."
+          },
+          {
+            "type": "table",
+            "title": "Transaction examples",
+            "headers": [
+              "Product",
+              "Quantity",
+              "Lookup price",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "P01",
+                "3",
+                "12",
+                "36"
+              ],
+              [
+                "P02",
+                "2",
+                "25",
+                "50"
+              ],
+              [
+                "P03",
+                "1",
+                "40",
+                "40"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Reconcile lookup-derived values",
+            "steps": [
+              "Use =XLOOKUP(A2,Products[Code],Products[Price],\"Missing\") in a price column.",
+              "Confirm each key occurs exactly once in Products; then calculate quantity × price.",
+              "36+50+40=126."
+            ],
+            "result": "Total 126, assuming unique and valid product keys."
+          }
+        ]
+      },
+      {
+        "title": "Approximate lookup on a threshold table",
+        "notes": [
+          "Use sorted lower bounds for approximate VLOOKUP; never approximate unique identifiers."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A progressive category table might list a lower bound of 0 with Basic, 100 with Standard and 200 with Premium. A VLOOKUP approximate match on that ascending table chooses the largest lower bound not exceeding the input. At 150 it selects Standard, at 200 Premium and at 99 Basic. If an input is below the smallest bound it has no suitable lower bound. XLOOKUP can use match_mode -1 to choose an exact match or next smaller value, with an explicit missing fallback. Distinguish a flat rate applied to the whole amount from a progressive tier computation where amounts within separate bands receive different rates."
+          },
+          {
+            "type": "table",
+            "title": "Band example",
+            "headers": [
+              "Input",
+              "Bound chosen",
+              "Category"
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "Basic"
+              ],
+              [
+                "99",
+                "0",
+                "Basic"
+              ],
+              [
+                "100",
+                "100",
+                "Standard"
+              ],
+              [
+                "150",
+                "100",
+                "Standard"
+              ],
+              [
+                "200",
+                "200",
+                "Premium"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Two-dimensional lookups and diagnosing missing matches",
+        "notes": [
+          "Use INDEX with row and column MATCH to avoid brittle numeric column indices."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A two-dimensional lookup can select both a row and a column dynamically. Suppose the grid B2:D4 contains numerical prices, A2:A4 lists product names and B1:D1 contains month labels. Match the selected product against A2:A4 and selected month against B1:D1 using exact mode, then pass the two positions to INDEX. If the selected labels do not exist, one of the MATCH calls returns #N/A. Inspect spelling, spacing, number-versus-text mismatches and duplicate labels before hiding the error. A cell displaying 001 may store numeric 1 or textual 001; these are not interchangeable keys without an explicit normalization rule."
+          },
+          {
+            "type": "example",
+            "title": "Retrieve a matrix value",
+            "steps": [
+              "Rows Pen, Book, Folder; columns Jan, Feb, Mar; Book row values 25,26,27.",
+              "Use =INDEX(B2:D4,MATCH(\"Book\",A2:A4,0),MATCH(\"Feb\",B1:D1,0)).",
+              "Both MATCH calls return 2; INDEX selects row 2, column 2."
+            ],
+            "result": "Result = 26."
+          }
+        ]
       }
     ],
     "summary": [
       "Use FALSE for exact VLOOKUP/HLOOKUP; approximate matches require sorted thresholds.",
       "XLOOKUP returns related values; XMATCH returns position; exact matching is default.",
       "=INDEX(return_range,MATCH(key,key_range,0)) is a flexible exact-lookup pattern.",
-      "Exact lookups need normalized keys; approximate lookups need explicit threshold rules."
+      "Exact lookups need normalized keys; approximate lookups need explicit threshold rules.",
+      "A lookup table has unique keys; a transaction table may repeat the same key many times.",
+      "Use sorted lower bounds for approximate VLOOKUP; never approximate unique identifiers.",
+      "Use INDEX with row and column MATCH to avoid brittle numeric column indices."
     ],
     "glossary": [
       {
@@ -2089,13 +3723,124 @@
             "text": "A spill range needs empty cells and suitable placement; avoid hardcoding its size when the source changes."
           }
         ]
+      },
+      {
+        "title": "Build a live filtered report with aligned Boolean arrays",
+        "notes": [
+          "Filter source rows by Boolean conditions whose shape matches the source rows."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "For a table named Sales with columns Region, Product and Amount, use =FILTER(Sales,Sales[Region]=\"North\",\"No records\") outside the table to retain matching rows. To impose both a region and minimum amount, multiply aligned Boolean expressions: (Sales[Region]=\"North\")*(Sales[Amount]>=30). Every element corresponds to one original row; TRUE behaves as one, FALSE as zero in this arithmetic context. For OR, addition produces positive values when either condition is true. Avoid combining arrays whose row counts differ, and ensure results have enough free space to spill."
+          },
+          {
+            "type": "table",
+            "title": "Source records",
+            "headers": [
+              "Region",
+              "Product",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "North",
+                "Pen",
+                "20"
+              ],
+              [
+                "South",
+                "Pen",
+                "35"
+              ],
+              [
+                "North",
+                "Book",
+                "60"
+              ],
+              [
+                "North",
+                "Pen",
+                "45"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Filter region and amount",
+            "steps": [
+              "Use =FILTER(Sales,(Sales[Region]=\"North\")*(Sales[Amount]>=30),\"None\").",
+              "North Pen 20 fails amount; South fails region.",
+              "North Book 60 and North Pen 45 both qualify."
+            ],
+            "result": "Two output rows; total amount 105."
+          }
+        ]
+      },
+      {
+        "title": "Combine unique, sorting and selection operations",
+        "notes": [
+          "Compose dynamic formulas in an order that matches the analytical question."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A common pattern is SORT(UNIQUE(range)) to produce a consistently ordered distinct list. To take the largest three numerical values, sort descending first and then TAKE the top three, where the function is supported. If values are tied, the result may contain ties and is not necessarily three distinct values; apply UNIQUE before sorting if the question is about distinct values. SORTBY can sort an output by a separate aligned key, so a display table can be ordered by amount without copying a helper sort column into it. Test empty sources, no matches and blocked output cells rather than assuming every result has a fixed size."
+          },
+          {
+            "type": "table",
+            "title": "Spill patterns",
+            "headers": [
+              "Formula",
+              "Purpose"
+            ],
+            "rows": [
+              [
+                "=SORT(UNIQUE(A2:A10))",
+                "Distinct sorted list"
+              ],
+              [
+                "=TAKE(SORT(B2:B10,1,-1),3)",
+                "Top three rows after sorting"
+              ],
+              [
+                "=CHOOSECOLS(A2:D10,1,4)",
+                "Columns one and four"
+              ],
+              [
+                "=DROP(A2:D10,1)",
+                "All except first row"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Compatibility and spill debugging",
+        "notes": [
+          "Use modern array functions only when the intended Excel edition supports them; document fallback methods."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A formula can be correct in Microsoft 365 and unrecognized on an older installation. Distinguish a blocked spill range from an unavailable function and from a shape mismatch. Inspect the anchor cell and its intended rectangular output. In older versions, use an AutoFilter for an interactive filtered view, conventional sorting for an ordered list, Remove Duplicates on a controlled copy for a static distinct list, or helper formulas when a recalculating result is required. These alternatives are not always equivalent to a dynamic array: some require manual refresh. Explain the behavior rather than promising backward compatibility."
+          },
+          {
+            "type": "callout",
+            "title": "Avoid false compatibility",
+            "text": "A newer formula returning #NAME? on an older edition may need a genuine alternate design, not simply different punctuation."
+          }
+        ]
       }
     ],
     "summary": [
       "A spill formula has one anchor and multiple output cells; E2# references its result.",
       "FILTER selects rows; UNIQUE returns distinct records or exactly-once records when requested.",
       "SORT/SORTBY order arrays; SEQUENCE generates regular numeric sequences.",
-      "TAKE keeps, DROP removes, CHOOSECOLS chooses columns; verify the target version."
+      "TAKE keeps, DROP removes, CHOOSECOLS chooses columns; verify the target version.",
+      "Filter source rows by Boolean conditions whose shape matches the source rows.",
+      "Compose dynamic formulas in an order that matches the analytical question.",
+      "Use modern array functions only when the intended Excel edition supports them; document fallback methods."
     ],
     "glossary": [
       {
@@ -2226,13 +3971,98 @@
             "text": "A zero total weight makes the weighted mean undefined. LET or LAMBDA may be unavailable on older Excel editions."
           }
         ]
+      },
+      {
+        "title": "Refactor a complex formula with LET",
+        "notes": [
+          "Split repeated expressions into meaningful intermediate values and preserve the final arithmetic."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Suppose an order uses quantity in B2, price in C2 and discount rate in D2. A long expression may repeat B2*C2 several times, so changing one part can create inconsistent calculations. LET lets you bind the intermediate gross amount once, compute the discount and return the net value. Names are scoped to that formula. Choose names such as gross, discount and net, rather than letters that might conflict with cell references. Before introducing a named LAMBDA, first make the ordinary formula understandable, test the calculations against sample records and document required inputs and units."
+          },
+          {
+            "type": "example",
+            "title": "Refactor a net calculation",
+            "steps": [
+              "B2=5, C2=40, D2=10%.",
+              "Use =LET(gross,B2*C2,discount,gross*D2,gross-discount).",
+              "Gross=200; discount=20; net=180."
+            ],
+            "result": "The formula returns 180."
+          }
+        ]
+      },
+      {
+        "title": "Create a reusable workbook function with LAMBDA",
+        "notes": [
+          "Test the lambda in a cell before defining its name and documenting its input contract."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A reusable net-price calculation can be defined as LAMBDA(qty,price,rate,qty*price*(1-rate)). Calling the function immediately with (5,40,10%) gives 180. Once tested in a compatible Excel edition, a defined name such as NetAmount can refer to this LAMBDA, allowing formulas like =NetAmount(B2,C2,D2). A named function is a workbook dependency; a teammate opening a workbook must have access to the definition and a version that supports it. An input rate should have a documented range and type; do not assume the function handles invalid or missing values merely because the example succeeds."
+          },
+          {
+            "type": "table",
+            "title": "Named function design",
+            "headers": [
+              "Input",
+              "Expected contract"
+            ],
+            "rows": [
+              [
+                "qty",
+                "Nonnegative numeric count"
+              ],
+              [
+                "price",
+                "Nonnegative numeric price"
+              ],
+              [
+                "rate",
+                "Numeric fraction between zero and one"
+              ],
+              [
+                "Output",
+                "Net amount in price currency"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Weighted and conditional aggregation using SUMPRODUCT",
+        "notes": [
+          "Interpret each multiplied array as row-aligned values or masks; reconcile with a table calculation."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "For values 10,20,40 and weights 1,2,3, SUMPRODUCT returns 10+40+120=170. Divide by total weight six to obtain 28.3333 approximately. A conditional calculation such as =SUMPRODUCT(--(A2:A4=\"North\"),B2:B4) converts a Boolean region test to a numeric mask and multiplies it by aligned amounts. This is useful for some array formulas, but SUMIFS may communicate the same intent more directly and can be preferable. Do not combine unrelated array shapes, and audit invalid numeric values before relying on the result. Data quality checks remain necessary even when formulas are elegant."
+          },
+          {
+            "type": "example",
+            "title": "Reconcile a weighted mean",
+            "steps": [
+              "Values 10,20,40; weights 1,2,3.",
+              "Numerator = 170; denominator = 6.",
+              "Divide 170 by 6."
+            ],
+            "result": "Approximately 28.333333, not the unweighted mean 23.333333."
+          }
+        ]
       }
     ],
     "summary": [
       "Defined names label inputs and reusable expressions; verify scope and references.",
       "LET binds local names and returns its final expression.",
       "LAMBDA defines a callable formula; test it directly before naming it.",
-      "SUMPRODUCT computes aligned products and can aggregate Boolean masks."
+      "SUMPRODUCT computes aligned products and can aggregate Boolean masks.",
+      "Split repeated expressions into meaningful intermediate values and preserve the final arithmetic.",
+      "Test the lambda in a cell before defining its name and documenting its input contract.",
+      "Interpret each multiplied array as row-aligned values or masks; reconcile with a table calculation."
     ],
     "glossary": [
       {
@@ -2368,13 +4198,124 @@
             "text": "Do not sort a single selected column independently of its related fields."
           }
         ]
+      },
+      {
+        "title": "Create a controlled table with calculated fields",
+        "notes": [
+          "Create a table from a rectangular source, name it and use meaningful field references."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Begin with row one containing OrderID, Quantity, Price and Amount. Select the rectangular data region and create an Excel table in a supported application. Confirm the header option and use a meaningful table name such as Sales. Enter =[@Quantity]*[@Price] into the Amount calculated column. Verify that it fills the intended rows and that new rows are included when added through normal table operations. Use =SUM(Sales[Amount]) in a separate report cell, avoiding a circular reference inside the Amount column. This creates a structured source for formulas and PivotTables."
+          },
+          {
+            "type": "table",
+            "title": "Sample Sales table",
+            "headers": [
+              "OrderID",
+              "Qty",
+              "Price",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "S01",
+                "2",
+                "10",
+                "20"
+              ],
+              [
+                "S02",
+                "3",
+                "20",
+                "60"
+              ],
+              [
+                "S03",
+                "1",
+                "25",
+                "25"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Check a growing table",
+            "steps": [
+              "Initial total 20+60+25=105.",
+              "Add a table row S04, quantity 4, price 15; calculated amount 60.",
+              "Confirm the new row is actually inside Sales."
+            ],
+            "result": "Updated total = 165."
+          }
+        ]
+      },
+      {
+        "title": "Sorting and filtering without destroying record integrity",
+        "notes": [
+          "Sort whole records, inspect filters, and distinguish visible totals from full-table totals."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When sorting by price, the product name and order ID must move along with the price. Selecting only a price column and sorting independently can detach numerical values from their records. Always work with the table or include the proper range and headers. If a filter hides records, SUM still includes the entire referenced range; SUBTOTAL with code 109 excludes filtered and manually hidden rows. If a report is meant to include only visible records, label it accordingly. Use multi-level sorts when the order among repeated amounts matters."
+          },
+          {
+            "type": "table",
+            "title": "Visible versus total",
+            "headers": [
+              "Formula",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "=SUM(Sales[Amount])",
+                "All source table amounts"
+              ],
+              [
+                "=SUBTOTAL(109,Sales[Amount])",
+                "Visible numeric amounts"
+              ],
+              [
+                "=SUBTOTAL(103,Sales[OrderID])",
+                "Visible nonempty identifiers"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Validation and conditional formatting work together",
+        "notes": [
+          "Guide entry with data validation and flag invalid existing data with explicit checks."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "For a quantity field, data validation might allow whole numbers from zero to one hundred. For a category, a list can point to a controlled source of approved values. These rules do not guarantee that every imported or pasted value is valid. Add a status column whose formula checks actual type and range, and use conditional formatting to highlight rows that need review. For a rule applied to an entire row, lock the column containing the status while leaving the row relative, such as =$E2=\"Check\". This keeps the condition aligned when evaluating different rows. Use text labels in addition to visual cues for accessibility."
+          },
+          {
+            "type": "example",
+            "title": "Check an invalid quantity",
+            "steps": [
+              "Quantity in B2 is 125 when valid values are whole numbers from 0 to 100.",
+              "Use a type guard and numeric boundary checks to produce Check.",
+              "Apply a row highlight rule based on the text Check rather than solely using cell color."
+            ],
+            "result": "The record remains visible as an exception, not silently removed."
+          }
+        ]
       }
     ],
     "summary": [
       "Excel tables use named columns; [@Field] means this row.",
       "Sort whole records; filters hide rows; SUBTOTAL(109,range) sums visible values.",
       "Validation guides entry; independent checks are still necessary.",
-      "Conditional formatting is visual, not a value transformation; audit rule references and ranges."
+      "Conditional formatting is visual, not a value transformation; audit rule references and ranges.",
+      "Create a table from a rectangular source, name it and use meaningful field references.",
+      "Sort whole records, inspect filters, and distinguish visible totals from full-table totals.",
+      "Guide entry with data validation and flag invalid existing data with explicit checks."
     ],
     "glossary": [
       {
@@ -2514,13 +4455,138 @@
             "text": "A PivotTable count is not a distinct count. Check the aggregation and use a model distinct-count measure where appropriate."
           }
         ]
+      },
+      {
+        "title": "Build a complete regional pivot",
+        "notes": [
+          "Choose Rows, Columns and Values according to the reporting question."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Start with one row per transaction and a header row. Convert it into a named Excel table, select a cell and insert a PivotTable on a new sheet in a compatible installation. Place Region in Rows, Product in Columns and Amount in Values. Check the aggregation is Sum rather than Count. Month can be an optional filter. The fields can be rearranged without rewriting source data. Calculate row-specific amounts in the source before aggregating. Refresh the pivot after adding rows and confirm the added records are inside the configured table."
+          },
+          {
+            "type": "table",
+            "title": "Original transactions",
+            "headers": [
+              "Region",
+              "Product",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "North",
+                "Pen",
+                "20"
+              ],
+              [
+                "North",
+                "Book",
+                "50"
+              ],
+              [
+                "South",
+                "Pen",
+                "30"
+              ],
+              [
+                "South",
+                "Book",
+                "40"
+              ],
+              [
+                "North",
+                "Pen",
+                "10"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "title": "Expected pivot",
+            "headers": [
+              "Region",
+              "Book",
+              "Pen",
+              "Grand total"
+            ],
+            "rows": [
+              [
+                "North",
+                "50",
+                "30",
+                "80"
+              ],
+              [
+                "South",
+                "40",
+                "30",
+                "70"
+              ],
+              [
+                "Grand total",
+                "90",
+                "60",
+                "150"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Show values as percentages",
+        "notes": [
+          "Percentage of grand total, row total and column total answer different questions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A PivotTable may show the same amount field twice: once as Sum and again as a percentage of a total. North has 80 of overall 150, or approximately 53.33%; South has 46.67%. Row percentages divide by each region's total: North Book is 50/80 = 62.5%. Column percentages divide by the relevant column. Always label the denominator; a filtered pivot may recalculate the denominator for its selected context. Do not compare percentages with different bases without explaining what changed."
+          },
+          {
+            "type": "example",
+            "title": "Compare two denominator choices",
+            "steps": [
+              "North Book amount=50.",
+              "Share of North total=50/80=62.5%.",
+              "Share of total sales=50/150≈33.33%."
+            ],
+            "result": "The same source total can represent different percentages."
+          }
+        ]
+      },
+      {
+        "title": "Refresh, group and diagnose unexpected totals",
+        "notes": [
+          "Inspect source range, row grain, date types, filter state and values settings."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Add a North Pen transaction of 25 to the source table, confirm it is inside the table and refresh the pivot. North total becomes 105 and grand total becomes 175. If the displayed total remains 150, inspect the source and refresh status. If grouping dates fails, confirm the dates are numerical dates rather than text and inspect whether that source type supports grouping. A PivotTable grand total for Average is calculated using underlying records, not by adding category averages. Slicers and timelines should make the filter state visible and report connections should only link compatible pivots."
+          },
+          {
+            "type": "example",
+            "title": "Verify refreshed values",
+            "steps": [
+              "Original total=150.",
+              "Add an amount of 25.",
+              "Refresh and compare against =SUM(Sales[Amount])."
+            ],
+            "result": "Expected grand total=175."
+          }
+        ]
       }
     ],
     "summary": [
       "Rows and Columns define groups; Values supplies aggregation; Filters limit the included records.",
       "Group meaningful dates or numeric bins; use source calculations or measures for accurate row-dependent results.",
       "Slicers filter categories; timelines filter dates; PivotCharts reflect compatible pivot filters.",
-      "Refresh after source updates; reconcile grand totals to the source under identical filter rules."
+      "Refresh after source updates; reconcile grand totals to the source under identical filter rules.",
+      "Choose Rows, Columns and Values according to the reporting question.",
+      "Percentage of grand total, row total and column total answer different questions.",
+      "Inspect source range, row grain, date types, filter state and values settings."
     ],
     "glossary": [
       {
@@ -2659,13 +4725,103 @@
             "text": "Never remove duplicates based only on a repeated customer or order ID unless the intended row definition makes it unique."
           }
         ]
+      },
+      {
+        "title": "Create an audit table with explicit exception flags",
+        "notes": [
+          "Preserve raw records; classify invalid values without deleting them."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Keep a Raw sheet unchanged and construct an Audit or Clean stage. Use an ID check for missing values and a duplicate count based on the actual grain. Use =IF(ISNUMBER(C2),IF(C2>=0,\"OK\",\"Negative\"),\"Invalid amount\") for an illustrative nonnegative amount rule. A negative amount can be valid for refunds, so the policy must reflect actual data meaning. Repeated keys are candidates for review, not automatic permission to delete rows. Keep any excluded records with reason codes, and distinguish missing from zero."
+          },
+          {
+            "type": "table",
+            "title": "Audit rules",
+            "headers": [
+              "Field",
+              "Expected",
+              "Exception"
+            ],
+            "rows": [
+              [
+                "ID",
+                "Required text",
+                "Missing key"
+              ],
+              [
+                "Amount",
+                "Number under stated rule",
+                "Invalid amount"
+              ],
+              [
+                "Transaction key",
+                "Unique at intended grain",
+                "Duplicate candidate"
+              ],
+              [
+                "Date",
+                "Valid in period",
+                "Outside period"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Normalize imported records without destroying identifiers",
+        "notes": [
+          "Declare types, locale and separators before conversion."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "An imported code 00042 may become numeric 42 under automatic inference. A date 03/04/2026 is ambiguous without a declared convention. Identify textual codes and numeric fields before importing CSV data; use a controlled import or Power Query where available. Preserve raw values and file metadata, including extract time and expected record count. A category mapping table can normalize descriptions only when its mappings are established; flag unmapped categories rather than guessing. Ensure a converted amount actually passes a numeric check."
+          },
+          {
+            "type": "example",
+            "title": "Reconcile an import",
+            "steps": [
+              "Raw records: 001 with 20; 002 with text 30; 003 with missing amount.",
+              "Keep IDs as text; parse text 30 numerically.",
+              "Known numeric sum 20+30=50; flag missing amount."
+            ],
+            "result": "Three records retained; two valid amounts, one missing."
+          }
+        ]
+      },
+      {
+        "title": "Publish reconciliation controls with every output",
+        "notes": [
+          "Accepted and excluded counts and numeric totals must explain the raw extract."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When raw data contains 100 records and the output contains 97, explain all three exclusions, such as two confirmed duplicates and an invalid key. Keep raw counts, accepted counts and rejection reason counts. Where amounts are valid numbers, reconcile accepted and excluded amounts to the original numeric total. Unparseable values are not automatically zero. A dashboard should consume this validated output instead of repeating inconsistent cleanup logic in every visual. Record the date of the last successful refresh and make unresolved quality problems visible."
+          },
+          {
+            "type": "example",
+            "title": "Reconcile a controlled extract",
+            "steps": [
+              "Raw numeric total 1250; accepted total 1100.",
+              "Duplicate amount 100 and rejected key amount 50.",
+              "Check 1100+100+50=1250."
+            ],
+            "result": "Numeric totals reconcile; retain two explicit rejection reasons."
+          }
+        ]
       }
     ],
     "summary": [
       "Define grain, types, mandatory fields and meaningful zeros before cleaning.",
       "Test uniqueness against the intended grain; preserve raw data and exception records.",
       "Set types and locale deliberately; keep raw IDs and date text when parsing is uncertain.",
-      "Accepted + rejected rows must equal raw rows; explain and reconcile adjustments."
+      "Accepted + rejected rows must equal raw rows; explain and reconcile adjustments.",
+      "Preserve raw records; classify invalid values without deleting them.",
+      "Declare types, locale and separators before conversion.",
+      "Accepted and excluded counts and numeric totals must explain the raw extract."
     ],
     "glossary": [
       {
@@ -2797,13 +4953,126 @@
             "text": "Averages of percentages can be misleading when denominators differ; calculate the aggregate numerator divided by aggregate denominator."
           }
         ]
+      },
+      {
+        "title": "Define a KPI from a complete summary source",
+        "notes": [
+          "Aggregate the numerator and denominator before calculating a portfolio-wide ratio."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "January revenue 1000 and cost 700 yields profit 300. February revenue 1500 and cost 1200 also yields profit 300. Total profit is 600 on revenue 2500, or a margin of 24%, not the average of the individual margins of 30% and 20%. Create a summary with Month, Revenue, Cost, Profit and Margin. Use the numerical summary to drive visuals rather than entering values into chart labels. State the period and units on the report and use a documented policy for zero revenue."
+          },
+          {
+            "type": "table",
+            "title": "KPI dataset",
+            "headers": [
+              "Month",
+              "Revenue",
+              "Cost",
+              "Profit",
+              "Margin"
+            ],
+            "rows": [
+              [
+                "Jan",
+                "1000",
+                "700",
+                "300",
+                "30%"
+              ],
+              [
+                "Feb",
+                "1500",
+                "1200",
+                "300",
+                "20%"
+              ],
+              [
+                "Total",
+                "2500",
+                "1900",
+                "600",
+                "24%"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Inspect chart source, series and scale",
+        "notes": [
+          "Exclude grand totals from a time series; label units, series and time scope."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Select only January and February observations for a time trend. Verify that month names appear on the category axis and revenue appears as the numerical series. A total is not a third month. If the data layout causes Excel to interpret rows as series instead of categories, inspect the selected chart source and change it deliberately. Use a line or column chart for these two months, with labels indicating the currency or unit. Do not use a three-dimensional chart to exaggerate differences. Different units often deserve separate charts rather than an unclear dual-axis visual."
+          },
+          {
+            "type": "example",
+            "title": "Check the trend",
+            "steps": [
+              "January revenue 1000; February revenue 1500.",
+              "Difference 500; percentage change 500/1000=50%.",
+              "Do not plot 2500 total as another month."
+            ],
+            "result": "A two-period chart shows 50% revenue growth."
+          }
+        ]
+      },
+      {
+        "title": "Dashboard layout and validation",
+        "notes": [
+          "Keep an explicit filter context and independently reconciled metric definitions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Place period and refresh status at the top, then the most important numerical indicators and a small set of supporting charts. Use consistent definitions and readable text; avoid encoding a status only through color. Excel is a worksheet canvas, not an automatically responsive web layout, so inspect intended screen sizes, zoom and print preview. When using slicers or dropdown filters, check which underlying summaries respond. A report filtered to one region should not claim to represent all regions unless that is explicitly intended. Include reconciliation controls separately from visual presentation."
+          },
+          {
+            "type": "table",
+            "title": "Review checklist",
+            "headers": [
+              "Area",
+              "Check"
+            ],
+            "rows": [
+              [
+                "KPI",
+                "Definition and denominator"
+              ],
+              [
+                "Chart",
+                "Source, axis and units"
+              ],
+              [
+                "Filter",
+                "Visible selected scope"
+              ],
+              [
+                "Data",
+                "Freshness and exceptions"
+              ],
+              [
+                "Control",
+                "Independent total"
+              ]
+            ]
+          }
+        ]
       }
     ],
     "summary": [
       "Bars compare groups; lines show time trends; scatter shows paired numerical relationships.",
       "Every KPI needs numerator, denominator, inclusion rules, unit and period.",
       "Design for the user's screen, readable labels and explicit filter context.",
-      "Honest charts disclose scales, missing values, filters and relevant uncertainty."
+      "Honest charts disclose scales, missing values, filters and relevant uncertainty.",
+      "Aggregate the numerator and denominator before calculating a portfolio-wide ratio.",
+      "Exclude grand totals from a time series; label units, series and time scope.",
+      "Keep an explicit filter context and independently reconciled metric definitions."
     ],
     "glossary": [
       {
@@ -2952,13 +5221,112 @@
             "text": "Do not report a correlation for constant variables or assume a confidence interval is valid for biased or dependent observations."
           }
         ]
+      },
+      {
+        "title": "Work through variance and mean by hand",
+        "notes": [
+          "Distinguish sample variance from population variance using independently calculated squared deviations."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "For observations 2,4,4,6,8,12, the sum is 36 and mean is 6. The median is (4+6)/2=5. Deviations from mean 6 are -4,-2,-2,0,2,6. Squaring gives 16,4,4,0,4,36, totaling 64. Population variance is 64/6, while sample variance divides by 5. Standard deviation is its square root. Excel AVERAGE, MEDIAN, VAR.P and VAR.S calculate these summaries; select the function according to whether the data describes the entire population of interest or a sample used to estimate variation."
+          },
+          {
+            "type": "table",
+            "title": "Descriptive results",
+            "headers": [
+              "Measure",
+              "Calculation",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Mean",
+                "36/6",
+                "6"
+              ],
+              [
+                "Median",
+                "(4+6)/2",
+                "5"
+              ],
+              [
+                "Range",
+                "12−2",
+                "10"
+              ],
+              [
+                "Population variance",
+                "64/6",
+                "10.6667"
+              ],
+              [
+                "Sample variance",
+                "64/5",
+                "12.8"
+              ],
+              [
+                "Sample standard deviation",
+                "√12.8",
+                "3.5777 approximately"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Inspect skew and unusual values",
+        "notes": [
+          "Examine distributions and provenance before excluding unusual values."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A dataset 2,3,4,5,100 has mean 22.8 but median 4. The large observation could represent a valid rare event or a measurement error; do not remove it simply because the mean becomes inconvenient. A histogram shows grouped frequency and a box plot summarizes spread. Bin sizes influence the resulting appearance. Investigate the source and report any exclusion policy. Distinct datasets can have equal means but very different distributions, so interpret measures of spread and location together."
+          },
+          {
+            "type": "example",
+            "title": "Mean versus median",
+            "steps": [
+              "Sum 2+3+4+5+100=114.",
+              "Mean=114/5=22.8.",
+              "Middle sorted value=4."
+            ],
+            "result": "Mean 22.8; median 4."
+          }
+        ]
+      },
+      {
+        "title": "Evaluate a prediction with held-out data",
+        "notes": [
+          "A perfect training fit does not establish reliable future prediction."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Training pairs x=1,2,3 and y=3,5,7 lie on y=2x+1. Predict at x=4 and obtain 9. If the actual subsequent observation is 10, the residual actual minus prediction is 1. A forecast based on chronological observations should be tested on later observations rather than leaking them into the fitting stage. A confidence interval for a mean and a prediction interval for a new observation answer different questions, and assumptions matter. Use a clear error definition and inspect uncertainty rather than treating high correlation as proof of accuracy."
+          },
+          {
+            "type": "example",
+            "title": "Calculate held-out error",
+            "steps": [
+              "Using y=2x+1, x=4 gives 9.",
+              "Actual=10; residual=10−9=1."
+            ],
+            "result": "Absolute error=1."
+          }
+        ]
       }
     ],
     "summary": [
       "Mean, median and percentile describe different summaries of location.",
       "Use .P for a described population and .S for the usual sample estimator.",
       "CORREL measures linear association; SLOPE and INTERCEPT define a fitted line.",
-      "Standard error estimates sampling variability; interval claims require assumptions."
+      "Standard error estimates sampling variability; interval claims require assumptions.",
+      "Distinguish sample variance from population variance using independently calculated squared deviations.",
+      "Examine distributions and provenance before excluding unusual values.",
+      "A perfect training fit does not establish reliable future prediction."
     ],
     "glossary": [
       {
@@ -3094,13 +5462,116 @@
             "text": "Do not assume constant rates, prices or demand in real-world forecasts. These examples are mathematical illustrations, not investment advice."
           }
         ]
+      },
+      {
+        "title": "Make a cash-flow and compounding table",
+        "notes": [
+          "Use consistent period units and cash-flow signs; specify assumptions rather than promising outcomes."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A fictional principal of 1000 grows at a fixed 5% annual rate under end-of-year compounding with no additional payments or fees. At the end of year one it is 1050; at the end of year two it is 1102.50. FV(5%,2,0,-1000) expresses the initial payment as negative and the future receipt as positive. PV reverses that relationship. This calculation assumes the stated fixed rate and period; actual investments may have variable rates, expenses or losses. Model cash flows at the times they actually occur, and do not include a time-zero amount inside an ordinary period-end NPV calculation."
+          },
+          {
+            "type": "table",
+            "title": "Illustrative compounding",
+            "headers": [
+              "Year",
+              "Opening",
+              "Interest",
+              "Closing"
+            ],
+            "rows": [
+              [
+                "1",
+                "1000",
+                "50",
+                "1050"
+              ],
+              [
+                "2",
+                "1050",
+                "52.50",
+                "1102.50"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Build a target-profit scenario",
+        "notes": [
+          "Separate decision variables, assumptions, constraints and output."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A fictional production model has price 20, variable cost 12 and fixed expenses 400. Profit is 8Q−400. A target profit of 120 requires Q=(120+400)/8=65. In supported Excel desktop software, Goal Seek can set the profit cell to 120 by changing the quantity cell. If capacity is 60, the target is infeasible under the stated assumptions. Solver can optimize a constrained problem but cannot compensate for an incorrect objective or omitted constraint. The arithmetic solution is a check rather than a commitment to a production decision."
+          },
+          {
+            "type": "example",
+            "title": "Verify the target quantity",
+            "steps": [
+              "Q=65; unit contribution=8.",
+              "65×8=520.",
+              "Subtract 400 fixed expenses."
+            ],
+            "result": "Profit=120; capacity constraint of 60 prevents this result."
+          }
+        ]
+      },
+      {
+        "title": "Build a two-variable sensitivity matrix",
+        "notes": [
+          "Sensitivity describes conditional outcomes, not the likelihood of each scenario."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "With unit cost 12 and fixed expenses 400, compute profit for quantities 40,50,60 and prices 18,20,22. Use mixed references in a grid: quantity in column A, prices in row one, fixed assumptions in separately labelled cells. The center scenario of quantity 50 and price 20 breaks even. At lower prices the contribution per unit falls; at higher prices it rises. Document scenarios and do not assume these values predict actual demand. Evaluate constraints separately and maintain the base case as a clear reference."
+          },
+          {
+            "type": "table",
+            "title": "Profit sensitivity",
+            "headers": [
+              "Quantity",
+              "Price 18",
+              "Price 20",
+              "Price 22"
+            ],
+            "rows": [
+              [
+                "40",
+                "-160",
+                "-80",
+                "0"
+              ],
+              [
+                "50",
+                "-100",
+                "0",
+                "100"
+              ],
+              [
+                "60",
+                "-40",
+                "80",
+                "200"
+              ]
+            ]
+          }
+        ]
       }
     ],
     "summary": [
       "Match rate to period; respect cash-flow signs; NPV usually starts discounting at period one.",
       "Goal Seek adjusts one input for a target; Solver optimizes under explicit constraints.",
       "Scenario analysis changes assumptions; sensitivity analysis maps outputs as inputs vary.",
-      "Validate forecasts on later data and state the assumptions and uncertainty."
+      "Validate forecasts on later data and state the assumptions and uncertainty.",
+      "Use consistent period units and cash-flow signs; specify assumptions rather than promising outcomes.",
+      "Separate decision variables, assumptions, constraints and output.",
+      "Sensitivity describes conditional outcomes, not the likelihood of each scenario."
     ],
     "glossary": [
       {
@@ -3251,13 +5722,117 @@
             "text": "A left join can still increase row count after expanding one-to-many matches. Validate join cardinality before using the output."
           }
         ]
+      },
+      {
+        "title": "Build a source-to-report query from an original table",
+        "notes": [
+          "Specify applied steps and independently reconcile the output."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Take a source of OrderID, Qty and Price with rows O1 2 10, O2 3 20 and O3 1 25. Open it with an available From Table/Range connector. Confirm headers, assign text type to OrderID, whole number to Qty and numerical type to Price. Add a custom Amount column [Qty]*[Price]. Inspect nulls and errors before loading the output to a worksheet or supported model. Power Query retains the transformation steps so refresh can reproduce the process; changed source schemas may still cause failures."
+          },
+          {
+            "type": "table",
+            "title": "Expected query output",
+            "headers": [
+              "ID",
+              "Qty",
+              "Price",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "O1",
+                "2",
+                "10",
+                "20"
+              ],
+              [
+                "O2",
+                "3",
+                "20",
+                "60"
+              ],
+              [
+                "O3",
+                "1",
+                "25",
+                "25"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Reconcile output",
+            "steps": [
+              "Input 3 rows; output 3 rows.",
+              "2×10 + 3×20 + 1×25=105."
+            ],
+            "result": "Expected amount total=105."
+          }
+        ]
+      },
+      {
+        "title": "Understand merge cardinality and unmatched records",
+        "notes": [
+          "Check right-side key uniqueness before expanding a merged column."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "If a three-row sales table is merged against a product dimension with two P2 entries, expanding matching results can repeat sales rows. This may be legitimate for a one-to-many requirement but not for a report that expects one output row per transaction. Investigate duplicate dimension keys and missing matches before expanding. A left anti merge can isolate left rows without a match. Append uses column names rather than column positions, so differing labels produce separate columns unless deliberately normalized. Join and append transformations are not interchangeable."
+          },
+          {
+            "type": "table",
+            "title": "Join choices",
+            "headers": [
+              "Requirement",
+              "Operation"
+            ],
+            "rows": [
+              [
+                "Keep all primary rows",
+                "Left outer"
+              ],
+              [
+                "Keep matched rows",
+                "Inner"
+              ],
+              [
+                "Identify unmatched primary rows",
+                "Left anti"
+              ],
+              [
+                "Stack same-grain tables",
+                "Append"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Parameterize refresh and publish control totals",
+        "notes": [
+          "Record the query parameter, input count, output count, errors and successful refresh time."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A configurable PeriodStart parameter is useful when the period changes between runs. Give it a date type and apply a documented selection to the source dates; do not hard-code different dates in several steps. A control view can list the parameter, input count, accepted count, rejected records and final amount. A successful refresh does not prove semantic correctness if input schemas or record definitions changed. Inspect errors and dependencies after source changes. Ensure recipients have appropriate source access, and confirm that required connectors and transformation options exist on their platform."
+          }
+        ]
       }
     ],
     "summary": [
       "Connect → inspect → type → clean → load; retain the raw source and exception trail.",
       "Append stacks records; merge matches keys; inspect unmatched and multi-match records.",
       "M let binds transformation steps; in selects the result. Unpivot makes wider data longer.",
-      "Parameters make query inputs explicit; refresh reruns steps and requires verification."
+      "Parameters make query inputs explicit; refresh reruns steps and requires verification.",
+      "Specify applied steps and independently reconcile the output.",
+      "Check right-side key uniqueness before expanding a merged column.",
+      "Record the query parameter, input count, output count, errors and successful refresh time."
     ],
     "glossary": [
       {
@@ -3398,13 +5973,98 @@
             "text": "A many-to-many match is not automatically a correct replacement for a unique dimension key. Investigate duplicates and grain first."
           }
         ]
+      },
+      {
+        "title": "Build a fact and dimension model from an actual sample",
+        "notes": [
+          "Use unique lookup keys and repeated fact keys; verify relationship cardinality."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Create Products with P1 Pen and P2 Book. Create Sales with four observations: P1 quantity 2 price 10, P1 quantity 3 price 10, P2 quantity 1 price 25 and P2 quantity 2 price 25. In a supported Excel Data Model, relate Products[ProductID] to Sales[ProductID]. Products has one row per product; Sales has one row per transaction. A category filter from Products can narrow the related fact rows without duplicating product attributes into every transaction. Add a separate date table if calendar analysis needs consistent periods. Before joining, check for repeated product dimension keys and unmatched sales keys."
+          },
+          {
+            "type": "table",
+            "title": "Fact sample",
+            "headers": [
+              "ProductID",
+              "Qty",
+              "Price",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "P1",
+                "2",
+                "10",
+                "20"
+              ],
+              [
+                "P1",
+                "3",
+                "10",
+                "30"
+              ],
+              [
+                "P2",
+                "1",
+                "25",
+                "25"
+              ],
+              [
+                "P2",
+                "2",
+                "25",
+                "50"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Measure evaluation and weighted totals",
+        "notes": [
+          "Define ratios as numerator divided by denominator in the same filter context."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Revenue defined as SUMX(Sales,Sales[Qty]*Sales[Price]) is 50 for P1 and 75 for P2, total 125. Total quantity is eight. Average selling price can be defined using DIVIDE([Revenue],[Units]), yielding 125/8=15.625. The product-level average prices are 10 and 25; their unweighted average would be 17.5 and would incorrectly give both groups the same influence. A DAX measure recalculates in the selected filter context rather than storing a separate number for each fact row. Check group-level output, grand total and behavior when the denominator is zero."
+          },
+          {
+            "type": "example",
+            "title": "Reconcile average selling price",
+            "steps": [
+              "P1 units=5 and revenue=50; P2 units=3 and revenue=75.",
+              "Combined revenue=125, units=8.",
+              "Divide 125 by 8."
+            ],
+            "result": "Weighted selling price=15.625."
+          }
+        ]
+      },
+      {
+        "title": "Investigate model errors and filter propagation",
+        "notes": [
+          "Check data types, relationship status, unmatched keys and measure definitions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "If a transaction uses ProductID P9 and Products lacks it, do not silently assign another category. Flag unmatched facts and review the lookup table according to a documented source policy. Establish deliberate relationship directions, and test selecting a category and date independently. A calculated column evaluates row by row, while a measure aggregates in context. CALCULATE can alter context, so check whether its constraints replace or add to existing filters. The examples can be followed by arithmetic without Excel, but proprietary Data Model execution must be verified in a supported host."
+          }
+        ]
       }
     ],
     "summary": [
       "Fact = events; dimension = descriptive keys; one-to-many relationships need unique lookup keys.",
       "Inspect model keys and relationships rather than assuming matching field names prove a valid join.",
       "Columns evaluate by row; measures respond to filter context; SUMX iterates an expression per row.",
-      "Validate each filter context and grand total independently."
+      "Validate each filter context and grand total independently.",
+      "Use unique lookup keys and repeated fact keys; verify relationship cardinality.",
+      "Define ratios as numerator divided by denominator in the same filter context.",
+      "Check data types, relationship status, unmatched keys and measure definitions."
     ],
     "glossary": [
       {
@@ -3556,13 +6216,93 @@
             "text": "Do not run unknown macros or bypass enterprise trust policy. The example is explained and not executed in a desktop VBA runtime."
           }
         ]
+      },
+      {
+        "title": "Understand recorded code before running it",
+        "notes": [
+          "Prefer explicit workbook and worksheet objects instead of assuming the active cell or sheet."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The recorder can produce Select and Activate commands that reflect the user's current actions. Such code may break when another sheet is active. A more reliable routine identifies its workbook, worksheet and range explicitly. Option Explicit requires declarations. A Sub procedure may contain local variables, loops and conditional branches, and ends with End Sub. The VBA editor can show source and the Immediate Window on supported desktop editions. Store trusted VBA in a macro-capable file and preserve source data before running a write operation. Never enable unknown macros just to complete a learning exercise."
+          },
+          {
+            "type": "table",
+            "title": "VBA structure",
+            "headers": [
+              "Element",
+              "Role"
+            ],
+            "rows": [
+              [
+                "Option Explicit",
+                "Require declarations"
+              ],
+              [
+                "Sub … End Sub",
+                "Procedure boundary"
+              ],
+              [
+                "Dim … As Long",
+                "Declare integer variable"
+              ],
+              [
+                "Set ws = …",
+                "Assign a worksheet object"
+              ],
+              [
+                "For … Next",
+                "Repeat a bounded operation"
+              ],
+              [
+                "Exit Sub",
+                "Finish normal procedure flow"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Trace a complete read-only VBA loop",
+        "notes": [
+          "Validate numeric cells before summing and report the exact invalid address."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Consider Data!B2:B4 holding 10,20,30. A read-only procedure can use For Each over the three cells, assign cell.Value2 to a Variant and test whether it is an error or the expected numerical type. Normal Excel numeric cell values read through Value2 are Doubles; blank, text and Boolean entries need different treatment. Do not automatically convert every numeric-looking identifier to a number. Sum only validated input, and print the total to the Immediate Window. A production routine also needs a missing-sheet or other runtime error policy; this illustrative code has no write operation."
+          },
+          {
+            "type": "code",
+            "language": "vba",
+            "source": "Option Explicit\nSub SumThreeValues()\n    Dim ws As Worksheet, cell As Range\n    Dim v As Variant, total As Double\n    Set ws = ThisWorkbook.Worksheets(\"Data\")\n    For Each cell In ws.Range(\"B2:B4\")\n        v = cell.Value2\n        If IsError(v) Then\n            Debug.Print \"Error: \" & cell.Address\n            Exit Sub\n        End If\n        If VarType(v) <> vbDouble Then\n            Debug.Print \"Expected number: \" & cell.Address\n            Exit Sub\n        End If\n        total = total + CDbl(v)\n    Next cell\n    Debug.Print total\nEnd Sub",
+            "output": "60",
+            "explanation": "With the documented numeric input, the loop adds 10+20+30. It reports a cell address for invalid input and modifies no cells. Expected output traced independently; VBA runtime not executed."
+          }
+        ]
+      },
+      {
+        "title": "Events and controlled writes",
+        "notes": [
+          "Bound the target range and handle failures without suppressing security or hiding errors."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Worksheet_Change can respond to direct edits; modifying other cells from an event can trigger further events. Use an explicit target check and avoid unnecessary writes. If application events are temporarily disabled, restore their original state on both normal and failure paths. Record a clear error or status and preserve original data; do not conceal failures with broad On Error Resume Next. Macro code can do more than spreadsheet computations, so review source and trust settings before running it. Teaching examples are not permission to bypass organizational macro policy."
+          }
+        ]
       }
     ],
     "summary": [
       "Record to learn operations; prefer explicit workbook and range references.",
       "Declare variables, use clear conditions, and qualify workbook/worksheet/range objects.",
       "Handle failures explicitly; event code must avoid recurrence and restore application state.",
-      "Keep macro policy intact; review and test on a copy; document paths, input and outputs."
+      "Keep macro policy intact; review and test on a copy; document paths, input and outputs.",
+      "Prefer explicit workbook and worksheet objects instead of assuming the active cell or sheet.",
+      "Validate numeric cells before summing and report the exact invalid address.",
+      "Bound the target range and handle failures without suppressing security or hiding errors."
     ],
     "glossary": [
       {
@@ -3705,13 +6445,84 @@
             "text": "Do not assume office automation is available on every license or mobile device. These scripts are not executed by this learning platform."
           }
         ]
+      },
+      {
+        "title": "Understand the workbook API and input shape",
+        "notes": [
+          "The Excel host supplies the workbook argument; ranges read and write rectangular arrays."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The main function has workbook as its first parameter with type ExcelScript.Workbook. Use workbook.getWorksheet with an expected name and confirm it returns a worksheet. A range getValues call returns a two-dimensional array: the first dimension represents rows, the second columns. A simple A2:C4 range contains three rows, each with three cells. Test types and dimensions before computing or writing. An ordinary standalone JavaScript runtime does not supply these workbook objects; the host does. Account, licensing and administrator settings determine whether Office Scripts is available."
+          },
+          {
+            "type": "table",
+            "title": "Array shapes",
+            "headers": [
+              "Expression",
+              "Result shape"
+            ],
+            "rows": [
+              [
+                "getRange(\"A2:A4\").getValues()",
+                "3 × 1"
+              ],
+              [
+                "getRange(\"A2:C4\").getValues()",
+                "3 × 3"
+              ],
+              [
+                "setValues([[1,2]])",
+                "1 × 2 destination"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Design repeatable output instead of repeated append",
+        "notes": [
+          "Read and validate input before writing a defined output range; decide what subsequent runs do."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Read two rows of quantity and price as [[2,10],[3,20]]. Validate the two numeric cells per row and compute line amounts in memory. The expected output is [[20],[60]], a two-row one-column array suitable for a matching destination range. If the script repeats, overwrite the same controlled report cells rather than append a duplicate output. Validate both source and destination worksheets, and report a failure before declaring success. Batch operations generally make the intended read and write boundaries easier to inspect, but actual performance depends on the host and workload."
+          },
+          {
+            "type": "example",
+            "title": "Trace the two-row calculation",
+            "steps": [
+              "Input [[2,10],[3,20]].",
+              "Compute 2×10 and 3×20.",
+              "Output [[20],[60]]."
+            ],
+            "result": "Amounts 20 and 60; total 80."
+          }
+        ]
+      },
+      {
+        "title": "Operational lifecycle and version restrictions",
+        "notes": [
+          "Document permissions, inputs, repeated-run behavior and errors; keep a manual example visible."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Office Scripts can integrate with supported automation workflows, but those services can impose subscription, connector and administrator constraints. Define whether a script reads a workbook, changes named ranges or sends data to another service. Do not store secrets in code or worksheets. If a named sheet is missing, report the cause and stop rather than silently writing elsewhere. VBA and Office Scripts use different languages and APIs and cannot be converted simply by copying source between editors. Explain the expected outputs independently; the actual script host and licensing still require verification."
+          }
+        ]
       }
     ],
     "summary": [
       "Office Scripts uses TypeScript and main(workbook: ExcelScript.Workbook); eligibility varies.",
       "Read arrays in batches; validate expected sheet, range, types and shape before writes.",
       "Fail clearly, avoid partial writes, and design repeated execution deliberately.",
-      "VBA and Office Scripts use different languages, APIs, execution models and platform requirements."
+      "VBA and Office Scripts use different languages, APIs, execution models and platform requirements.",
+      "The Excel host supplies the workbook argument; ranges read and write rectangular arrays.",
+      "Read and validate input before writing a defined output range; decide what subsequent runs do.",
+      "Document permissions, inputs, repeated-run behavior and errors; keep a manual example visible."
     ],
     "glossary": [
       {
@@ -3860,13 +6671,96 @@
             "text": "A hidden sheet or password-protected worksheet is not a secure method for distributing confidential source records."
           }
         ]
+      },
+      {
+        "title": "Create a workbook with explicit data lineage",
+        "notes": [
+          "Separate inputs, clean output, assumptions, calculations, report and control checks."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "First identify the source grain and fields; preserve the raw extract. Normalize data in Clean and place adjustable assumptions in Settings. Model calculations consume those inputs, while Report displays only confirmed summaries. A Checks sheet reconciles independent control totals, exceptions and the last successful refresh. A small workbook may combine areas sensibly, but their responsibilities should remain clear. Use meaningful names and labels so a different reader can trace a displayed number back to its source without guessing. Document expected row counts and definitions before automating calculations."
+          },
+          {
+            "type": "table",
+            "title": "Data lineage",
+            "headers": [
+              "Stage",
+              "Content"
+            ],
+            "rows": [
+              [
+                "Raw",
+                "Preserved input"
+              ],
+              [
+                "Clean",
+                "Validated rows and exceptions"
+              ],
+              [
+                "Settings",
+                "Rate and date assumptions"
+              ],
+              [
+                "Model",
+                "Calculation and aggregation"
+              ],
+              [
+                "Report",
+                "Summary and visual"
+              ],
+              [
+                "Checks",
+                "Independent reconciliation"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Improve performance without sacrificing accuracy",
+        "notes": [
+          "Measure before and after; avoid repeated scans and opaque recalculation settings."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "If a report shows one total in ten places, calculate it once and reference the result rather than copy the same expensive range scan into ten different cells. Use helper columns or LET when the calculation becomes clearer, and avoid unnecessarily wide array ranges. Volatile functions and dependency chains can affect recalculation. Performance is workload-dependent, so test with realistic rows and formulas. Manual calculation mode may leave displayed numbers stale; avoid using it as a concealed optimization. Keep validation checks and choose a simpler formula when it expresses the same policy accurately."
+          },
+          {
+            "type": "example",
+            "title": "Consolidate repeated logic",
+            "steps": [
+              "Report requires the same verified amount across ten views.",
+              "Put the single definition in an identified summary cell.",
+              "Reference the result in each view with the same scope."
+            ],
+            "result": "One auditable calculation definition; measure actual speed instead of promising a fixed gain."
+          }
+        ]
+      },
+      {
+        "title": "Review protection, access and handover requirements",
+        "notes": [
+          "Do not treat worksheet editing protection as confidentiality; confirm outputs and permissions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Inspect external links, source connections, sensitive fields and hidden sheets before sharing a workbook. Worksheet protection restricts selected editing actions and workbook structure controls can restrict sheet changes, but these are not a confidentiality boundary. Use approved access controls and where applicable file protection for sensitive data. Unlock only intended input cells and annotate required assumptions. Handover documentation should explain refresh, source schema, version compatibility, data exclusions, formulas and known limits. Verify representative source records and independent totals, and preserve an approved backup before structural revisions."
+          }
+        ]
       }
     ],
     "summary": [
       "Separate raw data, assumptions, transformations and output; document ownership and refresh procedure.",
       "Reduce redundant work, use bounded ranges where appropriate, and confirm calculation mode.",
       "Reconcile multiple paths and document assumptions, exceptions and changes.",
-      "Worksheet protection is editing control, not a confidentiality guarantee; use accessible labels."
+      "Worksheet protection is editing control, not a confidentiality guarantee; use accessible labels.",
+      "Separate inputs, clean output, assumptions, calculations, report and control checks.",
+      "Measure before and after; avoid repeated scans and opaque recalculation settings.",
+      "Do not treat worksheet editing protection as confidentiality; confirm outputs and permissions."
     ],
     "glossary": [
       {
@@ -4003,13 +6897,150 @@
             "text": "These datasets are simplified teaching examples, not a claim that a live workbook, external connector or licensed Excel add-in was executed."
           }
         ]
+      },
+      {
+        "title": "Construct the sales workbook using exact cell addresses",
+        "notes": [
+          "Reproduce the original data, formulas, clean output and report control cells."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "On Raw, create headers ID, Region, Product, Qty, Price, Amount in A1:F1. Enter S1 North Pen 2 10, S2 South Book 3 20, S3 North Book 1 20 and the confirmed copied S3 record. In F2 use =D2*E2 and fill through F5: 20,60,20,20. Copy the accepted first three records into Clean and retain the rejected copy in Exceptions. On Report, list North and South in A2:A3; use =SUMIF(Clean!B2:B4,A2,Clean!F2:F4) in B2 and fill down. Compare all quantities with independently computed control totals."
+          },
+          {
+            "type": "table",
+            "title": "Expected output",
+            "headers": [
+              "Metric",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Raw rows",
+                "4"
+              ],
+              [
+                "Accepted rows",
+                "3"
+              ],
+              [
+                "Rejected rows",
+                "1"
+              ],
+              [
+                "North",
+                "40"
+              ],
+              [
+                "South",
+                "60"
+              ],
+              [
+                "Accepted total",
+                "100"
+              ],
+              [
+                "Raw total",
+                "120"
+              ],
+              [
+                "Rejected amount",
+                "20"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Construct a profit scenario grid with mixed references",
+        "notes": [
+          "Use one formula filled across and down, with fixed input assumptions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Place prices 20,25,30 in B1:D1 and quantities 10,20,30 in A2:A4. Put unit cost 15 in F1 and fixed expenses 200 in F2. Enter =$A2*(B$1-$F$1)-$F$2 in B2, fill across then down. The reference fixes the quantity column, price header row and two assumption cells. B2 evaluates to 10×5−200=-150; C3 yields 20×10−200=0; D4 gives 30×15−200=250. This is a fictional sensitivity calculation, and the matrix does not predict actual demand."
+          },
+          {
+            "type": "table",
+            "title": "Scenario results",
+            "headers": [
+              "Quantity",
+              "20",
+              "25",
+              "30"
+            ],
+            "rows": [
+              [
+                "10",
+                "-150",
+                "-100",
+                "-50"
+              ],
+              [
+                "20",
+                "-100",
+                "0",
+                "100"
+              ],
+              [
+                "30",
+                "-50",
+                "100",
+                "250"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Reconcile a refreshable model by month and product",
+        "notes": [
+          "Prove that the same four fact records aggregate to the same total across dimensions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Build Products with P1 Pen and P2 Notebook. January sales P1 quantity 2 price 10 and P2 quantity 1 price 30 produce amounts 20 and 30. February sales P1 quantity 3 price 10 and P2 quantity 2 price 30 produce 30 and 60. Append datasets retaining Month, confirm four rows and add Amount. In a supported model, relate unique product keys to fact keys; otherwise use a verified lookup and ordinary PivotTable. Summarize by Month and Product, then reconcile the two views against the fact total. Log unmatched keys and refresh status."
+          },
+          {
+            "type": "table",
+            "title": "Reconciliation outputs",
+            "headers": [
+              "Grouping",
+              "Amounts",
+              "Grand total"
+            ],
+            "rows": [
+              [
+                "Month",
+                "Jan 50; Feb 90",
+                "140"
+              ],
+              [
+                "Product",
+                "Pen 50; Notebook 90",
+                "140"
+              ],
+              [
+                "Raw facts",
+                "20+30+30+60",
+                "140"
+              ]
+            ]
+          }
+        ]
       }
     ],
     "summary": [
       "Sales report: accepted total 100, rejected duplicate 20, raw numeric total 120.",
       "Case model: base break-even 20 units; target profit 100 requires 30 units.",
       "Model revenue: Jan 50, Feb 90; Pen 50, Notebook 90; grand total 140.",
-      "Every case reconciles accepted, excluded and aggregate data; report assumptions and exceptions."
+      "Every case reconciles accepted, excluded and aggregate data; report assumptions and exceptions.",
+      "Reproduce the original data, formulas, clean output and report control cells.",
+      "Use one formula filled across and down, with fixed input assumptions.",
+      "Prove that the same four fact records aggregate to the same total across dimensions."
     ],
     "glossary": [
       {
