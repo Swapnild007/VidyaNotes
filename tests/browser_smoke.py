@@ -219,6 +219,67 @@ def check_offline(browser,base):
     print("PASS completed-cache offline reload and navigation/search without network", flush=True)
 
 
+def check_legacy_cache_upgrade(browser,root,temporary):
+    import shutil
+    folder=temporary/"VidyaNotes-upgrade"
+    shutil.copytree(DIST,folder)
+    info=json.loads((folder/"build-info.json").read_text())
+    version=info["version"]
+    release=folder/"assets"/"releases"
+    (release/version).rename(release/"legacy")
+    index=folder/"index.html"
+    index.write_text(index.read_text().replace("/"+version+"/","/legacy/"))
+    content=release/"legacy"/"content.js"
+    data=json.loads(content.read_text().removeprefix("export const DATA = ").strip().removesuffix(";"))
+    track=next(t for t in data["catalog"] if t["id"]=="excel")
+    track["modules"]=track["modules"][:2]
+    track["modules"][0]["lessons"]=track["modules"][0]["lessons"][:3]
+    track["modules"][1]["lessons"]=track["modules"][1]["lessons"][:2]
+    allowed={i for m in track["modules"] for i in m["lessons"]}
+    data["lessons"]=[l for l in data["lessons"] if l["track"]!="excel" or l["id"] in allowed]
+    data["version"]="legacy"
+    content.write_text("export const DATA = "+json.dumps(data)+";\n")
+    assets=["./","index.html","manifest.webmanifest","assets/logo.svg"]+["assets/releases/legacy/"+p.name for p in (release/"legacy").iterdir() if p.is_file()]
+    # Model the previous version's cache-first navigation behavior.
+    legacy="""const CACHE='vidyanotes-v1-'+self.registration.scope+'-legacy';
+const INDEX=new URL('index.html',self.registration.scope).href;
+const ASSETS=@@ASSETS@@;
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
+  e.respondWith(caches.open(CACHE).then(async c=>{
+    if(e.request.mode==='navigate')return (await c.match(INDEX))||fetch(e.request);
+    return (await c.match(e.request))||fetch(e.request);
+  }));
+});"""
+    (folder/"sw.js").write_text(legacy.replace("@@ASSETS@@",json.dumps(assets)))
+    base=root+"/VidyaNotes-upgrade/"
+    context=browser.new_context(viewport={"width":390,"height":844})
+    page=context.new_page()
+    expect_view(page,base,"#/course/excel","Microsoft Excel")
+    expect(page.locator(".lesson-row")).to_have_count(5)
+    page.wait_for_function("() => navigator.serviceWorker.controller !== null",timeout=20000)
+    page.evaluate("() => localStorage.setItem('vidyanotes-upgrade-test','preserved')")
+    # Publish the new files at the same URL, as GitHub Pages would.
+    shutil.copytree(DIST,folder,dirs_exist_ok=True)
+    page.evaluate("async () => {const r=await navigator.serviceWorker.getRegistration();await r.update();}")
+    actual_count=sum(len(m["lessons"]) for t in TRACKS if t["id"]=="excel" for m in t["modules"])
+    # New worker skips waiting once its coherent asset set is cached. The
+    # update-aware client reloads on controllerchange; a legacy client may
+    # require one ordinary reload after activation.
+    page.wait_for_function("async version => {const keys=await caches.keys();return keys.some(k=>k.endsWith('-'+version))&&!keys.some(k=>k.endsWith('-legacy'))}",arg=version,timeout=30000)
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator(".lesson-row")).to_have_count(actual_count)
+    expect(page.locator(".status-footer")).to_contain_text(version[:10])
+    assert page.evaluate("() => localStorage.getItem('vidyanotes-upgrade-test')")=="preserved"
+    context.set_offline(True)
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator(".lesson-row")).to_have_count(actual_count)
+    context.close()
+    print("PASS legacy cache upgrade: five old readings replaced with current course, local data retained, new version available offline",flush=True)
+
+
 def check_web_example(browser,root,temporary):
     lesson=IDS["web-files-and-layers"]
     snippets={b["language"]:b["source"] for s in lesson["sections"] for b in s["blocks"] if b["type"]=="code"}
@@ -258,6 +319,7 @@ def main():
                         check_routes(browser,base,w,h,exhaustive=(w in [320,1440]))
                     check_interactions(browser,base)
                     check_offline(browser,base)
+                    check_legacy_cache_upgrade(browser,root,temporary)
                     check_web_example(browser,root,temporary)
                     if os.environ.get("CAPTURE_SCREENSHOTS"):
                         folder=ROOT/"test-results";folder.mkdir(exist_ok=True)
