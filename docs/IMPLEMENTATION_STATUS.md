@@ -2,19 +2,19 @@
 
 ## Scope
 
-The curriculum specification defines six primary subjects and 152 non-overlapping baseline module entries. This first development milestone creates a structured, usable reader and the first 21 original manuscripts in 8 drafted modules:
+The curriculum specification defines six primary subjects and 152 non-overlapping baseline module entries. The reader now includes 25 original manuscripts in 9 drafted modules, including the four mathematics foundations chapters for AI:
 
 | Subject | Authored lessons | Drafted modules | Baseline modules |
 |---|---:|---:|---:|
-| AI | 3 | 1 | 38 |
+| AI | 7 | 2 | 38 |
 | Full Stack | 3 | 1 | 27 |
 | Excel | 5 | 2 | 22 |
 | Power BI | 3 | 1 | 19 |
 | Tableau | 3 | 1 | 17 |
 | Python & Programming | 4 | 2 | 29 |
-| Total | 21 | 8 | 152 |
+| Total | 25 | 9 | 152 |
 
-A drafted module is not a completed or reviewed module. Some drafted modules have further topics remaining. No blank content is displayed as a completed lesson. All editorial and technical review records must be completed before release, with module-level coverage evidence and lesson-level review evidence. The remaining 144 modules have no authored lessons yet.
+A drafted module is not a completed or reviewed module. Some drafted modules have further topics remaining. No blank content is displayed as a completed lesson. All editorial and technical review records must be completed before release, with module-level coverage evidence and lesson-level review evidence. The remaining 143 modules have no authored lessons yet.
 
 ## Implemented functionality
 
@@ -37,4 +37,4 @@ A drafted module is not a completed or reviewed module. Some drafted modules hav
 - The 14 checks in the baseline audit are engineering safeguards, not a comprehensive penetration test, full accessibility certification or proof of educational completeness.
 - Completely author the remaining scope, review reference mappings and version-sensitive product details, and record substantive coverage evidence before publication. Technical checks cannot replace expert editorial review.
 
-**Publication decision: NO-GO until the entire approved curriculum is genuinely complete and verified.**
+**Academic release decision: NO-GO until the entire approved curriculum is genuinely complete and verified. The verified development preview is available for UI and draft lesson review.**
