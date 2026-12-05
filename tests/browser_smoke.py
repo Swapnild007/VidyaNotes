@@ -104,9 +104,9 @@ def check_interactions(browser, base):
     expect(page.locator(".notebook-notes")).to_have_count(len(IDS["excel-references"]["sections"]))
     page.get_by_role("button",name="Copy notebook",exact=True).click()
     # Clipboard availability depends on the runner; both native and selectable fallback are functional.
-    page.wait_for_function("document.querySelector('#copy-dialog').open || (document.querySelector('#notification').hidden === false && document.querySelector('#notification').textContent === 'Notes copied.')")
+    page.wait_for_function("() => document.querySelector('#copy-dialog').open || (document.querySelector('#notification').hidden === false && document.querySelector('#notification').textContent === 'Notes copied.')")
     try:
-        text=page.evaluate("navigator.clipboard.readText()")
+        text=page.evaluate("() => navigator.clipboard.readText()")
     except Exception:
         text=""
     if "Relative, absolute and mixed cell references" not in text:
@@ -160,11 +160,11 @@ def check_interactions(browser, base):
     expect(page.locator("html")).to_have_attribute("data-theme","dark")
 
     expect_view(page,base,"#/read/python-code-execution",IDS["python-code-execution"]["title"])
-    page.evaluate("window.scrollTo(0, 1000)")
-    page.wait_for_function("JSON.parse(localStorage.getItem('vidyanotes.state.v1')).positions['python-code-execution'] >= 900")
+    page.evaluate("() => window.scrollTo(0, 1000)")
+    page.wait_for_function("() => (JSON.parse(localStorage.getItem('vidyanotes.state.v1') || '{}').positions || {})['python-code-execution'] >= 900")
     page.reload(wait_until="domcontentloaded")
     expect(page.locator("main h1")).to_have_text(IDS["python-code-execution"]["title"])
-    page.wait_for_function("window.scrollY >= 900")
+    page.wait_for_function("() => window.scrollY >= 900")
     expect_view(page,base,"#/")
     expect(page.locator(".continue-card")).to_contain_text(IDS["python-code-execution"]["title"])
     page.locator(".continue-card").click()
@@ -174,7 +174,7 @@ def check_interactions(browser, base):
     page.locator("#font-select").select_option("large")
     expect(page.locator("html")).to_have_attribute("data-theme","paper")
     page.get_by_role("button",name="Close preferences").click()
-    widths=page.evaluate("[innerWidth,document.documentElement.scrollWidth]")
+    widths=page.evaluate("() => [innerWidth,document.documentElement.scrollWidth]")
     assert widths[1]<=widths[0]+1, f"Large-text overflow: {widths}"
     assert_clean(errors,external)
     context.close()
@@ -186,7 +186,7 @@ def check_offline(browser,base):
     page=context.new_page()
     errors, external=watch(page,base)
     expect_view(page,base,"#/")
-    page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=20000)
+    page.wait_for_function("() => navigator.serviceWorker.controller !== null",timeout=20000)
     context.set_offline(True)
     expect_view(page,base,"#/read/powerbi-semantic-model",IDS["powerbi-semantic-model"]["title"])
     page.reload(wait_until="domcontentloaded")
