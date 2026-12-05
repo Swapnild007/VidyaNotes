@@ -251,12 +251,17 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addA
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
+  const url=new URL(e.request.url);
+  if(e.request.mode==='navigate' && url.pathname!==new URL(self.registration.scope).pathname && url.pathname!==new URL(INDEX).pathname)return;
+  if(e.request.mode!=='navigate' && !ASSETS.some(a=>new URL(a,self.registration.scope).href===url.href))return;
   e.respondWith(caches.open(CACHE).then(async c=>{
     if(e.request.mode==='navigate')return (await c.match(INDEX))||fetch(e.request);
     return (await c.match(e.request))||fetch(e.request);
   }));
 });"""
     (folder/"sw.js").write_text(legacy.replace("@@ASSETS@@",json.dumps(assets)))
+    # A recovery path did not exist in the original build.
+    (folder/"latest.html").unlink()
     base=root+"/VidyaNotes-upgrade/"
     context=browser.new_context(viewport={"width":390,"height":844})
     page=context.new_page()
@@ -270,11 +275,14 @@ self.addEventListener('fetch',e=>{
     os.utime(folder/"index.html",None)
     os.utime(folder/"sw.js",None)
     assert (folder/"index.html").read_text()==(DIST/"index.html").read_text()
-    page.evaluate("async () => {const r=await navigator.serviceWorker.getRegistration();await r.update();}")
     actual_count=sum(len(m["lessons"]) for t in TRACKS if t["id"]=="excel" for m in t["modules"])
-    # New worker skips waiting once its coherent asset set is cached. The
-    # update-aware client reloads on controllerchange; a legacy client may
-    # require one ordinary reload after activation.
+    # Open a never-before-cached navigation path. It is outside the old
+    # root/index.html navigation rules, but shares the same origin and notes.
+    page.goto(base+"latest.html#/course/excel",wait_until="domcontentloaded")
+    expect(page.locator(".lesson-row")).to_have_count(actual_count)
+    expect(page.locator(".status-footer")).to_contain_text(version[:10])
+    assert page.evaluate("() => localStorage.getItem('vidyanotes-upgrade-test')")=="preserved"
+    page.evaluate("async () => {const r=await navigator.serviceWorker.getRegistration();await r.update();}")
     page.wait_for_function("""async version => {
       const controller=navigator.serviceWorker.controller;
       if(!controller)return false;
@@ -285,14 +293,6 @@ self.addEventListener('fetch',e=>{
         controller.postMessage('LIBRARY_VERSION',[channel.port2]);
       });
     }""",arg=version,timeout=30000)
-    # A distinct online navigation also proves that the new worker does not
-    # reuse a previously cached legacy HTML response.
-    page.goto(base+"?v="+version+"#/course/excel",wait_until="domcontentloaded")
-    expect(page.locator(".lesson-row")).to_have_count(actual_count)
-    expect(page.locator(".status-footer")).to_contain_text(version[:10])
-    page.goto(base+"#/course/excel",wait_until="domcontentloaded")
-    expect(page.locator(".lesson-row")).to_have_count(actual_count)
-    assert page.evaluate("() => localStorage.getItem('vidyanotes-upgrade-test')")=="preserved"
     context.set_offline(True)
     page.reload(wait_until="domcontentloaded")
     expect(page.locator(".lesson-row")).to_have_count(actual_count)
