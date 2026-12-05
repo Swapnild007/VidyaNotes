@@ -266,6 +266,10 @@ self.addEventListener('fetch',e=>{
     page.evaluate("() => localStorage.setItem('vidyanotes-upgrade-test','preserved')")
     # Publish the new files at the same URL, as GitHub Pages would.
     shutil.copytree(DIST,folder,dirs_exist_ok=True)
+    # copytree preserves source timestamps; make this a realistic fresh publication.
+    os.utime(folder/"index.html",None)
+    os.utime(folder/"sw.js",None)
+    assert (folder/"index.html").read_text()==(DIST/"index.html").read_text()
     page.evaluate("async () => {const r=await navigator.serviceWorker.getRegistration();await r.update();}")
     actual_count=sum(len(m["lessons"]) for t in TRACKS if t["id"]=="excel" for m in t["modules"])
     # New worker skips waiting once its coherent asset set is cached. The
