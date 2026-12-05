@@ -39,15 +39,18 @@ await fs.mkdir(path.join(dist, releaseDir), {recursive:true});
 for (const asset of assets) await fs.copyFile(path.join(site,'assets',asset),path.join(dist,releaseDir,asset));
 await fs.writeFile(path.join(dist,releaseDir,'content.js'), 'export const DATA = ' + JSON.stringify(appData) + ';\n');
 const indexPath=path.join(dist,'index.html');
-const indexHtml=(await fs.readFile(indexPath,'utf8')).replaceAll('./assets/app.js','./'+releaseDir+'/app.js').replaceAll('./assets/app.css','./'+releaseDir+'/app.css');
+const indexHtml=(await fs.readFile(indexPath,'utf8')).replaceAll('./assets/app.js','./'+releaseDir+'/app.js').replaceAll('./assets/app.css','./'+releaseDir+'/app.css').replace('<head>','<head>\n  <meta name="vidyanotes-version" content="'+version+'">');
+const shellFile='release-'+version+'.html';
 await fs.writeFile(indexPath,indexHtml);
+await fs.writeFile(path.join(dist,shellFile),indexHtml);
 await fs.writeFile(path.join(dist, '.nojekyll'), '');
-const staticFiles = ['index.html','manifest.webmanifest','assets/logo.svg', ...assets.map(f=>releaseDir+'/'+f), releaseDir+'/content.js'];
+const staticFiles = [shellFile,'manifest.webmanifest','assets/logo.svg', ...assets.map(f=>releaseDir+'/'+f), releaseDir+'/content.js'];
 const sw = `const VERSION = ${JSON.stringify(version)};
 const PREFIX = 'vidyanotes-v1-' + self.registration.scope;
 const CACHE = PREFIX + '-' + VERSION;
 const INDEX = new URL('index.html', self.registration.scope).href;
-const ASSETS = ${JSON.stringify(['./', ...staticFiles])};
+const SHELL = new URL(${JSON.stringify('release-'+version+'.html')},self.registration.scope).href;
+const ASSETS = ${JSON.stringify(staticFiles)};
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -78,9 +81,9 @@ self.addEventListener('fetch', event => {
       // atomic offline snapshot instead of mixing it with a newer release.
       try {
         const response = await fetch(req,{cache:'no-store'});
-        if (response.ok) return response;
+        if (response.ok && (await response.clone().text()).includes('name="vidyanotes-version" content="'+VERSION+'"')) return response;
       } catch {}
-      return await cache.match(INDEX) || Response.error();
+      return await cache.match(SHELL) || Response.error();
     })());
     return;
   }
