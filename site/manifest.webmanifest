@@ -1,0 +1,11 @@
+{
+  "name": "VidyaNotes",
+  "short_name": "VidyaNotes",
+  "description": "Independent technical notes and reading library",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#163c46",
+  "icons": [{"src":"./assets/logo.svg","type":"image/svg+xml","sizes":"any","purpose":"any"}]
+}

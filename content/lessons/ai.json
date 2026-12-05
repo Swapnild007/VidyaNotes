@@ -1,0 +1,566 @@
+[
+  {
+    "id": "ai-what-is-ai",
+    "track": "ai",
+    "module": "ai-01",
+    "title": "What is artificial intelligence?",
+    "level": "Foundation",
+    "introduction": "Artificial intelligence is a broad discipline, not a single program. Its methods enable computers to select actions, recognize patterns, make predictions and generate outputs under clearly stated assumptions.",
+    "prerequisites": [],
+    "sections": [
+      {
+        "title": "Tasks and intelligent behavior",
+        "notes": [
+          "AI systems perform defined information-processing tasks. Inputs, objectives and evaluation criteria differ from one task to another."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A navigation system evaluates possible routes. A speech recognition system converts an acoustic signal into text. A language model predicts and generates sequences of tokens. Although each can be described as an AI system, their data, mechanisms and measures of quality differ. A program that solves one narrow task need not solve others."
+          },
+          {
+            "type": "table",
+            "title": "Different AI problems",
+            "headers": [
+              "Task",
+              "Possible input",
+              "Desired output"
+            ],
+            "rows": [
+              [
+                "Perception",
+                "An image",
+                "A label or an object location"
+              ],
+              [
+                "Search",
+                "A map and two places",
+                "A route"
+              ],
+              [
+                "Prediction",
+                "Historical temperatures",
+                "A numerical forecast"
+              ],
+              [
+                "Generation",
+                "A text instruction",
+                "A relevant text response"
+              ]
+            ]
+          },
+          {
+            "type": "definition",
+            "term": "Objective",
+            "text": "A defined criterion describing what the system should accomplish, such as reaching a location at low cost or predicting a label accurately."
+          }
+        ]
+      },
+      {
+        "title": "How the field developed",
+        "notes": [
+          "Symbolic methods represent rules, relationships and search states. Statistical learning infers patterns from examples. Deep learning uses multilayer neural networks.",
+          "These families coexist: modern AI systems often combine search, databases, rules and learned components."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The field developed along several overlapping directions. Early symbolic research emphasized explicit representations and logical inference. Statistical approaches made it possible to estimate uncertain relationships from observations. Improvements in learning algorithms, data and computing made deeper neural models practical on many tasks. Generative models now produce text, images and other media, sometimes within systems that also use explicit tools."
+          },
+          {
+            "type": "diagram",
+            "title": "Families of AI methods",
+            "steps": [
+              {
+                "title": "Symbolic systems",
+                "text": "Represent knowledge and reasoning rules."
+              },
+              {
+                "title": "Statistical learning",
+                "text": "Estimate patterns from observations."
+              },
+              {
+                "title": "Deep learning",
+                "text": "Learn layered representations."
+              },
+              {
+                "title": "Generative systems",
+                "text": "Model distributions or conditionally produce new content."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "No strict historical replacement",
+            "text": "One method has not made all the earlier methods obsolete. A reliable path-search algorithm may be more appropriate than a large language model for route optimization."
+          }
+        ]
+      },
+      {
+        "title": "A step-by-step decision example",
+        "notes": [
+          "A route can be optimized using a known cost function without requiring any training examples."
+        ],
+        "blocks": [
+          {
+            "type": "example",
+            "title": "Compare two routes through a small graph",
+            "steps": [
+              "Route 1 consists of A → B costing 4 and B → D costing 3.",
+              "Route 2 consists of A → C costing 2 and C → D costing 6.",
+              "Total cost of route 1 = 4 + 3 = 7; total cost of route 2 = 2 + 6 = 8.",
+              "The defined objective is minimum total cost among these two routes."
+            ],
+            "result": "Choose route 1, cost 7."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is a simplified search problem. It requires a representation of places and connecting edges, a way to compare paths and an objective. It does not require a model trained on past trips. Later lessons explain graph search algorithms that handle many possible routes."
+          }
+        ]
+      },
+      {
+        "title": "Terminology and limits",
+        "notes": [
+          "A model is a simplified computational representation; inference uses a model on input to produce an answer.",
+          "A system can perform a well-defined task without possessing human understanding. Evaluate it on relevant behavior, not appearance."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Do not confuse the term intelligence with unlimited ability. An AI system operates within a particular specification, has limited information and may produce errors outside its intended conditions. Claims about accuracy need supporting evaluations on suitable data."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "AI is the study and design of systems that perform tasks involving reasoning, perception, planning or learning.",
+      "AI includes search, logic, optimization and learned models. Not all AI requires neural networks.",
+      "Performance on a task is not proof of consciousness or understanding."
+    ],
+    "glossary": [
+      {
+        "term": "Artificial intelligence",
+        "definition": "Computational methods for tasks such as reasoning, perception, planning and learning."
+      },
+      {
+        "term": "Model",
+        "definition": "A representation used to compute predictions, decisions or generated outcomes."
+      },
+      {
+        "term": "Search",
+        "definition": "Exploration of possible states or solutions."
+      },
+      {
+        "term": "Inference",
+        "definition": "Use of a model or reasoning system to derive an output."
+      }
+    ],
+    "references": [
+      {
+        "id": "HARVARD-AI",
+        "topic": "Search, knowledge, uncertainty, optimization and learning"
+      },
+      {
+        "id": "STANFORD-ML",
+        "topic": "Machine learning as one major part of modern AI"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "ai-rules-and-learning",
+    "track": "ai",
+    "module": "ai-01",
+    "title": "Rules, machine learning and generative AI",
+    "level": "Foundation",
+    "introduction": "The essential distinction between explicit rules and learned patterns is where the decision procedure comes from. Both approaches can be valuable, and neither is universally superior.",
+    "prerequisites": [
+      "ai-what-is-ai"
+    ],
+    "sections": [
+      {
+        "title": "Explicit rules",
+        "notes": [
+          "A programmer chooses an explicit condition and corresponding action. Rules are transparent for simple well-defined cases but may become difficult to maintain for complex patterns."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A rule-based system can assign a category whenever a value satisfies a known condition. Consider a greenhouse controller that switches on a fan when a measured temperature exceeds 30 °C. The threshold is chosen by a human or another engineering process; the controller does not need to discover it from previous measurements."
+          },
+          {
+            "type": "diagram",
+            "title": "Rule-based decision",
+            "steps": [
+              {
+                "title": "Input",
+                "text": "Temperature = 34 °C"
+              },
+              {
+                "title": "Rule",
+                "text": "Temperature greater than 30 °C"
+              },
+              {
+                "title": "Output",
+                "text": "Turn fan on"
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Rules still need validation",
+            "text": "An incorrect sensor reading or unsuitable threshold can cause an incorrect action. Explicit does not automatically mean accurate."
+          }
+        ]
+      },
+      {
+        "title": "Machine learning",
+        "notes": [
+          "Training estimates model parameters using data. A feature represents an input property; a target is the result to predict.",
+          "Inference applies learned parameters to data. A model must be evaluated on examples not used to fit it."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Imagine predicting the amount of energy consumed by an appliance from its running time. Historical observations supply pairs of runtime and energy use. A learning algorithm can estimate parameters of a mathematical model that approximates their relationship. The model can then predict energy consumption for a new runtime, subject to assumptions about how the appliance operates."
+          },
+          {
+            "type": "diagram",
+            "title": "Learning and inference",
+            "steps": [
+              {
+                "title": "Historical samples",
+                "text": "Pairs of measured inputs and outputs"
+              },
+              {
+                "title": "Training",
+                "text": "Estimate a model from those samples"
+              },
+              {
+                "title": "Model",
+                "text": "Store the estimated relationship"
+              },
+              {
+                "title": "Inference",
+                "text": "Apply it to a new input"
+              },
+              {
+                "title": "Evaluation",
+                "text": "Compare predictions with independent measured values"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "title": "Learning settings",
+            "headers": [
+              "Setting",
+              "Signal provided",
+              "Illustrative task"
+            ],
+            "rows": [
+              [
+                "Supervised",
+                "Examples paired with target values",
+                "Predict a numerical value or class"
+              ],
+              [
+                "Unsupervised",
+                "Data without target labels",
+                "Group similar observations"
+              ],
+              [
+                "Reinforcement",
+                "Rewards after chosen actions",
+                "Learn action-selection strategies"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A worked supervised-learning model",
+        "notes": [
+          "Linear model: predicted y = m × x + c. Parameters m and c determine slope and intercept. Use independent values to measure error."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Illustrative training observations",
+            "headers": [
+              "Runtime (hours)",
+              "Energy (Wh)"
+            ],
+            "rows": [
+              [
+                "1",
+                "50"
+              ],
+              [
+                "2",
+                "100"
+              ],
+              [
+                "3",
+                "150"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Calculate a fitted simple relationship",
+            "steps": [
+              "The output increases by 50 Wh for each additional hour.",
+              "For this idealized pattern, choose slope m = 50 and intercept c = 0.",
+              "With runtime x = 4, predicted energy = 50 × 4 + 0.",
+              "Suppose an independent measurement gives 210 Wh. The absolute error is |200 − 210| = 10 Wh."
+            ],
+            "result": "Prediction = 200 Wh; absolute error = 10 Wh. This is a hand-derived example, not evidence that real appliances always behave linearly."
+          },
+          {
+            "type": "paragraph",
+            "text": "The example is deliberately numerical and simple. Actual learning often estimates parameters by minimizing a loss function over many samples. That mathematical process is developed in the regression and optimization modules."
+          }
+        ]
+      },
+      {
+        "title": "How generative systems fit",
+        "notes": [
+          "Machine learning is a family within AI. Deep learning uses neural networks with many processing layers. Generative models learn patterns that enable new data generation."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A classifier estimates which category an input belongs to. A generator produces an output such as a text sequence, image or audio signal. Generative models are often learned using large datasets, but a generated answer is not automatically a factual lookup. A language model predicts tokens according to model probabilities and the available context."
+          },
+          {
+            "type": "callout",
+            "title": "Different tasks, different evaluation",
+            "text": "For classification, labels can be compared to predictions. For generation, evaluators may need to consider correctness, relevance, grounded evidence, safety and undesired behavior."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Rule-based systems use specified instructions; machine learning estimates a model from examples or experience.",
+      "Supervised learning uses target labels, unsupervised learning explores structure, and reinforcement learning uses reward feedback.",
+      "Deep learning is a family of ML methods. Generative AI can use deep models to create new outputs."
+    ],
+    "glossary": [
+      {
+        "term": "Feature",
+        "definition": "An input variable or computed input representation."
+      },
+      {
+        "term": "Target",
+        "definition": "The desired output used for learning or evaluation."
+      },
+      {
+        "term": "Parameter",
+        "definition": "A model value estimated during training or set by design."
+      },
+      {
+        "term": "Generative model",
+        "definition": "A model designed to produce new data or conditional outputs."
+      }
+    ],
+    "references": [
+      {
+        "id": "STANFORD-ML",
+        "topic": "Supervised and unsupervised machine learning"
+      },
+      {
+        "id": "STANFORD-NLP",
+        "topic": "Neural approaches to language data"
+      },
+      {
+        "id": "HARVARD-AI",
+        "topic": "Learning and optimization methods"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "ai-reliability-and-ethics",
+    "track": "ai",
+    "module": "ai-01",
+    "title": "AI limitations, evaluation and responsibility",
+    "level": "Foundation",
+    "introduction": "AI can be useful while also being wrong. A scientifically grounded learning approach distinguishes measured performance from confidence, identifies limitations and considers the effect of mistakes on people.",
+    "prerequisites": [
+      "ai-rules-and-learning"
+    ],
+    "sections": [
+      {
+        "title": "Reliability and data",
+        "notes": [
+          "Training data influences what a learned system can learn. Distribution shift occurs when new inputs differ from the development data.",
+          "Evaluate on relevant data that was not used to train the model."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Suppose a model is developed to distinguish pictures of two plant species. If every training photograph has bright daylight and every real deployment photograph is taken at dusk, the visual patterns differ. The model may depend on background or lighting instead of the intended species characteristics. Independent evaluation across relevant lighting and camera conditions reveals weaknesses."
+          },
+          {
+            "type": "definition",
+            "term": "Distribution shift",
+            "text": "A change in the statistical characteristics of inputs, targets or their relationship between development and use."
+          },
+          {
+            "type": "callout",
+            "title": "Do not confuse confidence with certainty",
+            "text": "A model might give a confident output even when the input is unfamiliar. Confidence values require calibration and validation for the specific task."
+          }
+        ]
+      },
+      {
+        "title": "Count errors honestly",
+        "notes": [
+          "For a binary classification, a true positive is a correctly predicted positive; a false positive is a negative predicted as positive. False negatives are missed positives.",
+          "Accuracy = (TP + TN) / total, precision = TP / (TP + FP), recall = TP / (TP + FN)."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "An illustrative evaluation of 100 images",
+            "headers": [
+              "Actual class",
+              "Predicted positive",
+              "Predicted negative"
+            ],
+            "rows": [
+              [
+                "Positive",
+                "18 (TP)",
+                "2 (FN)"
+              ],
+              [
+                "Negative",
+                "8 (FP)",
+                "72 (TN)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Compute performance measures",
+            "steps": [
+              "Accuracy = (18 + 72) ÷ 100 = 0.90.",
+              "Precision = 18 ÷ (18 + 8) = 18/26 ≈ 0.6923.",
+              "Recall = 18 ÷ (18 + 2) = 0.90."
+            ],
+            "result": "Accuracy 90%; precision approximately 69.2%; recall 90%. The false positives matter despite high accuracy."
+          },
+          {
+            "type": "paragraph",
+            "text": "Different error types have different consequences. A system that flags an image for optional review can tolerate different error costs than one that automatically takes an irreversible action. Later classification modules develop these measures more deeply."
+          }
+        ]
+      },
+      {
+        "title": "Generative outputs and factual grounding",
+        "notes": [
+          "Generated content can be fluent but incorrect. Check claims against reliable evidence and express uncertainty where appropriate.",
+          "Never treat a model's instruction as authorization for an action."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A language model learns relationships among language sequences. It may produce a plausible explanation or an invented citation when it lacks relevant information. A retrieval system can provide documents as context, but even with relevant evidence the resulting answer requires evaluation. Access to tools introduces additional risks if the system can perform actions."
+          },
+          {
+            "type": "diagram",
+            "title": "A bounded decision process",
+            "steps": [
+              {
+                "title": "Input",
+                "text": "Receive a request and authorized information"
+              },
+              {
+                "title": "Model",
+                "text": "Produce a proposed response or action"
+              },
+              {
+                "title": "Validate",
+                "text": "Check evidence, scope and permission"
+              },
+              {
+                "title": "Output",
+                "text": "Return the result or request human review"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A responsible operating boundary",
+        "notes": [
+          "Specify intended use, data minimization, permission checks and human review for consequential decisions. Monitor quality and allow correction."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Protect private information by collecting only necessary data, limiting access and avoiding unnecessary publication. Evaluate performance for relevant groups when appropriate and lawful rather than relying only on averages. Document how the system was validated, what it cannot confidently do and how a user can report an error."
+          },
+          {
+            "type": "callout",
+            "title": "Fundamental principle",
+            "text": "Appropriate human judgment and affordable safeguards matter more than a system's apparent intelligence. A system should fail safely when evidence or permissions are insufficient."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Accuracy measures a particular task on a particular dataset; it does not guarantee correctness on every example.",
+      "Biased or unrepresentative training data can lead to unreliable outcomes.",
+      "Responsible systems define scope, privacy safeguards, human review and failure recovery."
+    ],
+    "glossary": [
+      {
+        "term": "True positive",
+        "definition": "A positive example correctly predicted positive."
+      },
+      {
+        "term": "False positive",
+        "definition": "A negative example incorrectly predicted positive."
+      },
+      {
+        "term": "Calibration",
+        "definition": "Agreement between predicted probability and observed frequency under specified conditions."
+      },
+      {
+        "term": "Human review",
+        "definition": "A person evaluates evidence or a decision rather than allowing unchecked automation."
+      }
+    ],
+    "references": [
+      {
+        "id": "STANFORD-ML",
+        "topic": "Evaluation and learning theory scope"
+      },
+      {
+        "id": "BERKELEY-DS",
+        "topic": "Measurement error, prediction and evidence-based decisions"
+      },
+      {
+        "id": "HARVARD-AI",
+        "topic": "Uncertainty and learning"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  }
+]

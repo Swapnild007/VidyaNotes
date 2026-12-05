@@ -1,0 +1,838 @@
+[
+  {
+    "id": "python-computer-basics",
+    "track": "python",
+    "module": "python-01",
+    "title": "Computers, bits and bytes",
+    "level": "Foundation",
+    "introduction": "A computer is not a mysterious thinking machine. It is a programmable system that represents information and performs precisely defined operations. Understanding where information lives is the first step towards understanding every programming language.",
+    "prerequisites": [],
+    "sections": [
+      {
+        "title": "The input–process–output model",
+        "notes": [
+          "Input supplies information; the processor follows instructions; output is the resulting information. Storage preserves data beyond the current operation."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Information enters a computer through input devices, sensors, files or a network. A program describes operations that the computer should perform on that information. The result might be a displayed number, an updated document, a sound, or a message sent to another computer."
+          },
+          {
+            "type": "diagram",
+            "title": "A simple computing system",
+            "steps": [
+              {
+                "title": "Input",
+                "text": "Three prices: 40, 25, 15"
+              },
+              {
+                "title": "Process",
+                "text": "Add the values"
+              },
+              {
+                "title": "Output",
+                "text": "Total: 80"
+              },
+              {
+                "title": "Storage",
+                "text": "Save the result in a file if it must be reused."
+              }
+            ]
+          },
+          {
+            "type": "definition",
+            "term": "Program",
+            "text": "An organized set of instructions, expressed in a language that can be translated into operations a computer performs."
+          }
+        ]
+      },
+      {
+        "title": "Representing information",
+        "notes": [
+          "A bit has two possible values: 0 and 1. Eight bits make one byte.",
+          "A binary position has weight 2 raised to its position number, starting at 0 on the right.",
+          "Computers assign interpretations to bytes: numbers, text, images or instructions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A bit describes a binary state. A byte combines eight bits and can represent 256 distinct patterns, because each bit independently has two possibilities. The same byte pattern can have different meanings depending on the rule used to interpret it. For instance, the pattern 01000001 can represent the integer 65 or, in ASCII and compatible encodings, the character A."
+          },
+          {
+            "type": "example",
+            "title": "Convert binary 00001101 to decimal",
+            "steps": [
+              "Number the occupied positions from the right: 3, 2 and 0.",
+              "Calculate 2³ + 2² + 2⁰ = 8 + 4 + 1."
+            ],
+            "result": "Decimal value = 13."
+          },
+          {
+            "type": "table",
+            "title": "Common units",
+            "headers": [
+              "Unit",
+              "Exact meaning"
+            ],
+            "rows": [
+              [
+                "bit",
+                "One binary digit"
+              ],
+              [
+                "byte",
+                "8 bits"
+              ],
+              [
+                "kB",
+                "1,000 bytes"
+              ],
+              [
+                "KiB",
+                "1,024 bytes"
+              ],
+              [
+                "MiB",
+                "1,048,576 bytes"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Processor, memory and storage",
+        "notes": [
+          "CPU executes instructions. RAM holds data and instructions currently in use. Persistent storage retains files after power is removed.",
+          "The operating system provides services for programs, including memory, files and access to devices."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A central processing unit (CPU) repeatedly obtains instructions, interprets them and carries out operations. Main memory, usually RAM, gives running programs relatively fast access to their working data. An SSD or other persistent storage retains documents and program files. When an application starts, the operating system arranges for the program to run and supplies the resources that it needs."
+          },
+          {
+            "type": "table",
+            "title": "Roles of common components",
+            "headers": [
+              "Component",
+              "Responsibility",
+              "Example"
+            ],
+            "rows": [
+              [
+                "CPU",
+                "Compute and control operations",
+                "Add two integers"
+              ],
+              [
+                "RAM",
+                "Hold working data",
+                "Keep an open document"
+              ],
+              [
+                "Storage",
+                "Preserve files",
+                "Keep a saved document"
+              ],
+              [
+                "Operating system",
+                "Manage hardware and software",
+                "Start and manage a program"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Avoid confusing memory with storage",
+            "text": "Closing a program normally releases its working memory. Saved files remain, but unsaved changes may be lost. The capacity of a storage drive is not the same as the amount of RAM."
+          }
+        ]
+      },
+      {
+        "title": "A worked calculation",
+        "notes": [
+          "3 MiB = 3 × 1,048,576 = 3,145,728 bytes. Multiplying by 8 gives 25,165,824 bits."
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "python",
+            "source": "mib = 3\nbytes_count = mib * 1024 * 1024\nprint(bytes_count)\nprint(bytes_count * 8)",
+            "output": "3145728\n25165824",
+            "explanation": "The two calculations convert from binary megabytes to bytes, then from bytes to bits. The multiplication signs and variable names are explained more fully in the Python foundations course.",
+            "verification": "python"
+          },
+          {
+            "type": "paragraph",
+            "text": "This small computation illustrates a key principle: formulas are useful because the input can change while the method stays consistent. We will develop this idea into variables, expressions, functions and algorithms."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "A computer follows instructions on represented data.",
+      "A byte consists of eight bits. KB denotes 1,000 bytes; KiB denotes 1,024 bytes.",
+      "RAM holds the working state of a running process; storage persists data.",
+      "Programs read input, perform operations and produce output."
+    ],
+    "glossary": [
+      {
+        "term": "CPU",
+        "definition": "The component that carries out machine instructions."
+      },
+      {
+        "term": "RAM",
+        "definition": "Working memory used by running programs."
+      },
+      {
+        "term": "Binary",
+        "definition": "A number system using the digits zero and one."
+      },
+      {
+        "term": "Operating system",
+        "definition": "System software that manages resources and provides services to programs."
+      }
+    ],
+    "references": [
+      {
+        "id": "MIT-PY",
+        "topic": "Computational thinking for beginning programmers"
+      },
+      {
+        "id": "IITM-PY",
+        "topic": "Foundational programming and problem-solving"
+      },
+      {
+        "id": "PY-DOC",
+        "topic": "Using Python to evaluate numeric expressions"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "python-files-tools",
+    "track": "python",
+    "module": "python-01",
+    "title": "Files, folders, editors and terminals",
+    "level": "Foundation",
+    "introduction": "Before writing a program, learn how to identify its source file, find its location and understand how a command refers to it. These concepts apply whether you use a phone, laptop or browser.",
+    "prerequisites": [
+      "python-computer-basics"
+    ],
+    "sections": [
+      {
+        "title": "Files and folders",
+        "notes": [
+          "A file stores a sequence of bytes. Names and extensions help tools decide how to interpret those bytes.",
+          "Folders form a hierarchy. A filename must be resolved within its folder."
+        ],
+        "blocks": [
+          {
+            "type": "definition",
+            "term": "File",
+            "text": "A named collection of information in a filesystem. Its content, not merely its extension, determines what information is present."
+          },
+          {
+            "type": "paragraph",
+            "text": "A plain-text source file contains characters encoded as bytes. A spreadsheet file may contain a much more complicated internal structure. Common filename extensions include .txt for text, .py for Python source and .csv for tabular data. Renaming a spreadsheet to .txt does not convert it into plain text."
+          },
+          {
+            "type": "diagram",
+            "title": "A tiny project folder",
+            "steps": [
+              {
+                "title": "study",
+                "text": "Parent directory"
+              },
+              {
+                "title": "notes",
+                "text": "Subfolder holding reading notes"
+              },
+              {
+                "title": "hello.py",
+                "text": "Python source file"
+              },
+              {
+                "title": "data.csv",
+                "text": "Small dataset beside hello.py"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Paths and working directories",
+        "notes": [
+          "Absolute paths describe a location from a root; relative paths depend on the current working directory.",
+          "On a Unix-like system /home/learner/study/hello.py is absolute; study/hello.py is relative. Windows commonly uses drive letters and backslashes."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A path contains parts that identify a sequence of directories and potentially a filename. The working directory of a running program supplies a default place to begin resolving relative paths. The symbols . and .. commonly refer to the current and parent directories respectively. Two different working directories can produce different results for the same relative path."
+          },
+          {
+            "type": "table",
+            "title": "Example paths",
+            "headers": [
+              "Starting location",
+              "Relative path",
+              "Resolved location"
+            ],
+            "rows": [
+              [
+                "/home/learner",
+                "study/hello.py",
+                "/home/learner/study/hello.py"
+              ],
+              [
+                "/home/learner/study",
+                "hello.py",
+                "/home/learner/study/hello.py"
+              ],
+              [
+                "/home/learner/study",
+                "../notes.txt",
+                "/home/learner/notes.txt"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Path portability",
+            "text": "A path written for one operating system may not work unchanged on another. Python's pathlib represents paths without requiring you to manually concatenate platform-specific separators."
+          }
+        ]
+      },
+      {
+        "title": "Editor, terminal and interpreter",
+        "notes": [
+          "Edit a plain-text source file in an editor; a terminal sends textual commands to a shell; an interpreter runs Python code.",
+          "These are different jobs. An integrated development environment can combine them."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A text editor changes characters in a file and saves them. A terminal is an interface through which commands can be entered and textual results displayed. A shell interprets the commands. The Python interpreter receives Python source and executes its language rules; it is not the same thing as the shell."
+          },
+          {
+            "type": "table",
+            "title": "Understanding terminal commands",
+            "headers": [
+              "Command",
+              "Meaning",
+              "Environment"
+            ],
+            "rows": [
+              [
+                "pwd",
+                "Show working directory",
+                "Common Unix shells"
+              ],
+              [
+                "ls",
+                "List directory contents",
+                "Common Unix shells"
+              ],
+              [
+                "dir",
+                "List directory contents",
+                "Windows command prompt"
+              ],
+              [
+                "python hello.py",
+                "Request execution of the script",
+                "When python is installed and configured"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "The examples describe what commands do. Their availability depends on the environment. You do not need to install anything to study these notes. Never run unfamiliar commands merely because they appear on a website."
+          }
+        ]
+      },
+      {
+        "title": "From a saved file to displayed output",
+        "notes": [
+          "Save source as hello.py in the intended folder. A suitable interpreter reads it. print produces text output."
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "python",
+            "source": "print(\"Hello, world!\")",
+            "output": "Hello, world!",
+            "explanation": "The quoted text is passed to the built-in print function. The quotation marks identify the string in source; they are not included in the displayed output.",
+            "verification": "python"
+          },
+          {
+            "type": "example",
+            "title": "Read the connection between file and process",
+            "steps": [
+              "Imagine saving the line above as hello.py in /home/learner/study.",
+              "If a shell is already in that folder, the relative path hello.py resolves to the saved file.",
+              "When a Python interpreter executes the file, the line prints text followed by a newline."
+            ],
+            "result": "One line of output appears; the source file itself is unchanged unless another operation edits it."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "A file is named stored information; a folder organizes files.",
+      "An absolute path is anchored at a filesystem root; a relative path is interpreted from a starting location.",
+      "A text editor modifies source code. A terminal provides a textual interface to commands.",
+      "A working directory is the starting point for many relative file operations."
+    ],
+    "glossary": [
+      {
+        "term": "Filesystem",
+        "definition": "The system used to organize and access stored files."
+      },
+      {
+        "term": "Path",
+        "definition": "A description of a file or directory location."
+      },
+      {
+        "term": "Shell",
+        "definition": "A program that processes commands."
+      },
+      {
+        "term": "Interpreter",
+        "definition": "Software that evaluates or runs instructions according to a language's rules."
+      }
+    ],
+    "references": [
+      {
+        "id": "PY-DOC",
+        "topic": "Using the Python interpreter and source code"
+      },
+      {
+        "id": "MIT-PY",
+        "topic": "Introduction to practical programming tools"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "python-code-execution",
+    "track": "python",
+    "module": "python-01",
+    "title": "How programs execute",
+    "level": "Foundation",
+    "introduction": "Code is a written description of computation. To reason about a program, trace the values and operations that occur in order. This skill is more important than memorizing a language's punctuation.",
+    "prerequisites": [
+      "python-computer-basics",
+      "python-files-tools"
+    ],
+    "sections": [
+      {
+        "title": "From idea to execution",
+        "notes": [
+          "A problem is converted into an algorithm and expressed as source code. A language implementation makes it executable.",
+          "Compiled and interpreted are implementation strategies, not inflexible categories for languages."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A program solves a problem by expressing a sequence of operations. A compiler translates source code into another representation, which can be native machine instructions or an intermediate format. An interpreter evaluates instructions or an intermediate representation. Standard CPython, for example, compiles Python source to bytecode and executes that bytecode with its interpreter."
+          },
+          {
+            "type": "diagram",
+            "title": "Source to output",
+            "steps": [
+              {
+                "title": "Problem",
+                "text": "Find the total of two prices."
+              },
+              {
+                "title": "Algorithm",
+                "text": "Read two numbers and add them."
+              },
+              {
+                "title": "Source code",
+                "text": "Express the addition in Python."
+              },
+              {
+                "title": "Language implementation",
+                "text": "Compile/evaluate the instructions."
+              },
+              {
+                "title": "Output",
+                "text": "Display the answer."
+              }
+            ]
+          },
+          {
+            "type": "definition",
+            "term": "Algorithm",
+            "text": "A well-defined procedure for obtaining a result from input, usually described without requiring a particular programming language."
+          }
+        ]
+      },
+      {
+        "title": "Trace a short program",
+        "notes": [
+          "Statements normally execute from top to bottom unless control flow changes that order. A name refers to a value. Assignment changes that association."
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "python",
+            "source": "quantity = 3\nprice = 40\ntotal = quantity * price\nprint(total)\nquantity = 5\nprint(total)",
+            "output": "120\n120",
+            "explanation": "The first total is calculated when the multiplication statement executes. Changing quantity later does not automatically recompute total. A new assignment to total would be needed.",
+            "verification": "python"
+          },
+          {
+            "type": "table",
+            "title": "Trace table",
+            "headers": [
+              "After operation",
+              "quantity",
+              "price",
+              "total"
+            ],
+            "rows": [
+              [
+                "quantity = 3",
+                "3",
+                "Not assigned",
+                "Not assigned"
+              ],
+              [
+                "price = 40",
+                "3",
+                "40",
+                "Not assigned"
+              ],
+              [
+                "total = quantity * price",
+                "3",
+                "40",
+                "120"
+              ],
+              [
+                "quantity = 5",
+                "5",
+                "40",
+                "120"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Unlike a spreadsheet formula that may recalculate on changes, these ordinary Python statements execute at defined moments. This comparison will matter when you study Excel as well."
+          }
+        ]
+      },
+      {
+        "title": "Recognize different errors",
+        "notes": [
+          "A syntax error violates the grammar. A runtime exception occurs during execution. A logic error can run without an exception while returning an incorrect result."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Three kinds of failure",
+            "headers": [
+              "Example",
+              "Failure",
+              "Explanation"
+            ],
+            "rows": [
+              [
+                "print(\"hello\"",
+                "Syntax error",
+                "The closing parenthesis is missing."
+              ],
+              [
+                "10 / 0",
+                "Runtime exception",
+                "Division by zero cannot produce an ordinary numeric result."
+              ],
+              [
+                "area = length + width",
+                "Logic error",
+                "A rectangle's area requires multiplication, not addition."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "An error message is a useful observation rather than a verdict on the programmer. Examine the line, the operation and the values. When there is no exception but the result is wrong, construct a small known example and trace each step to find the first wrong value."
+          },
+          {
+            "type": "callout",
+            "title": "Correctness before cleverness",
+            "text": "Readable names, predictable inputs and visible intermediate results make problems easier to locate. Optimizing a calculation that gives the wrong answer does not make it useful."
+          }
+        ]
+      },
+      {
+        "title": "A corrected calculation",
+        "notes": [
+          "Define the result as unit price × quantity. If an input changes, recompute the expression before using the result."
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "python",
+            "source": "quantity = 3\nunit_price = 40\nprint(quantity * unit_price)\nquantity = 5\nprint(quantity * unit_price)",
+            "output": "120\n200",
+            "explanation": "Both print calls evaluate the current multiplication expression. This fixes the stale-result problem from the earlier example.",
+            "verification": "python"
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "An algorithm describes a method; source code expresses the method in a programming language.",
+      "An interpreter and compiler implement ways of executing or translating code; some systems combine both.",
+      "A program's result depends on values, instructions, and execution order.",
+      "Syntax errors, runtime exceptions and logic errors are different failure types."
+    ],
+    "glossary": [
+      {
+        "term": "Source code",
+        "definition": "Human-written instructions in a programming language."
+      },
+      {
+        "term": "Bytecode",
+        "definition": "Intermediate instructions suitable for a language implementation."
+      },
+      {
+        "term": "Trace",
+        "definition": "A record of values and operations during execution."
+      },
+      {
+        "term": "Exception",
+        "definition": "An event indicating that normal execution cannot proceed in the usual way."
+      }
+    ],
+    "references": [
+      {
+        "id": "PY-DOC",
+        "topic": "Control flow and numeric expressions"
+      },
+      {
+        "id": "MIT-PY",
+        "topic": "Programming and computation"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "python-computational-thinking",
+    "track": "python",
+    "module": "python-02",
+    "title": "Turning a problem into an algorithm",
+    "level": "Foundation",
+    "introduction": "Programming begins before any code is written. A useful procedure specifies meaningful inputs, steps, outcomes and boundary cases. This is computational thinking.",
+    "prerequisites": [
+      "python-code-execution"
+    ],
+    "sections": [
+      {
+        "title": "Decomposition and abstraction",
+        "notes": [
+          "Decomposition is dividing a problem into smaller solvable parts. Abstraction means choosing the representation necessary to solve it.",
+          "State the input, output and assumptions before implementing a method."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Suppose a library wants the total number of available books across several shelves. The color of a book cover is irrelevant to this calculation, while the number of available copies per shelf is relevant. Representing each shelf by a count is an abstraction. Separating reading the counts, validating them and calculating a total is decomposition."
+          },
+          {
+            "type": "table",
+            "title": "From problem to representation",
+            "headers": [
+              "Real situation",
+              "Needed data",
+              "Excluded details"
+            ],
+            "rows": [
+              [
+                "Three library shelves",
+                "Available counts: 8, 12, 5",
+                "Cover colors and shelf material"
+              ],
+              [
+                "Desired result",
+                "Sum of available counts",
+                "Order of book titles"
+              ]
+            ]
+          },
+          {
+            "type": "diagram",
+            "title": "Problem decomposition",
+            "steps": [
+              {
+                "title": "Represent",
+                "text": "A list of nonnegative counts"
+              },
+              {
+                "title": "Validate",
+                "text": "Each count is an integer at least zero"
+              },
+              {
+                "title": "Accumulate",
+                "text": "Begin at zero and add every count"
+              },
+              {
+                "title": "Return",
+                "text": "The sum"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Pseudocode and control flow",
+        "notes": [
+          "Sequence means perform steps one after another. Selection chooses a branch. Iteration repeats steps until the relevant condition is met."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Pseudocode records the essential steps in readable language. It can include conditions and repeated operations without requiring a specific language syntax. An accumulator is a variable that stores the intermediate answer as a loop progresses."
+          },
+          {
+            "type": "example",
+            "title": "Pseudocode for totaling a list",
+            "steps": [
+              "Set total to 0.",
+              "For each value in the list, add that value to total.",
+              "Return total when there are no values left."
+            ],
+            "result": "The procedure returns the sum of all supplied values."
+          },
+          {
+            "type": "table",
+            "title": "Trace for [8, 12, 5]",
+            "headers": [
+              "Iteration",
+              "Current value",
+              "Total"
+            ],
+            "rows": [
+              [
+                "Start",
+                "—",
+                "0"
+              ],
+              [
+                "1",
+                "8",
+                "8"
+              ],
+              [
+                "2",
+                "12",
+                "20"
+              ],
+              [
+                "3",
+                "5",
+                "25"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Boundary cases and claims",
+        "notes": [
+          "A boundary case is an input near an important limit. For an empty list, the sum equals zero.",
+          "A procedure that gives the right answer on one example is not thereby correct for every input."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "We can reason about the accumulator: after processing the first k numbers, total is their sum. Initially no numbers have been processed, so zero satisfies the claim. Adding the next value preserves it. When the loop has processed all numbers, the stored value is the complete sum. Such a property maintained through a loop is called a loop invariant."
+          },
+          {
+            "type": "callout",
+            "title": "Specify valid inputs",
+            "text": "The library example assumes whole-number nonnegative counts. Although a programming language may add negative or fractional numbers, those could violate this particular problem's assumptions."
+          }
+        ]
+      },
+      {
+        "title": "An executable illustration",
+        "notes": [
+          "The for statement handles one list element at a time; indentation indicates the block of repeated instructions."
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "python",
+            "source": "counts = [8, 12, 5]\ntotal = 0\nfor count in counts:\n    total = total + count\nprint(total)",
+            "output": "25",
+            "explanation": "The body uses the earlier total plus the current count to produce the next total. This is a complete worked introduction; the language syntax is developed in the dedicated Python lessons.",
+            "verification": "python"
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Decomposition separates a problem into smaller parts.",
+      "Abstraction preserves relevant features and omits irrelevant detail.",
+      "Pseudocode records a method without committing to particular language syntax.",
+      "A trace tests reasoning by following the method on a concrete input."
+    ],
+    "glossary": [
+      {
+        "term": "Decomposition",
+        "definition": "Breaking a problem into parts."
+      },
+      {
+        "term": "Abstraction",
+        "definition": "Representing the features relevant to a problem."
+      },
+      {
+        "term": "Pseudocode",
+        "definition": "An informal notation describing an algorithm."
+      },
+      {
+        "term": "Invariant",
+        "definition": "A property that remains true during designated steps of an algorithm."
+      }
+    ],
+    "references": [
+      {
+        "id": "IITM-PY",
+        "topic": "Algorithmic problem formulation"
+      },
+      {
+        "id": "MIT-ALG",
+        "topic": "Reasoning about algorithms"
+      },
+      {
+        "id": "CMI-PY",
+        "topic": "Conditions, loops and problem-solving"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  }
+]

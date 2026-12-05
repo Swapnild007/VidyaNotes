@@ -1,0 +1,282 @@
+[
+  {
+    "id": "MIT-PY",
+    "title": "MIT 6.0001: Introduction to CS and Programming in Python",
+    "url": "https://www.ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/syllabus/",
+    "scope": "Beginner programming and computational thinking",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "MIT-ALG",
+    "title": "MIT 6.006: Introduction to Algorithms",
+    "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/",
+    "scope": "Algorithm analysis and mathematical foundations",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "MIT-LANG",
+    "title": "MIT OCW introductory programming collection",
+    "url": "https://ocw.mit.edu/collections/introductory-programming/",
+    "scope": "Python, Java, C/C++, R and software construction",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "IITM-PY",
+    "title": "IIT Madras BSCS1002: Programming in Python",
+    "url": "https://study.iitm.ac.in/ds/course_pages/BSCS1002.html",
+    "scope": "Algorithms, Python foundations, files, modules, NumPy and Pandas",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "IITM-DS",
+    "title": "IIT Madras BS Data Science programme",
+    "url": "https://study.iitm.ac.in/ds/assets/pdf/Brochure.pdf",
+    "scope": "Statistics, mathematics, programming and data science progression",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "IITK-ALG",
+    "title": "IIT Kanpur NPTEL: Data Structures and Algorithms Design",
+    "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc25_cs81",
+    "scope": "Algorithmic thinking and data structures",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "CMI-PY",
+    "title": "Chennai Mathematical Institute via NPTEL: Programming, Data Structures and Algorithms Using Python",
+    "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc26_cs79",
+    "scope": "Python, algorithms and objects",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "NPTEL",
+    "title": "NPTEL — IITs and IISc",
+    "url": "https://nptel.ac.in/",
+    "scope": "Technical curriculum discovery; select specific course references before chapter publication",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "IIMB-EXCEL",
+    "title": "IIM Bangalore executive education: Data Analytics",
+    "url": "https://eep.iimb.ac.in/topic/data-analytics/",
+    "scope": "Spreadsheet-based statistical analysis and decision-making",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "IIMB-AI",
+    "title": "IIM Bangalore: Business Analytics and AI",
+    "url": "https://dcal.iimb.ac.in/long-duration-programmes.php",
+    "scope": "Statistics, forecasting, optimization, predictive analytics, AI",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "HARVARD-WEB",
+    "title": "Harvard CS50 Web Programming",
+    "url": "https://cs50.harvard.edu/web/",
+    "scope": "Web, databases, Python, JavaScript, interfaces, security, delivery",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "HARVARD-WEEKS",
+    "title": "Harvard CS50 Web syllabus",
+    "url": "https://cs50.harvard.edu/web/weeks/",
+    "scope": "Sequential web engineering topics",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "STANFORD-ML",
+    "title": "Stanford CS229 course information",
+    "url": "https://cs229.stanford.edu/info.html-bold",
+    "scope": "Supervised learning, unsupervised learning, theory, RL",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "STANFORD-NLP",
+    "title": "Stanford CS224N course",
+    "url": "https://web.stanford.edu/class/cs224n/",
+    "scope": "NLP and neural language models",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "BERKELEY-DS",
+    "title": "UC Berkeley Data 100",
+    "url": "https://cdss.berkeley.edu/education/courses/data-100",
+    "scope": "Data lifecycle, modelling, statistical inference and visualization",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "MS-EXCEL",
+    "title": "Microsoft Power Query and Power Pivot guidance",
+    "url": "https://support.microsoft.com/en-us/excel/how-power-query-and-power-pivot-work-together",
+    "scope": "Excel data transformation and modelling",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "MS-PBI",
+    "title": "Microsoft data analyst training",
+    "url": "https://learn.microsoft.com/en-us/training/career-paths/data-analyst",
+    "scope": "Power BI lifecycle",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "MS-DAX",
+    "title": "Microsoft DAX semantic model learning path",
+    "url": "https://learn.microsoft.com/en-in/training/paths/dax-power-bi/",
+    "scope": "Calculations, context, iterators, time intelligence",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "TABLEAU",
+    "title": "Tableau Designer learning path",
+    "url": "https://www.tableau.com/learn/learning-paths/designer",
+    "scope": "Visual analysis, calculations and dashboard design",
+    "consulted": "2026-12-05",
+    "kind": "benchmark"
+  },
+  {
+    "id": "PY-DOC",
+    "title": "Python Language Documentation — The Tutorial",
+    "url": "https://docs.python.org/3/tutorial/",
+    "scope": "Interpreter, language syntax and programming concepts",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "WEB-MDN",
+    "title": "MDN Web Docs — How the web works",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+    "scope": "Network, DNS, HTTP and web clients",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "HTML-MDN",
+    "title": "MDN Web Docs — Creating HTML content",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content",
+    "scope": "HTML elements and document structure",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-FORMULAS",
+    "title": "Microsoft Support — Overview of formulas in Excel",
+    "url": "https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel",
+    "scope": "References, formulas and operators",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-REF",
+    "title": "Microsoft Support — Formula tips and tricks",
+    "url": "https://support.microsoft.com/en-us/excel/formula-tips-and-tricks",
+    "scope": "Relative and absolute references, formula accuracy",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "PBI-START",
+    "title": "Microsoft Learn — Get started with Power BI Desktop",
+    "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started",
+    "scope": "Desktop, report creation and data pipeline",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "PBI-OVERVIEW",
+    "title": "Microsoft Learn — What is Power BI?",
+    "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview",
+    "scope": "Desktop, Service, reporting and BI",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "TABLEAU-FIELDS",
+    "title": "Tableau Help — Structure data for analysis",
+    "url": "https://help.tableau.com/current/pro/desktop/en-gb/data_structure_for_analysis.htm",
+    "scope": "Dimensions, measures and discrete/continuous fields",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "HARVARD-AI",
+    "title": "Harvard CS50 AI — Introduction and search",
+    "url": "https://cs50.harvard.edu/ai/notes/0/",
+    "scope": "AI methods, uncertainty, optimization and learning",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "PBI-STAR",
+    "title": "Microsoft Learn — Understand star schema for Power BI",
+    "url": "https://learn.microsoft.com/power-bi/guidance/star-schema",
+    "scope": "Fact tables, dimension tables, relationship cardinality and measures",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "PBI-DASHBOARD",
+    "title": "Microsoft Learn — Introduction to Power BI dashboards",
+    "url": "https://learn.microsoft.com/en-gb/power-BI/create-reports/service-dashboards",
+    "scope": "Report/dashboard distinction and service tiles",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "PBI-LICENSE",
+    "title": "Microsoft Learn — Licenses and subscriptions for business users",
+    "url": "https://learn.microsoft.com/power-bi/consumer/end-user-license",
+    "scope": "License, workspace and permission dependencies",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "TABLEAU-WORKSPACE",
+    "title": "Tableau Help — The Tableau Workspace",
+    "url": "https://help.tableau.com/current/pro/desktop/en-us/environment_workspace.htm",
+    "scope": "Data pane, shelves, cards, views and sheets",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "TABLEAU-SHEETS",
+    "title": "Tableau Help — Workbooks and Sheets",
+    "url": "https://help.tableau.com/current/pro/desktop/en-us/environ_workbooksandsheets.htm",
+    "scope": "Worksheets, dashboards and stories",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "TABLEAU-PUBLISH",
+    "title": "Tableau Help — Publish Data Sources and Workbooks",
+    "url": "https://help.tableau.com/current/pro/desktop/en-us/publish_overview.htm",
+    "scope": "Cloud, Server and public sharing options",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "TABLEAU-PUBLIC",
+    "title": "Tableau Help — Save Workbooks with Tableau Public",
+    "url": "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm",
+    "scope": "Public access and privacy limitations",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  }
+]

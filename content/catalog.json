@@ -1,0 +1,1166 @@
+{
+  "schemaVersion": 1,
+  "tracks": [
+    {
+      "id": "ai",
+      "title": "Artificial Intelligence",
+      "description": "AI, machine learning, neural networks and generative systems.",
+      "tag": "AI",
+      "icon": "neural",
+      "color": "violet",
+      "modules": [
+        {
+          "id": "ai-01",
+          "title": "AI terminology, history, tasks, rule-based vs learned systems, limitations and ethics",
+          "order": 1,
+          "status": "drafted",
+          "lessons": [
+            "ai-what-is-ai",
+            "ai-rules-and-learning",
+            "ai-reliability-and-ethics"
+          ],
+          "label": "Understanding artificial intelligence"
+        },
+        {
+          "id": "ai-02",
+          "title": "Mathematics from zero: arithmetic, algebra, functions, exponents, logarithms and graphs",
+          "order": 2,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-03",
+          "title": "Linear algebra: vectors, matrices, dot products, norms, transformations, eigenvalues and SVD intuition",
+          "order": 3,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-04",
+          "title": "Calculus and optimization: slopes, derivatives, gradients, chain rule, partial derivatives and gradient descent",
+          "order": 4,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-05",
+          "title": "Probability and statistics: random variables, distributions, conditional probability, Bayes, sampling, expectation, variance, confidence intervals",
+          "order": 5,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-06",
+          "title": "Python for AI: use the shared Python modules; NumPy arrays, Pandas pipelines, visualization and reproducibility",
+          "order": 6,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-07",
+          "title": "Search, heuristics, graph traversal, constraint satisfaction, planning and knowledge representation",
+          "order": 7,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-08",
+          "title": "Dataset types, data collection, cleaning, labels, split design, leakage and feature engineering",
+          "order": 8,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-09",
+          "title": "Linear regression, logistic regression, regularization and loss functions",
+          "order": 9,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-10",
+          "title": "k-nearest neighbors, naive Bayes, decision trees, random forests, boosting and SVM",
+          "order": 10,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-11",
+          "title": "Clustering, dimensionality reduction, PCA, embeddings and anomaly detection",
+          "order": 11,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-12",
+          "title": "Evaluation: confusion matrix, precision, recall, F1, ROC, calibration, regression metrics, cross-validation and uncertainty",
+          "order": 12,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-13",
+          "title": "Model selection, bias-variance, imbalanced data, interpretability and fairness",
+          "order": 13,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-14",
+          "title": "Reinforcement learning: states, actions, rewards, policies, value functions, exploration and limitations",
+          "order": 14,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-15",
+          "title": "Perceptrons, neurons, activation functions, forward passes, loss and backpropagation",
+          "order": 15,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-16",
+          "title": "Optimization: SGD, Adam, initialization, batch normalization, dropout and learning curves",
+          "order": 16,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-17",
+          "title": "Neural networks in frameworks: tensors, automatic differentiation, training loops, checkpoints, GPU concepts",
+          "order": 17,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-18",
+          "title": "Computer vision: convolution, pooling, image preprocessing, classification and detection foundations",
+          "order": 18,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-19",
+          "title": "Sequential modelling: RNN, LSTM, GRU and attention motivation",
+          "order": 19,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-20",
+          "title": "NLP: text cleaning, tokenization, vocabulary, word embeddings, sequence tasks and evaluation",
+          "order": 20,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-21",
+          "title": "Generative modelling: autoregressive generation, VAEs, GANs and diffusion intuition",
+          "order": 21,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-22",
+          "title": "Transformers from first principles: token embeddings, positional encoding, queries/keys/values, attention, multi-head attention, residuals and normalization",
+          "order": 22,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-23",
+          "title": "Encoder, decoder and encoder-decoder architectures; pretraining, objectives, inference and sampling",
+          "order": 23,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-24",
+          "title": "LLM context windows, token budgets, temperature, sampling and hallucinations",
+          "order": 24,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-25",
+          "title": "Prompt design: instructions, examples, structured output, context and grounding; limitations not magic tricks",
+          "order": 25,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-26",
+          "title": "LLM APIs and local inference concepts: request lifecycle, streaming, errors, quotas, security and privacy",
+          "order": 26,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-27",
+          "title": "Retrieval-augmented generation: ingestion, parsing, chunking, embeddings, vector search, hybrid search, reranking, citation grounding, retrieval evaluation",
+          "order": 27,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-28",
+          "title": "Fine-tuning: data quality, supervised fine-tuning, LoRA/PEFT, preference learning concepts, quantization, evaluation and deployment tradeoffs",
+          "order": 28,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-29",
+          "title": "Multimodal AI: images, text, audio, speech, video foundations, modalities and safety",
+          "order": 29,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-30",
+          "title": "Agents vs deterministic workflows, planning, tools, observations, state and termination",
+          "order": 30,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-31",
+          "title": "Function calling, schema validation, permissions, human approval and tool errors",
+          "order": 31,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-32",
+          "title": "MCP architecture, transport concepts, resources, tools, prompts, authorization and trust boundaries",
+          "order": 32,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-33",
+          "title": "n8n concepts: triggers, workflow data, transformations, branching, retries, credentials and AI integration",
+          "order": 33,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-34",
+          "title": "Memory, retrieval, multi-agent orchestration, bounded retries, self-repair and validation",
+          "order": 34,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-35",
+          "title": "AI evaluation: datasets, retrieval quality, grounding, regressions, red teaming, latency and cost",
+          "order": 35,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-36",
+          "title": "LLM security: prompt injection, secret handling, least privilege, data exfiltration, model output validation",
+          "order": 36,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-37",
+          "title": "MLOps/LLMOps: packaging, serving, monitoring, drift, version control, rollbacks, model governance",
+          "order": 37,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "ai-38",
+          "title": "Fully explained end-to-end demonstrations: classifier, retrieval assistant, bounded tool-using assistant, evaluated deployment. No learner tasks",
+          "order": 38,
+          "status": "planned",
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "title": "Full Stack Web Development",
+      "description": "Build an understanding of web pages, applications, APIs and databases.",
+      "tag": "WEB",
+      "icon": "browser",
+      "color": "blue",
+      "modules": [
+        {
+          "id": "web-01",
+          "title": "How computers, files, text editors, browsers, the internet, DNS, HTTP, HTTPS and servers work",
+          "order": 1,
+          "status": "drafted",
+          "lessons": [
+            "web-computer-internet",
+            "web-dns-http",
+            "web-files-and-layers"
+          ],
+          "label": "How the web works"
+        },
+        {
+          "id": "web-02",
+          "title": "HTML document structure, semantic elements, text, links, tables, multimedia, forms, validation, metadata and accessibility",
+          "order": 2,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-03",
+          "title": "CSS cascade, selectors, specificity, box model, units, typography, color, positioning, Flexbox, Grid, responsive design and motion",
+          "order": 3,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-04",
+          "title": "Accessible UI patterns, keyboard navigation, touch targets, design tokens and responsive layouts",
+          "order": 4,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-05",
+          "title": "JavaScript syntax, types, expressions, functions, arrays, objects, control flow, scope and closures",
+          "order": 5,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-06",
+          "title": "DOM, events, forms, browser APIs, storage, promises, asynchronous functions, fetch, errors, modules and debugging",
+          "order": 6,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-07",
+          "title": "TypeScript types, unions, interfaces, generics, narrowing, strict mode and project configuration",
+          "order": 7,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-08",
+          "title": "Tailwind utilities, layout, responsive variants, component composition and maintainability",
+          "order": 8,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-09",
+          "title": "Component architecture: React JSX, props, state, events, effects, refs and rendering",
+          "order": 9,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-10",
+          "title": "Routing, forms, validation, data fetching, loading/error states and accessible components",
+          "order": 10,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-11",
+          "title": "State management, caching, performance, lazy loading, optimization and testing",
+          "order": 11,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-12",
+          "title": "Next.js routing, rendering strategies, server/client components, data fetching, metadata, deployment and caching",
+          "order": 12,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-13",
+          "title": "Node.js runtime, modules, asynchronous I/O, package management and environment configuration",
+          "order": 13,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-14",
+          "title": "Express routing, middleware, requests and responses, validation, error handling and structured logging",
+          "order": 14,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-15",
+          "title": "Python alternatives: Flask, Django and FastAPI; link to shared Python foundations",
+          "order": 15,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-16",
+          "title": "SQL from zero: tables, keys, CRUD, filtering, aggregation, joins, subqueries, CTEs and window functions",
+          "order": 16,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-17",
+          "title": "Relational database design: normalization, transactions, constraints, indexes, query plans, migrations and backups",
+          "order": 17,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-18",
+          "title": "PostgreSQL: schema, query optimization, transactions, connection pooling and security",
+          "order": 18,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-19",
+          "title": "MongoDB: documents, modelling, aggregation, indexes, schema validation and transactions",
+          "order": 19,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-20",
+          "title": "API design: REST, JSON, status codes, pagination, contracts, OpenAPI, versioning, timeouts and idempotency",
+          "order": 20,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-21",
+          "title": "Authentication and authorization: passwords, sessions, tokens, OAuth/OIDC concepts, cookies, CSRF, XSS and injection defenses",
+          "order": 21,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-22",
+          "title": "Git: commits, branches, merging, conflict resolution, remote repositories and pull requests",
+          "order": 22,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-23",
+          "title": "Testing: unit, integration, end-to-end, accessibility, API contracts and regression tests as engineering concepts; no platform learner tests",
+          "order": 23,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-24",
+          "title": "CI/CD, environment separation, build tooling, deployment, static hosting, server hosting and rollback",
+          "order": 24,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-25",
+          "title": "Docker concepts, infrastructure, observability, rate limiting, caching, queues and reliability",
+          "order": 25,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-26",
+          "title": "System design: scaling, load balancing, database tradeoffs, concurrency, consistency and resilience",
+          "order": 26,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "web-27",
+          "title": "Fully worked end-to-end web applications with architecture, source, outputs, security review and deployment explanation",
+          "order": 27,
+          "status": "planned",
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "id": "excel",
+      "title": "Microsoft Excel",
+      "description": "Formulas, structured data, analysis and spreadsheets.",
+      "tag": "XLS",
+      "icon": "sheet",
+      "color": "green",
+      "modules": [
+        {
+          "id": "excel-01",
+          "title": "Workbooks, worksheets, cells, ranges, data types, navigation, formatting and keyboard shortcuts",
+          "order": 1,
+          "status": "drafted",
+          "lessons": [
+            "excel-grid",
+            "excel-data-types",
+            "excel-navigation"
+          ],
+          "label": "Spreadsheets from first principles"
+        },
+        {
+          "id": "excel-02",
+          "title": "Arithmetic, relative/absolute/mixed references, calculation order, formula errors and auditing",
+          "order": 2,
+          "status": "drafted",
+          "lessons": [
+            "excel-formula-arithmetic",
+            "excel-references"
+          ],
+          "label": "Formula foundations"
+        },
+        {
+          "id": "excel-03",
+          "title": "Core functions: SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, ROUND and error handling",
+          "order": 3,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-04",
+          "title": "Logical functions: IF, nested IF, IFS, AND, OR, NOT, SWITCH, IFERROR and IFNA",
+          "order": 4,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-05",
+          "title": "Conditional aggregation: SUMIF/SUMIFS, COUNTIF/COUNTIFS, AVERAGEIF/AVERAGEIFS",
+          "order": 5,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-06",
+          "title": "Text processing: LEFT, RIGHT, MID, LEN, FIND, SEARCH, SUBSTITUTE, TRIM, TEXT, parsing and joins",
+          "order": 6,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-07",
+          "title": "Dates and times: date serials, DATE, TODAY, NOW, EDATE, EOMONTH, NETWORKDAYS, WORKDAY and elapsed time",
+          "order": 7,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-08",
+          "title": "Lookup functions: VLOOKUP, HLOOKUP, XLOOKUP, INDEX/MATCH, XMATCH, exact/approximate matches and error cases",
+          "order": 8,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-09",
+          "title": "Dynamic arrays: FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, TAKE, DROP, CHOOSECOLS, spill ranges and compatibility",
+          "order": 9,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-10",
+          "title": "Advanced formulas: LET, LAMBDA, named ranges, array logic, SUMPRODUCT and reusable formula design",
+          "order": 10,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-11",
+          "title": "Excel tables, structured references, data validation, sorting, filtering and conditional formatting",
+          "order": 11,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-12",
+          "title": "PivotTables, grouping, calculated fields, slicers, timelines and PivotCharts",
+          "order": 12,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-13",
+          "title": "Data cleaning and validation: missing values, duplicate keys, numeric text, reconciliation and imports",
+          "order": 13,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-14",
+          "title": "Charts and dashboards: visual choice, responsive layout, formatting, KPI design and avoiding misleading charts",
+          "order": 14,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-15",
+          "title": "Statistics: distributions, descriptive statistics, correlation, regression, sampling and uncertainty",
+          "order": 15,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-16",
+          "title": "Financial and analytical models: time value of money, scenario analysis, Goal Seek, Solver, sensitivity analysis, forecasting",
+          "order": 16,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-17",
+          "title": "Power Query: connectors, steps, types, filtering, joins, append, pivot/unpivot, parameters, M language and refresh",
+          "order": 17,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-18",
+          "title": "Power Pivot/Data Model: relationships, cardinality, star schema, DAX introduction and measures",
+          "order": 18,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-19",
+          "title": "Macros, VBA: recording, editor concepts, variables, conditions, loops, objects, ranges, events, error handling and macro security",
+          "order": 19,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-20",
+          "title": "Office Scripts and automation concepts; identify version and license differences",
+          "order": 20,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-21",
+          "title": "Advanced workbook architecture: performance, documentation, data integrity, protection, accessibility and maintainability",
+          "order": 21,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "excel-22",
+          "title": "Fully worked spreadsheet examples with sample data, formulas, intermediate calculation and expected outputs. All examples use neutral realistic datasets, no occupation-specific requirement",
+          "order": 22,
+          "status": "planned",
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "id": "powerbi",
+      "title": "Power BI",
+      "description": "Data preparation, semantic models, DAX and visual reports.",
+      "tag": "BI",
+      "icon": "bars",
+      "color": "amber",
+      "modules": [
+        {
+          "id": "powerbi-01",
+          "title": "BI concepts, report vs dashboard, Desktop vs Service, semantic models and free/paid feature boundaries",
+          "order": 1,
+          "status": "drafted",
+          "lessons": [
+            "powerbi-purpose",
+            "powerbi-semantic-model",
+            "powerbi-products"
+          ],
+          "label": "Introduction to business intelligence"
+        },
+        {
+          "id": "powerbi-02",
+          "title": "Interface, datasets, data types, import, DirectQuery and connection choices",
+          "order": 2,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-03",
+          "title": "Power Query: cleaning, shaping, merges, append, pivot/unpivot, parameters, query folding and M",
+          "order": 3,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-04",
+          "title": "Data preparation: granularity, quality, nulls, duplicates, transformations and reconciliation",
+          "order": 4,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-05",
+          "title": "Dimensional modelling: facts, dimensions, primary/foreign keys, relationships, cardinality and star schema",
+          "order": 5,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-06",
+          "title": "Model design: date tables, hierarchies, sort columns, active/inactive relationships and filter direction",
+          "order": 6,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-07",
+          "title": "DAX foundations: syntax, types, operators, calculated columns, calculated tables and measures",
+          "order": 7,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-08",
+          "title": "DAX context: row context, filter context, CALCULATE, context transition, ALL, REMOVEFILTERS, KEEPFILTERS",
+          "order": 8,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-09",
+          "title": "Iterators and virtual tables: SUMX, AVERAGEX, FILTER, VALUES, DISTINCT, SELECTEDVALUE and variables",
+          "order": 9,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-10",
+          "title": "Time intelligence: date modelling, period comparisons, running totals and rolling measures",
+          "order": 10,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-11",
+          "title": "Advanced DAX: ranking, segmentation, cohort analysis, weighted ratios, relationship activation and debugging",
+          "order": 11,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-12",
+          "title": "Visual design: charts, tables, matrix, cards, conditional formatting, accessibility and narrative",
+          "order": 12,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-13",
+          "title": "Interactivity: slicers, drilldown, drillthrough, bookmarks, tooltips, buttons, field parameters and cross-filtering",
+          "order": 13,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-14",
+          "title": "Report design: layout, themes, mobile layout, consistent semantic definitions and validation",
+          "order": 14,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-15",
+          "title": "Analytics: forecasting concepts, trends, decomposition and limitations",
+          "order": 15,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-16",
+          "title": "Service and deployment: workspaces, publishing, sharing, scheduled refresh, gateways and distribution",
+          "order": 16,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-17",
+          "title": "Security and governance: row-level security, permissions, sensitive data, model ownership and licensing",
+          "order": 17,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-18",
+          "title": "Optimization: storage modes, cardinality, model size, DAX performance and query diagnostics",
+          "order": 18,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "powerbi-19",
+          "title": "End-to-end annotated analytics reports with original diagrams, sample datasets, formula outputs and result validation; no Service subscription required to learn",
+          "order": 19,
+          "status": "planned",
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "id": "tableau",
+      "title": "Tableau",
+      "description": "Visual analysis, calculated fields and dashboard design.",
+      "tag": "VIZ",
+      "icon": "scatter",
+      "color": "teal",
+      "modules": [
+        {
+          "id": "tableau-01",
+          "title": "Data literacy, Tableau Desktop/Public/Cloud/Server roles, interface and edition limitations",
+          "order": 1,
+          "status": "drafted",
+          "lessons": [
+            "tableau-data-literacy",
+            "tableau-workspace",
+            "tableau-products"
+          ],
+          "label": "Introduction to visual analytics"
+        },
+        {
+          "id": "tableau-02",
+          "title": "Data connections, field types, file sources, live connections and extracts",
+          "order": 2,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-03",
+          "title": "Data preparation: relationships, joins, unions, pivots, data interpreter, missing data and quality",
+          "order": 3,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-04",
+          "title": "Dimensions, measures, discrete vs continuous fields, aggregation and granularity",
+          "order": 4,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-05",
+          "title": "Visual encoding: marks, shelves, color, tooltip, shape, size and axes",
+          "order": 5,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-06",
+          "title": "Basic charts: bars, lines, scatter, histograms, box plots, maps and tables",
+          "order": 6,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-07",
+          "title": "Calculations: operators, numeric/text/date functions, logical expressions and nulls",
+          "order": 7,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-08",
+          "title": "Aggregation and order of operations: row-level calculations, aggregate expressions and filter order",
+          "order": 8,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-09",
+          "title": "Table calculations: running totals, rank, percent of total, moving average, addressing and partitioning",
+          "order": 9,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-10",
+          "title": "LOD expressions: FIXED, INCLUDE and EXCLUDE, context filters and aggregation interactions",
+          "order": 10,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-11",
+          "title": "Parameters, sets, groups, bins, hierarchies and dynamic calculations",
+          "order": 11,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-12",
+          "title": "Advanced analytics: trend lines, forecasting, clustering concepts and interpretation limits",
+          "order": 12,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-13",
+          "title": "Dashboard design: containers, actions, filters, layout, device-specific designs and accessibility",
+          "order": 13,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-14",
+          "title": "Storytelling: visual hierarchy, annotations, tooltips, avoiding misleading encodings and chart selection",
+          "order": 14,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-15",
+          "title": "Performance: extract strategy, query reduction, calculation optimization and dashboard diagnostics",
+          "order": 15,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-16",
+          "title": "Publication and governance: permissions, refresh, data privacy, Tableau Public exposure and product licensing",
+          "order": 16,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "tableau-17",
+          "title": "Complete illustrated case studies with original sample datasets, visual outputs, calculations and explanation; external paid tools are not required to follow notes",
+          "order": 17,
+          "status": "planned",
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "title": "Python & Programming",
+      "description": "Learn computational thinking, programming languages and algorithms.",
+      "tag": "PY",
+      "icon": "code",
+      "color": "indigo",
+      "modules": [
+        {
+          "id": "python-01",
+          "title": "Computer basics, bits/bytes, files, terminal, editors, interpreters, compilers, input/output and program execution",
+          "order": 1,
+          "status": "drafted",
+          "lessons": [
+            "python-computer-basics",
+            "python-files-tools",
+            "python-code-execution"
+          ],
+          "label": "Computers and programming"
+        },
+        {
+          "id": "python-02",
+          "title": "Computational thinking: decomposition, abstraction, algorithm, pseudocode and flowcharts",
+          "order": 2,
+          "status": "drafted",
+          "lessons": [
+            "python-computational-thinking"
+          ],
+          "label": "Computational thinking"
+        },
+        {
+          "id": "python-03",
+          "title": "Python installation concepts and environments; read and understand without installing anything",
+          "order": 3,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-04",
+          "title": "Values, variables, types, objects, expressions, operators, input/output and type conversion",
+          "order": 4,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-05",
+          "title": "Conditions, loops, nested loops, iteration control, scope and debugging",
+          "order": 5,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-06",
+          "title": "Strings, formatting, lists, tuples, dictionaries, sets, slicing, mutability and comprehensions",
+          "order": 6,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-07",
+          "title": "Functions, arguments, return values, recursion, closures, decorators and higher-order functions",
+          "order": 7,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-08",
+          "title": "Files, paths, CSV, JSON, exceptions, context managers and defensive programming",
+          "order": 8,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-09",
+          "title": "Modules, packages, dependency management, virtual environments, packaging and standards",
+          "order": 9,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-10",
+          "title": "OOP: classes, instances, methods, inheritance, composition, properties, dataclasses and protocols",
+          "order": 10,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-11",
+          "title": "Iterators, generators, regex, typing, standard library, logging, configuration and testing",
+          "order": 11,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-12",
+          "title": "Concurrency, threading, processes, async/await, performance profiling and memory tradeoffs",
+          "order": 12,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-13",
+          "title": "Complexity: Big-O, time and space, recursion trees and amortized intuition",
+          "order": 13,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-14",
+          "title": "Arrays, linked lists, stacks, queues, hashing, trees, heaps and graphs",
+          "order": 14,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-15",
+          "title": "Searching, sorting, divide-and-conquer, greedy algorithms, dynamic programming and backtracking",
+          "order": 15,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-16",
+          "title": "Graph traversal, shortest paths, connected components, topological ordering and basic correctness reasoning",
+          "order": 16,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-17",
+          "title": "NumPy arrays, indexing, broadcasting, vectorization and numerical computation",
+          "order": 17,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-18",
+          "title": "Pandas data structures, indexing, cleaning, joins, grouping, dates, reshaping and file I/O",
+          "order": 18,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-19",
+          "title": "Matplotlib and visualization; descriptive statistics and exploratory analysis",
+          "order": 19,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-20",
+          "title": "SciPy and scikit-learn foundations; link advanced AI topics to AI track rather than duplicate",
+          "order": 20,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-21",
+          "title": "HTTP, REST, JSON, databases and SQL using shared web-track lessons",
+          "order": 21,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-22",
+          "title": "Flask, Django, FastAPI, CLI applications, desktop concepts, automation, security and deployment",
+          "order": 22,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-23",
+          "title": "C: compilation, types, control flow, arrays, pointers, memory allocation, structs, files and safe memory handling",
+          "order": 23,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-24",
+          "title": "C++: references, classes, RAII, templates, STL containers/algorithms, smart pointers and modern conventions",
+          "order": 24,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-25",
+          "title": "Java: JVM, types, objects, interfaces, collections, generics, exceptions, streams, concurrency and packaging",
+          "order": 25,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-26",
+          "title": "R: vectors, data frames, functions, tidy data, statistical models, visualization and reproducibility",
+          "order": 26,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-27",
+          "title": "JavaScript/TypeScript and SQL: reference the complete canonical web-track courses, with a short comparison guide rather than duplicate lessons",
+          "order": 27,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-28",
+          "title": "Language selection, paradigms, common conceptual differences, portability and maintainability",
+          "order": 28,
+          "status": "planned",
+          "lessons": []
+        },
+        {
+          "id": "python-29",
+          "title": "Fully explained software examples: text processing, structured data pipeline, API-backed application and algorithm traces",
+          "order": 29,
+          "status": "planned",
+          "lessons": []
+        }
+      ]
+    }
+  ]
+}

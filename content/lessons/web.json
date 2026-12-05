@@ -1,0 +1,594 @@
+[
+  {
+    "id": "web-computer-internet",
+    "track": "web",
+    "module": "web-01",
+    "title": "Computers, the internet and the web",
+    "level": "Foundation",
+    "introduction": "The web is a shared system of communication, not a collection of pages stored inside your phone. When you navigate to a website, your browser interacts with computers elsewhere and builds a readable, interactive document.",
+    "prerequisites": [
+      "python-computer-basics"
+    ],
+    "sections": [
+      {
+        "title": "A network and the internet",
+        "notes": [
+          "A network connects devices so they can exchange data. The internet connects networks using common communication protocols.",
+          "A protocol is an agreed set of communication rules."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Computers exchange messages by following rules for how information is addressed, transmitted and interpreted. Home networks, mobile networks and institutional networks are interconnected. The internet is the infrastructure that allows messages to travel across these different networks."
+          },
+          {
+            "type": "definition",
+            "term": "World Wide Web",
+            "text": "A system of resources identified by URLs and exchanged using web protocols. The web uses the internet, but services such as email can also use the internet."
+          },
+          {
+            "type": "diagram",
+            "title": "Communication between devices",
+            "steps": [
+              {
+                "title": "Client device",
+                "text": "Open a browser and choose a resource"
+              },
+              {
+                "title": "Network",
+                "text": "Carry addressed messages"
+              },
+              {
+                "title": "Server",
+                "text": "Receive a request and provide the resource"
+              },
+              {
+                "title": "Browser",
+                "text": "Interpret the response"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clients and servers",
+        "notes": [
+          "A client requests a service or resource. A server receives requests and supplies responses.",
+          "Client and server describe software roles, not inherently different kinds of hardware."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When you read a public page, your browser acts as a client. A server is a computer process listening for requests. It may return a stored file, generate a response dynamically or query another service. A single device can run both client and server programs during development."
+          },
+          {
+            "type": "table",
+            "title": "Roles and responsibilities",
+            "headers": [
+              "Role",
+              "Purpose",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Browser",
+                "Display content and run user-facing code",
+                "Read a lesson"
+              ],
+              [
+                "Web server",
+                "Respond to resource requests",
+                "Return an HTML file"
+              ],
+              [
+                "Application server",
+                "Perform server-side logic",
+                "Look up a catalog entry"
+              ],
+              [
+                "Database",
+                "Store and retrieve structured data",
+                "Store an inventory record"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Website versus web application",
+        "notes": [
+          "HTML describes document structure; CSS controls presentation; JavaScript implements many interactive behaviors. These technologies work together."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A page may simply contain headings and text, which a browser can display without application logic. A web application includes interactions such as searching a library, editing a document or updating a shopping basket. A static application can be interactive entirely inside the browser. It does not necessarily need a private server-side database."
+          },
+          {
+            "type": "table",
+            "title": "The three browser technologies",
+            "headers": [
+              "Technology",
+              "Responsibilities"
+            ],
+            "rows": [
+              [
+                "HTML",
+                "Structure, headings, links, tables and meaning"
+              ],
+              [
+                "CSS",
+                "Layout, typography, color and visual adaptation"
+              ],
+              [
+                "JavaScript",
+                "Behavior, calculations, events and updating the document"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "A browser is not a server",
+            "text": "Client-side JavaScript is delivered to users and can be inspected. Do not place secret credentials in it. Security-sensitive authorization must be enforced by the appropriate server when a server is used."
+          }
+        ]
+      },
+      {
+        "title": "An original worked scenario",
+        "notes": [
+          "A page normally requires an initial response and may request additional resources. Each resource has its own role."
+        ],
+        "blocks": [
+          {
+            "type": "example",
+            "title": "Load a simple note page",
+            "steps": [
+              "The browser requests the note's HTML document.",
+              "The document identifies a stylesheet and a script.",
+              "The browser obtains those files, parses the HTML, applies styles and executes the appropriate script.",
+              "A search interaction can subsequently run in the browser on content already available."
+            ],
+            "result": "The learner sees a styled note page and can search it. The browser may have contacted the server for multiple files, even though the screen looks like one page."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "The internet connects networks; the web is a system of resources accessed over those networks.",
+      "A browser requests resources from servers and interprets web content.",
+      "A website is composed of one or more resources; an application adds interactive behavior."
+    ],
+    "glossary": [
+      {
+        "term": "Network",
+        "definition": "Interconnected devices sharing information."
+      },
+      {
+        "term": "Client",
+        "definition": "Software that requests a resource or service."
+      },
+      {
+        "term": "Server",
+        "definition": "Software that handles requests and supplies responses."
+      },
+      {
+        "term": "Protocol",
+        "definition": "Communication rules followed by communicating parties."
+      }
+    ],
+    "references": [
+      {
+        "id": "WEB-MDN",
+        "topic": "Clients, servers and network communication"
+      },
+      {
+        "id": "HARVARD-WEB",
+        "topic": "Web application design and implementation"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "web-dns-http",
+    "track": "web",
+    "module": "web-01",
+    "title": "URLs, DNS, HTTP and HTTPS",
+    "level": "Foundation",
+    "introduction": "Typing a web address begins a chain of communication. Understanding this chain helps you interpret web errors, build reliable applications and protect the information exchanged between a browser and a server.",
+    "prerequisites": [
+      "web-computer-internet"
+    ],
+    "sections": [
+      {
+        "title": "Breaking down a URL",
+        "notes": [
+          "In https://notes.example/books?q=python#intro, https is the scheme, notes.example the host, /books the path, q=python the query and intro the fragment.",
+          "A fragment is normally handled by the browser and is not included in the HTTP request target."
+        ],
+        "blocks": [
+          {
+            "type": "definition",
+            "term": "Uniform Resource Locator (URL)",
+            "text": "A standardized address identifying a resource and the means by which it can be accessed."
+          },
+          {
+            "type": "table",
+            "title": "URL component",
+            "headers": [
+              "Part",
+              "Example",
+              "Role"
+            ],
+            "rows": [
+              [
+                "Scheme",
+                "https",
+                "Protocol for access"
+              ],
+              [
+                "Host",
+                "notes.example",
+                "Name of the target host"
+              ],
+              [
+                "Path",
+                "/books",
+                "Resource route"
+              ],
+              [
+                "Query",
+                "q=python",
+                "Additional request parameters"
+              ],
+              [
+                "Fragment",
+                "intro",
+                "Client-side reference within a resource"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "The .example domain is reserved for illustrative documentation. The address here describes a hypothetical site; no live request is required."
+          }
+        ]
+      },
+      {
+        "title": "DNS and network connections",
+        "notes": [
+          "DNS helps a client find the network address or other records associated with a domain name. A network connection can then be established to the destination."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A browser typically needs an address for the host connecting to a service. The Domain Name System provides records for names, often through cached recursive lookup. The client establishes communication using suitable transport protocols. For an HTTPS connection, TLS is used to protect communication; HTTP/3 integrates TLS with QUIC, while HTTP/1.1 and HTTP/2 commonly use TLS over TCP."
+          },
+          {
+            "type": "diagram",
+            "title": "Simplified request journey",
+            "steps": [
+              {
+                "title": "URL",
+                "text": "Identify the host and resource"
+              },
+              {
+                "title": "DNS",
+                "text": "Resolve the domain name"
+              },
+              {
+                "title": "Connection",
+                "text": "Communicate with destination; negotiate TLS for HTTPS"
+              },
+              {
+                "title": "HTTP request",
+                "text": "Ask for a representation"
+              },
+              {
+                "title": "HTTP response",
+                "text": "Receive the result and status"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "HTTP request and response",
+        "notes": [
+          "GET commonly retrieves a resource; POST commonly submits data for processing. HTTP methods define intended semantics.",
+          "Status codes describe the result; 200 indicates success, 404 missing resource and 500 an unexpected server error."
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "http",
+            "source": "GET /books?q=python HTTP/1.1\nHost: notes.example\nAccept: text/html",
+            "output": "",
+            "explanation": "Illustrative HTTP/1.1 request. It requests a resource representation and specifies the host; the fragment #intro is omitted."
+          },
+          {
+            "type": "code",
+            "language": "http",
+            "source": "HTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\n\n<h1>Python books</h1>",
+            "output": "",
+            "explanation": "Illustrative response. The empty line separates headers from the body. Modern HTTP versions encode messages differently, but the general request/response concepts remain."
+          },
+          {
+            "type": "table",
+            "title": "Useful response codes",
+            "headers": [
+              "Code",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "200",
+                "Request succeeded"
+              ],
+              [
+                "301",
+                "Resource moved permanently"
+              ],
+              [
+                "400",
+                "Request is considered invalid"
+              ],
+              [
+                "401",
+                "Authentication required or invalid"
+              ],
+              [
+                "403",
+                "Server refuses access"
+              ],
+              [
+                "404",
+                "Resource not found"
+              ],
+              [
+                "500",
+                "Server encountered an error"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "HTTPS and trust",
+        "notes": [
+          "HTTPS encrypts data in transit, protects it from undetected modification and uses certificates to establish server identity under the trust model.",
+          "HTTPS does not guarantee that the content or operator of a site is trustworthy."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "TLS can prevent many forms of eavesdropping and tampering during transit. A valid certificate helps a browser authenticate the intended host. It does not establish that every claim on the page is true. Be careful with domain names, permissions and sensitive data irrespective of the lock icon."
+          },
+          {
+            "type": "callout",
+            "title": "Debug from evidence",
+            "text": "DNS resolution issues, transport failures, server response codes and frontend display bugs are distinct. Examine the failure stage before changing code."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "A URL identifies a resource and how to access it.",
+      "DNS resolves names into records, commonly including network addresses.",
+      "An HTTP request has a method and target; a response has a status code, headers and optionally a body.",
+      "HTTPS protects HTTP traffic with TLS and normally authenticates the server."
+    ],
+    "glossary": [
+      {
+        "term": "DNS",
+        "definition": "Domain Name System, used to retrieve records for names."
+      },
+      {
+        "term": "HTTP",
+        "definition": "A protocol for exchanging web requests and responses."
+      },
+      {
+        "term": "TLS",
+        "definition": "Transport Layer Security, protecting communications."
+      },
+      {
+        "term": "Status code",
+        "definition": "A numeric code reporting the result of an HTTP request."
+      }
+    ],
+    "references": [
+      {
+        "id": "WEB-MDN",
+        "topic": "DNS, network transport, HTTP requests and status codes"
+      },
+      {
+        "id": "HARVARD-WEB",
+        "topic": "Web security and web architecture"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "web-files-and-layers",
+    "track": "web",
+    "module": "web-01",
+    "title": "How a browser turns files into a page",
+    "level": "Foundation",
+    "introduction": "We now connect the file concepts and web communication concepts into a practical, complete example. Read the annotated code and its output; you do not need to install or run anything.",
+    "prerequisites": [
+      "web-dns-http",
+      "python-files-tools"
+    ],
+    "sections": [
+      {
+        "title": "Project structure",
+        "notes": [
+          "An index.html file is a conventional entry document. A relative link is resolved against the document or configured base location."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A web project can begin with a folder containing index.html, styles.css and app.js. The first file describes the elements on a page. The second describes style rules. The third can describe functions or event handlers. Loading unrelated websites is unnecessary for this approach."
+          },
+          {
+            "type": "diagram",
+            "title": "Three companion files",
+            "steps": [
+              {
+                "title": "index.html",
+                "text": "Semantic page structure and references"
+              },
+              {
+                "title": "styles.css",
+                "text": "Rules applied to matching elements"
+              },
+              {
+                "title": "app.js",
+                "text": "Behavior that runs in the browser"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "The editor stores text files on a filesystem. The browser interprets those files following web standards. A server can deliver the same files to many clients without rebuilding each page for every visitor."
+          }
+        ]
+      },
+      {
+        "title": "The document structure",
+        "notes": [
+          "A doctype identifies modern HTML. The head stores document metadata; the body contains rendered page content. Elements often have an opening tag, content and closing tag."
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "html",
+            "source": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>A reading page</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <main>\n    <h1>My reading page</h1>\n    <p id=\"message\">Ready to read.</p>\n    <button id=\"show\">Open note</button>\n  </main>\n  <script src=\"app.js\" defer></script>\n</body>\n</html>",
+            "output": "A heading, a paragraph displaying Ready to read., and a button labelled Open note.",
+            "explanation": "The language attribute helps assistive technologies. The viewport metadata allows mobile sizing. main identifies the primary page content; a real button supports keyboard activation."
+          },
+          {
+            "type": "table",
+            "title": "Structural terms",
+            "headers": [
+              "Term",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "Element",
+                "A node in the HTML document"
+              ],
+              [
+                "Attribute",
+                "A name/value setting on an element"
+              ],
+              [
+                "id",
+                "An identifier for a particular element"
+              ],
+              [
+                "defer",
+                "Runs this external classic script after document parsing"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Styling and behavior",
+        "notes": [
+          "A CSS selector identifies elements to style. JavaScript can find elements and respond to events."
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "css",
+            "source": "body { font-family: system-ui, sans-serif; }\nmain { max-width: 40rem; margin: 2rem auto; padding: 1rem; }\nbutton { padding: 0.75rem; }",
+            "output": "A readable main column with generous spacing.",
+            "explanation": "The style rules identify elements and set values. Relative units such as rem respect the root font size."
+          },
+          {
+            "type": "code",
+            "language": "javascript",
+            "source": "const button = document.getElementById(\"show\");\nconst message = document.getElementById(\"message\");\nbutton.addEventListener(\"click\", () => {\n  message.textContent = \"Welcome to your notes.\";\n});",
+            "output": "After pressing the button: Welcome to your notes.",
+            "explanation": "An event listener calls a function when the click event occurs. textContent writes plain text rather than interpreting it as HTML."
+          },
+          {
+            "type": "paragraph",
+            "text": "The Document Object Model (DOM) is the structured representation the browser exposes to scripts. The handler changes the paragraph's text, so the displayed content updates."
+          }
+        ]
+      },
+      {
+        "title": "Engineering considerations",
+        "notes": [
+          "Use semantic HTML, meaningful button labels, relative file paths and text-safe updates. The complete example needs only local project files."
+        ],
+        "blocks": [
+          {
+            "type": "callout",
+            "title": "Avoid a common error",
+            "text": "A script cannot access an element that does not yet exist. Deferring the external script gives the browser time to parse the document. Static HTML and JavaScript should not contain private keys or personal data."
+          },
+          {
+            "type": "example",
+            "title": "Trace the complete interaction",
+            "steps": [
+              "The browser reads index.html and makes the heading, paragraph and button available.",
+              "It applies rules from styles.css and executes app.js after parsing.",
+              "Pressing Open note raises a click event; JavaScript sets the paragraph's text."
+            ],
+            "result": "The page changes its message without requesting a new page or server-side computation."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "An HTML document describes page structure. CSS changes its appearance; JavaScript can change behavior and content.",
+      "Relative links allow related files to work together within a project folder.",
+      "Static sites can serve prebuilt files; browser-side interactivity need not depend on a backend."
+    ],
+    "glossary": [
+      {
+        "term": "HTML",
+        "definition": "Markup describing document structure and meaning."
+      },
+      {
+        "term": "CSS",
+        "definition": "A language for document presentation."
+      },
+      {
+        "term": "DOM",
+        "definition": "The browser's structured representation of a document."
+      },
+      {
+        "term": "Event listener",
+        "definition": "A handler invoked when a specified event occurs."
+      }
+    ],
+    "references": [
+      {
+        "id": "HTML-MDN",
+        "topic": "Elements, attributes, document structure and HTML basics"
+      },
+      {
+        "id": "HARVARD-WEEKS",
+        "topic": "HTML, CSS and JavaScript sequence"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  }
+]

@@ -1,0 +1,634 @@
+[
+  {
+    "id": "powerbi-purpose",
+    "track": "powerbi",
+    "module": "powerbi-01",
+    "title": "From raw data to a Power BI report",
+    "level": "Foundation",
+    "introduction": "Imagine a small collection of sales records. A spreadsheet shows individual observations, but a useful report can summarize, compare and filter those observations. Power BI provides an environment for building that analytical process.",
+    "prerequisites": [],
+    "sections": [
+      {
+        "title": "What business intelligence means",
+        "notes": [
+          "Data are recorded observations. Information is data interpreted within a context. Business intelligence organizes data and measures so a reader can make informed decisions."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Business intelligence (BI) is not merely making attractive charts. It involves defining what a record represents, selecting meaningful metrics, preparing data correctly and communicating the results. A report should allow the reader to trace a metric to its definition and to the data supporting it."
+          },
+          {
+            "type": "table",
+            "title": "Sample sales records",
+            "headers": [
+              "Order",
+              "Category",
+              "Units",
+              "Revenue"
+            ],
+            "rows": [
+              [
+                "1",
+                "Books",
+                "2",
+                "300"
+              ],
+              [
+                "2",
+                "Stationery",
+                "5",
+                "100"
+              ],
+              [
+                "3",
+                "Books",
+                "1",
+                "150"
+              ],
+              [
+                "4",
+                "Stationery",
+                "3",
+                "60"
+              ]
+            ]
+          },
+          {
+            "type": "definition",
+            "term": "Granularity",
+            "text": "The level of detail represented by one record. In this simplified dataset each row represents one order."
+          }
+        ]
+      },
+      {
+        "title": "The Power BI data pipeline",
+        "notes": [
+          "Connect to data; clean and shape it with data preparation tools; define model relationships and measures; build and validate report visuals."
+        ],
+        "blocks": [
+          {
+            "type": "diagram",
+            "title": "Analytical pipeline",
+            "steps": [
+              {
+                "title": "Source data",
+                "text": "Files or database records"
+              },
+              {
+                "title": "Power Query",
+                "text": "Connect, clean and transform"
+              },
+              {
+                "title": "Semantic model",
+                "text": "Relationships, fields and measures"
+              },
+              {
+                "title": "Report",
+                "text": "Visuals, filters and interpretation"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Power Query captures transformation logic before it is used in the model. The semantic model represents tables, relationships and calculations available for querying. A report visual requests the aggregated result needed for its display. These layers have different responsibilities and should not be confused."
+          },
+          {
+            "type": "callout",
+            "title": "Check the result at every layer",
+            "text": "A beautiful bar chart cannot compensate for duplicated source records or an incorrect relationship. Compare representative totals before accepting the report."
+          }
+        ]
+      },
+      {
+        "title": "Worked aggregation",
+        "notes": [
+          "SUM Revenue across all four rows = 300 + 100 + 150 + 60 = 610. Books = 450; Stationery = 160."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Expected report values",
+            "headers": [
+              "Category",
+              "Revenue",
+              "Units"
+            ],
+            "rows": [
+              [
+                "Books",
+                "450",
+                "3"
+              ],
+              [
+                "Stationery",
+                "160",
+                "8"
+              ],
+              [
+                "Total",
+                "610",
+                "11"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Reconcile the report",
+            "steps": [
+              "Group records by their Category value.",
+              "Add the Revenue values inside each group.",
+              "Check that 450 + 160 agrees with the source total of 610."
+            ],
+            "result": "A report showing category totals must reproduce these two numbers under the same filters and definitions."
+          },
+          {
+            "type": "paragraph",
+            "text": "When a reader filters to Books, the grouped total becomes 450. Filters alter the query context, not necessarily the underlying stored data. DAX and model relationships determine how a calculation responds."
+          }
+        ]
+      },
+      {
+        "title": "Reports, dashboards and the model",
+        "notes": [
+          "A Power BI report can contain one or more pages of visuals. A Power BI service dashboard is a single canvas with tiles, distinct from a Desktop report.",
+          "The semantic model supplies reusable fields and calculations to reports."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "In everyday conversation, dashboard may mean any collection of charts. In Power BI terminology, a dashboard is a particular Service feature. Reports provide detailed interactive pages, while dashboards can provide a high-level overview from pinned tiles. Power BI Desktop authors reports, not the Service dashboard artifact."
+          },
+          {
+            "type": "table",
+            "title": "Power BI object types",
+            "headers": [
+              "Object",
+              "Primary role"
+            ],
+            "rows": [
+              [
+                "Semantic model",
+                "Reusable data relationships and measures"
+              ],
+              [
+                "Report",
+                "One or more interactive pages of visuals"
+              ],
+              [
+                "Service dashboard",
+                "Single-page collection of tiles"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Business intelligence turns data into useful, contextualized information.",
+      "Power BI separates data preparation, model definition and report presentation.",
+      "A correct chart depends on a correct data model and a clear measure."
+    ],
+    "glossary": [
+      {
+        "term": "BI",
+        "definition": "Business intelligence: preparing and communicating meaningful analytical information."
+      },
+      {
+        "term": "Power Query",
+        "definition": "Technology for connecting to and transforming data."
+      },
+      {
+        "term": "Semantic model",
+        "definition": "A model defining analytical data, relationships and calculations."
+      },
+      {
+        "term": "Report",
+        "definition": "An interactive presentation of analytical results."
+      }
+    ],
+    "references": [
+      {
+        "id": "PBI-START",
+        "topic": "Getting started with data, transformations and reports"
+      },
+      {
+        "id": "PBI-DASHBOARD",
+        "topic": "Power BI dashboard semantics"
+      },
+      {
+        "id": "BERKELEY-DS",
+        "topic": "Data lifecycle and visualization"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "powerbi-semantic-model",
+    "track": "powerbi",
+    "module": "powerbi-01",
+    "title": "Understanding the semantic model",
+    "level": "Foundation",
+    "introduction": "A Power BI report can reuse the same metric in multiple visuals because the metric belongs to a shared analytical model. This model provides a consistent way to relate data and calculate results.",
+    "prerequisites": [
+      "powerbi-purpose"
+    ],
+    "sections": [
+      {
+        "title": "Facts, dimensions and grain",
+        "notes": [
+          "Define the grain before creating a model. Facts record events or measurements; dimensions provide descriptive attributes.",
+          "A key uniquely identifies an entity in a dimension."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "If a Sales table records one row per line item, the revenue in each row relates to that line item. A Product table can contain one row per product, with descriptive fields such as product name and category. Repeating the product name in every sale is possible, but separating the product information makes it easier to use consistent descriptions and filter the fact records."
+          },
+          {
+            "type": "table",
+            "title": "Products dimension",
+            "headers": [
+              "ProductID",
+              "ProductName",
+              "Category"
+            ],
+            "rows": [
+              [
+                "P1",
+                "Notebook",
+                "Books"
+              ],
+              [
+                "P2",
+                "Pen",
+                "Stationery"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "title": "Sales fact table",
+            "headers": [
+              "SaleID",
+              "ProductID",
+              "Revenue"
+            ],
+            "rows": [
+              [
+                "S01",
+                "P1",
+                "100"
+              ],
+              [
+                "S02",
+                "P1",
+                "150"
+              ],
+              [
+                "S03",
+                "P2",
+                "60"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationships and star schemas",
+        "notes": [
+          "The relationship Products[ProductID] (one) to Sales[ProductID] (many) allows a product selection to filter associated sale rows.",
+          "A star schema typically places a fact table in the center with dimension tables connected around it."
+        ],
+        "blocks": [
+          {
+            "type": "diagram",
+            "title": "Illustrative filter propagation",
+            "steps": [
+              {
+                "title": "Products (1)",
+                "text": "P1 belongs to Books"
+              },
+              {
+                "title": "Relationship",
+                "text": "Match ProductID"
+              },
+              {
+                "title": "Sales (*)",
+                "text": "S01 and S02 have P1"
+              },
+              {
+                "title": "Filter result",
+                "text": "Books revenues: 100 and 150"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "The unique dimension key must remain unique for the intended one-to-many relationship. If the ProductID column repeats in the supposed one-side table, the assumption fails. The model must reflect the genuine structure, not merely whichever relationship can be created in the interface."
+          },
+          {
+            "type": "callout",
+            "title": "Duplicates change numbers",
+            "text": "Blindly merging tables where both sides contain repeated keys can multiply rows. Inspect key uniqueness and row counts before and after transformations."
+          }
+        ]
+      },
+      {
+        "title": "A measure and its context",
+        "notes": [
+          "DAX is an expression language used in Power BI models. Measures are evaluated in the context of the current query and filters."
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "dax",
+            "source": "Total Revenue = SUM(Sales[Revenue])",
+            "output": "No category filter: 310\nBooks only: 250\nStationery only: 60",
+            "explanation": "The measure adds Revenue for the rows visible to the evaluation context. It does not store a separately repeated total in every source row."
+          },
+          {
+            "type": "example",
+            "title": "Calculate the same measure in two contexts",
+            "steps": [
+              "Without a category filter, add 100 + 150 + 60 = 310.",
+              "Apply the Books category to Products. Its key P1 corresponds to S01 and S02.",
+              "The relationship propagates this filter to the fact rows; add 100 + 150."
+            ],
+            "result": "The same measure returns 310 overall and 250 when Books is selected, under the simplified active one-to-many relationship."
+          },
+          {
+            "type": "paragraph",
+            "text": "This introduces filter context without requiring you to learn all of DAX immediately. Later lessons cover how context, CALCULATE, iterators and time intelligence affect more complex measures."
+          }
+        ]
+      },
+      {
+        "title": "Model quality",
+        "notes": [
+          "Relationships, grain and measure definitions must be consistent. Reconcile answers for both filtered and unfiltered data."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Three validation checks",
+            "headers": [
+              "Check",
+              "What to establish"
+            ],
+            "rows": [
+              [
+                "Key uniqueness",
+                "Every product dimension key occurs once"
+              ],
+              [
+                "Matching facts",
+                "Every Sales product reference has the intended match"
+              ],
+              [
+                "Known totals",
+                "Product totals and the overall total equal manual calculations"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "A well-defined model allows multiple reports to calculate the same metric consistently. It also provides a place to document business meanings and units. For example, revenue could mean gross revenue, net amount or another defined figure; mathematical correctness does not replace a clear definition."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Fact tables contain events or observations; dimension tables describe entities used for filtering and grouping.",
+      "A one-to-many relationship connects a unique key in a dimension to matching values in the facts.",
+      "A measure calculates a value under the current filter context."
+    ],
+    "glossary": [
+      {
+        "term": "Fact table",
+        "definition": "A table of measurable events or observations at a specified grain."
+      },
+      {
+        "term": "Dimension table",
+        "definition": "A table of descriptive entities for grouping and filtering."
+      },
+      {
+        "term": "Relationship",
+        "definition": "A model connection describing how tables relate."
+      },
+      {
+        "term": "Filter context",
+        "definition": "The set of filters affecting the current evaluation of a DAX expression."
+      }
+    ],
+    "references": [
+      {
+        "id": "PBI-STAR",
+        "topic": "Star schema and relationship modelling"
+      },
+      {
+        "id": "MS-DAX",
+        "topic": "DAX measures and calculations"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "powerbi-products",
+    "track": "powerbi",
+    "module": "powerbi-01",
+    "title": "Power BI Desktop, Service and access",
+    "level": "Foundation",
+    "introduction": "Power BI is a family of products and experiences. Learning their boundaries helps you understand what happens when a report moves from the authoring environment to a shared workspace, without requiring an account or subscription for these notes.",
+    "prerequisites": [
+      "powerbi-purpose",
+      "powerbi-semantic-model"
+    ],
+    "sections": [
+      {
+        "title": "The product roles",
+        "notes": [
+          "Desktop creates models and reports; the Power BI service supports publishing, workspaces, collaboration and service dashboards; mobile apps support report consumption."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Product roles",
+            "headers": [
+              "Environment",
+              "Typical purpose"
+            ],
+            "rows": [
+              [
+                "Desktop",
+                "Connect, transform, model and author a report"
+              ],
+              [
+                "Service",
+                "Manage shared content, refresh, permissions and dashboards"
+              ],
+              [
+                "Mobile app",
+                "View and interact with supported published reports"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Power BI Desktop is a Windows application available without a Desktop purchase. Web service capabilities depend on the relevant user license, workspace/capacity and permissions. Do not assume that free authoring entails free private sharing of every report with everyone."
+          },
+          {
+            "type": "callout",
+            "title": "Platform boundaries",
+            "text": "Desktop authoring is not equivalent to installing a mobile viewer. The notes include diagrams, sample tables and calculated outputs, so reading them does not depend on installing the proprietary application."
+          }
+        ]
+      },
+      {
+        "title": "Read the workflow",
+        "notes": [
+          "A .pbix report file may contain data/model information and report pages. Publishing can make content available in an online workspace subject to configuration and access."
+        ],
+        "blocks": [
+          {
+            "type": "diagram",
+            "title": "Authoring and publishing lifecycle",
+            "steps": [
+              {
+                "title": "Desktop",
+                "text": "Build a model and report locally"
+              },
+              {
+                "title": "Validate",
+                "text": "Review definitions, totals, visuals and privacy"
+              },
+              {
+                "title": "Service",
+                "text": "Publish to an authorized workspace if needed"
+              },
+              {
+                "title": "Consumers",
+                "text": "Access through allowed identities and roles"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Publishing is a distribution action, not merely saving a local file. It changes where data and report definitions may be stored or accessible. Permissions matter both for authors and readers. A public sharing mechanism must not be used for private or sensitive data."
+          }
+        ]
+      },
+      {
+        "title": "Worked scenario: a personal report",
+        "notes": [
+          "For local learning, you can study a complete model and report example using synthetic data without publishing anything."
+        ],
+        "blocks": [
+          {
+            "type": "example",
+            "title": "Choose the appropriate product path",
+            "steps": [
+              "A learning example uses a synthetic inventory table and a measure showing total units.",
+              "The complete calculation, report design and model diagram are described in the notes.",
+              "There is no external audience, so service publishing and collaboration are unnecessary.",
+              "A later shared scenario would require confirmation of licensing, access scope and data sensitivity."
+            ],
+            "result": "No service publication or paid access is required for the learning example."
+          },
+          {
+            "type": "paragraph",
+            "text": "In a real organization, administrators also need to consider refresh credentials, gateway configuration, data ownership and license terms. Exact product offerings can change. Learn the architecture first so that these implementation choices are understood rather than memorized."
+          }
+        ]
+      },
+      {
+        "title": "A safe sharing checklist",
+        "notes": [
+          "Confirm the audience, protect sensitive data and validate access. Review report values before distributing anything."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Before any real publication",
+            "headers": [
+              "Area",
+              "Question addressed"
+            ],
+            "rows": [
+              [
+                "Permission",
+                "Who is authorized to view or administer the content?"
+              ],
+              [
+                "Data",
+                "Does the report contain private or restricted information?"
+              ],
+              [
+                "Accuracy",
+                "Have totals, units, assumptions and filters been validated?"
+              ],
+              [
+                "Refresh",
+                "What source and credentials maintain freshness?"
+              ],
+              [
+                "Access terms",
+                "Do the intended features and readers have the necessary rights?"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Desktop is a Windows authoring application for transforming data, modelling and reports. The Service is an online sharing and management environment.",
+      "Report authoring, publishing, consumption and secure sharing have distinct roles and permissions.",
+      "Studying the concepts does not require purchasing subscriptions or using an online tenant."
+    ],
+    "glossary": [
+      {
+        "term": "Workspace",
+        "definition": "An environment in the service for managing and accessing content."
+      },
+      {
+        "term": "Publication",
+        "definition": "Distribution of report or model content beyond the authoring environment."
+      },
+      {
+        "term": "License",
+        "definition": "Terms controlling access to specified products or features."
+      },
+      {
+        "term": "Refresh",
+        "definition": "An update to model data using configured sources."
+      }
+    ],
+    "references": [
+      {
+        "id": "PBI-OVERVIEW",
+        "topic": "Power BI Desktop and service distinctions"
+      },
+      {
+        "id": "PBI-LICENSE",
+        "topic": "License, workspace and permission dependencies"
+      },
+      {
+        "id": "PBI-DASHBOARD",
+        "topic": "Service dashboard limitations"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  }
+]

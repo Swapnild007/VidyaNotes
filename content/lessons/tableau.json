@@ -1,0 +1,623 @@
+[
+  {
+    "id": "tableau-data-literacy",
+    "track": "tableau",
+    "module": "tableau-01",
+    "title": "Data literacy and visual analysis",
+    "level": "Foundation",
+    "introduction": "Tableau helps turn structured data into visual explanations. Before learning its interface, understand the data, the measurement and the choice of chart. Without these ideas a visualization can look compelling while conveying the wrong conclusion.",
+    "prerequisites": [],
+    "sections": [
+      {
+        "title": "Understand the data before drawing",
+        "notes": [
+          "Specify what one row represents, what each field means and which values are missing. Distinguish numeric quantities from identifiers."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Synthetic reading data",
+            "headers": [
+              "Record",
+              "Book category",
+              "Minutes"
+            ],
+            "rows": [
+              [
+                "1",
+                "Science",
+                "20"
+              ],
+              [
+                "2",
+                "History",
+                "35"
+              ],
+              [
+                "3",
+                "Science",
+                "40"
+              ],
+              [
+                "4",
+                "Fiction",
+                "15"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Each row in this example represents one reading session. The category is a descriptive attribute. Minutes represents a measured duration. The record identifier distinguishes records and should not be summed. This description of row grain determines what calculations are meaningful."
+          },
+          {
+            "type": "definition",
+            "term": "Aggregation",
+            "text": "Combining multiple observations into a summary, such as a total, count or average."
+          }
+        ]
+      },
+      {
+        "title": "Choosing what the chart should show",
+        "notes": [
+          "Use a bar chart for comparing category totals, a line chart for changes across ordered time, and a scatter plot for relationships between two numeric variables."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Visual choice",
+            "headers": [
+              "Analytical purpose",
+              "Possible visual"
+            ],
+            "rows": [
+              [
+                "Compare categories",
+                "Bar chart"
+              ],
+              [
+                "Show change across ordered time",
+                "Line chart"
+              ],
+              [
+                "Inspect a two-variable relationship",
+                "Scatter plot"
+              ],
+              [
+                "Show precise individual values",
+                "Table"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Before choosing a chart, decide whether you want total reading time or average session duration. They are different quantities. A chart labelled minutes without specifying its aggregation may leave a reader guessing."
+          }
+        ]
+      },
+      {
+        "title": "Worked category totals",
+        "notes": [
+          "Science = 20 + 40 = 60 minutes, History = 35 minutes, Fiction = 15 minutes. The grand total is 110 minutes."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Visual-ready data",
+            "headers": [
+              "Category",
+              "Number of sessions",
+              "Total minutes",
+              "Mean minutes"
+            ],
+            "rows": [
+              [
+                "Science",
+                "2",
+                "60",
+                "30"
+              ],
+              [
+                "History",
+                "1",
+                "35",
+                "35"
+              ],
+              [
+                "Fiction",
+                "1",
+                "15",
+                "15"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Translate the table into a bar chart",
+            "steps": [
+              "Place the three categories on one axis.",
+              "Use total minutes, not record count, as the numerical measure.",
+              "Use bar lengths proportional to 60, 35 and 15, with a zero baseline."
+            ],
+            "result": "Science has the largest total at 60 minutes, while History has the larger average session duration at 35 minutes."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is a general analytical example. In a Tableau worksheet you can represent the categories by a dimension and aggregate Minutes as a measure. The data and expected result are provided here; no Tableau account is needed to follow the reasoning."
+          }
+        ]
+      },
+      {
+        "title": "Visual honesty and interpretation",
+        "notes": [
+          "Label units, aggregation and scope clearly. A chart communicates association or measured difference; it does not establish causation automatically."
+        ],
+        "blocks": [
+          {
+            "type": "callout",
+            "title": "Distinguish the interpretation",
+            "text": "Science has more total minutes in this dataset, but the sample does not establish that readers prefer it, learn more from it or will repeat the same behavior in the future."
+          },
+          {
+            "type": "paragraph",
+            "text": "A well-designed visualization makes both the result and the assumptions visible. Use readable labels, avoid relying on color alone, consider small screens and provide tables when a precise value matters."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Data literacy is the ability to interpret information and judge the evidence behind it.",
+      "A visual encoding represents a value or category through marks, positions, length or other visual attributes.",
+      "A useful chart depends on a justified aggregation and accurate scale."
+    ],
+    "glossary": [
+      {
+        "term": "Dimension",
+        "definition": "A descriptive field used for categorization, grouping or filtering."
+      },
+      {
+        "term": "Measure",
+        "definition": "A field representing a quantity or calculation."
+      },
+      {
+        "term": "Visual encoding",
+        "definition": "A mapping between data and a visual property."
+      },
+      {
+        "term": "Grain",
+        "definition": "The meaning of one row of data."
+      }
+    ],
+    "references": [
+      {
+        "id": "BERKELEY-DS",
+        "topic": "Data analysis and visualization principles"
+      },
+      {
+        "id": "TABLEAU",
+        "topic": "Data literacy and visual analytics"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "tableau-workspace",
+    "track": "tableau",
+    "module": "tableau-01",
+    "title": "The Tableau workspace",
+    "level": "Foundation",
+    "introduction": "Tableau's authoring workspace connects your data to a visual view. Learning the role of the Data pane, shelves, Marks card and sheets makes the interface understandable without having to memorize every button.",
+    "prerequisites": [
+      "tableau-data-literacy"
+    ],
+    "sections": [
+      {
+        "title": "Workbook and sheet structure",
+        "notes": [
+          "A Tableau workbook can contain worksheets, dashboards and stories. A worksheet is a single view; a dashboard combines several views; a story sequences views."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Tableau objects",
+            "headers": [
+              "Object",
+              "Role"
+            ],
+            "rows": [
+              [
+                "Workbook",
+                "Container for analytical content"
+              ],
+              [
+                "Worksheet",
+                "One visualization and its field configuration"
+              ],
+              [
+                "Dashboard",
+                "Collection of views arranged together"
+              ],
+              [
+                "Story",
+                "Ordered presentation of views or dashboards"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "The workbook is not the same thing as the underlying database. It contains the information necessary for the analytical views, with its data connection or packaged resources depending on file type and configuration. A visualization is the result of the chosen field mappings and query."
+          },
+          {
+            "type": "diagram",
+            "title": "From workbook to view",
+            "steps": [
+              {
+                "title": "Workbook",
+                "text": "Contains sheets and associated analysis"
+              },
+              {
+                "title": "Worksheet",
+                "text": "Select the fields and analysis"
+              },
+              {
+                "title": "Dashboard",
+                "text": "Arrange worksheets if needed"
+              },
+              {
+                "title": "Story",
+                "text": "Sequence related insights"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Data pane, shelves and Marks",
+        "notes": [
+          "The Data pane lists available fields. Rows and Columns shelves help establish the visual layout. The Marks card controls appearance such as mark type, color, size, label and detail."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Dragging a field to a shelf or a card is a way of specifying a data-to-visual mapping. For example, a category field on Rows can create category labels; an aggregated value on Columns can create a numeric scale. The interface then builds the corresponding view."
+          },
+          {
+            "type": "table",
+            "title": "Workspace region",
+            "headers": [
+              "Region",
+              "Responsibility"
+            ],
+            "rows": [
+              [
+                "Data pane",
+                "Fields available for analysis"
+              ],
+              [
+                "Rows / Columns",
+                "Organize headers or axes"
+              ],
+              [
+                "Marks card",
+                "Choose representation and visual properties"
+              ],
+              [
+                "Filters",
+                "Restrict data according to selected values and rules"
+              ],
+              [
+                "View",
+                "Display the resulting visualization"
+              ]
+            ]
+          },
+          {
+            "type": "definition",
+            "term": "Mark",
+            "text": "A visual representation of data in a view, such as a bar, point or symbol."
+          }
+        ]
+      },
+      {
+        "title": "A worked worksheet specification",
+        "notes": [
+          "Use category on Rows and SUM(Minutes) on Columns. A bar view displays one aggregated mark for each category in this simple dataset."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Expected field placement",
+            "headers": [
+              "Location",
+              "Field or setting"
+            ],
+            "rows": [
+              [
+                "Rows",
+                "Book category"
+              ],
+              [
+                "Columns",
+                "SUM(Minutes)"
+              ],
+              [
+                "Marks",
+                "Bar"
+              ],
+              [
+                "Filter",
+                "All records"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Follow the transformation",
+            "steps": [
+              "Begin with the reading dataset from Data literacy and visual analysis.",
+              "Group records using Book category.",
+              "Aggregate Minutes by sum for each category.",
+              "Draw bar lengths on a common scale using totals 60, 35 and 15."
+            ],
+            "result": "The expected worksheet contains three bars: Science 60, History 35, Fiction 15. A chart label can make the units explicit."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is a conceptual walkthrough of the interface and result, not a request to open Tableau. The fields are original sample data, and the aggregation is shown completely."
+          }
+        ]
+      },
+      {
+        "title": "Roles and visual form",
+        "notes": [
+          "Dimensions often provide categories and measures often provide quantities. Discrete fields create separate headers; continuous fields establish continuous axes. These role and display distinctions are related but not identical."
+        ],
+        "blocks": [
+          {
+            "type": "callout",
+            "title": "Avoid treating all numeric fields as measures",
+            "text": "A product ID or year can be numeric but may be intended for grouping. The role of a field should follow its analytical meaning rather than its storage type."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "A workbook holds worksheets, dashboards or stories.",
+      "A worksheet displays one visual analysis. A dashboard combines views; a story organizes a sequence of views.",
+      "Shelves and the Marks card map data fields to visual properties."
+    ],
+    "glossary": [
+      {
+        "term": "Data pane",
+        "definition": "The list of fields available in the Tableau workspace."
+      },
+      {
+        "term": "Shelf",
+        "definition": "A workspace location that accepts fields to define aspects of a view."
+      },
+      {
+        "term": "Marks card",
+        "definition": "Controls attributes of the marks used to represent data."
+      },
+      {
+        "term": "Worksheet",
+        "definition": "One Tableau analytical view."
+      }
+    ],
+    "references": [
+      {
+        "id": "TABLEAU-WORKSPACE",
+        "topic": "Workspace areas, shelves and marks"
+      },
+      {
+        "id": "TABLEAU-SHEETS",
+        "topic": "Workbook, worksheet, dashboard and story definitions"
+      },
+      {
+        "id": "TABLEAU-FIELDS",
+        "topic": "Field roles and discrete/continuous distinctions"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "tableau-products",
+    "track": "tableau",
+    "module": "tableau-01",
+    "title": "Tableau editions and responsible sharing",
+    "level": "Foundation",
+    "introduction": "A visualization can be read locally, published to a managed workspace or shared with the public. Understanding when those different environments matter is part of learning a reporting platform safely.",
+    "prerequisites": [
+      "tableau-workspace"
+    ],
+    "sections": [
+      {
+        "title": "Product roles",
+        "notes": [
+          "Desktop authors views; Tableau Cloud is a hosted sharing/analytics environment; Tableau Server is an organization-managed deployment; Tableau Public is for public content."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Product family",
+            "headers": [
+              "Environment",
+              "Typical responsibility"
+            ],
+            "rows": [
+              [
+                "Desktop",
+                "Author and analyze visual workbooks"
+              ],
+              [
+                "Cloud",
+                "Host and collaborate on content as permitted"
+              ],
+              [
+                "Server",
+                "Organization-managed deployment and access"
+              ],
+              [
+                "Public",
+                "Publish visualizations intended for public access"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "The exact functionality and available connectors in authoring or hosted environments depend on the edition, release and permissions. A publication path and a local authoring path are separate decisions. A workbook may also reference a live data source or include an extract depending on its settings."
+          },
+          {
+            "type": "callout",
+            "title": "Do not assume every free edition has the same features",
+            "text": "Vendor packaging and names can change. Study the cross-edition concepts first; detailed version-dependent functions will be explicitly labelled in later lessons."
+          }
+        ]
+      },
+      {
+        "title": "Public versus authorized sharing",
+        "notes": [
+          "A workbook published to Tableau Public can be publicly accessible. Public publication is not suitable for confidential, identifiable or restricted information."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "There is a difference between hiding a view from a navigation page and enforcing an access control. Private or organizational sharing requires the appropriate environment, permissions and governance. Before any real publication, inspect not just the chart but also the underlying data, extracts, metadata and any associated workbook downloads."
+          },
+          {
+            "type": "diagram",
+            "title": "A publication decision",
+            "steps": [
+              {
+                "title": "Inspect data",
+                "text": "Classify information and check the source"
+              },
+              {
+                "title": "Define audience",
+                "text": "Identify who is authorized to view it"
+              },
+              {
+                "title": "Select environment",
+                "text": "Use a suitable local, private or public route"
+              },
+              {
+                "title": "Verify access",
+                "text": "Check permissions and exposed content"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Worked scenario: fully contained learning",
+        "notes": [
+          "Use synthetic data to study a complete workbook and read its expected results. No vendor account or publication is required to learn the concepts."
+        ],
+        "blocks": [
+          {
+            "type": "example",
+            "title": "Choose an appropriate workflow",
+            "steps": [
+              "The example data are four fictional reading sessions with category and minute values.",
+              "The completed worksheet specification and grouped totals are provided in the previous notes.",
+              "To learn how a dashboard combines views, the next modules will explain each view and its layout directly.",
+              "Because there is no need to share externally, no cloud publication is performed."
+            ],
+            "result": "The learner understands the visual result and product roles without buying a subscription or visiting an external website."
+          },
+          {
+            "type": "paragraph",
+            "text": "When a real report is needed, use an authorized environment and the appropriate software/version for that situation. The academic concept of visualization is not limited to a particular licensed product."
+          }
+        ]
+      },
+      {
+        "title": "What to document",
+        "notes": [
+          "Record source data, field definitions, aggregation, filters, product version and the intended audience."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Before real sharing",
+            "headers": [
+              "Check",
+              "Expected evidence"
+            ],
+            "rows": [
+              [
+                "Data quality",
+                "Sample values and totals match source data"
+              ],
+              [
+                "Interpretation",
+                "Titles, units and aggregation are meaningful"
+              ],
+              [
+                "Privacy",
+                "No restricted information is exposed"
+              ],
+              [
+                "Access",
+                "Audience and rights are verified"
+              ],
+              [
+                "Version",
+                "Software-specific capabilities are recorded"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Tableau Desktop supports authoring, while Cloud and Server provide shared environments. Tableau Public is intended for public publication.",
+      "Product features, authoring options and sharing rights vary by edition and license.",
+      "Never publish private information to a public visualization service."
+    ],
+    "glossary": [
+      {
+        "term": "Extract",
+        "definition": "A stored representation of data used for analysis instead of querying a live source for every relevant request."
+      },
+      {
+        "term": "Cloud service",
+        "definition": "Software hosted and managed in an online environment."
+      },
+      {
+        "term": "Access control",
+        "definition": "Rules limiting who can view or change resources."
+      },
+      {
+        "term": "Public publication",
+        "definition": "Making content accessible to a general audience."
+      }
+    ],
+    "references": [
+      {
+        "id": "TABLEAU-PUBLISH",
+        "topic": "Cloud, Server and Public publication options"
+      },
+      {
+        "id": "TABLEAU-PUBLIC",
+        "topic": "Public visibility and privacy implications"
+      },
+      {
+        "id": "TABLEAU",
+        "topic": "Official learning path concepts"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  }
+]

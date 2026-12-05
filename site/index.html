@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-font="regular">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent, notebook-first technical learning library.">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assets/app.css">
+  <title>VidyaNotes — Learning library</title>
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a href="#main" id="skip-link" class="skip-link">Skip to learning content</a>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <button class="icon-button mobile-menu" id="open-menu" aria-label="Open subject menu" aria-haspopup="dialog"></button>
+      <a class="brand" href="#/" aria-label="VidyaNotes home">
+        <img src="./assets/logo.svg" alt="" width="36" height="36">
+        <span>Vidya<span class="brand-accent">Notes</span><small>THE LEARNING LIBRARY</small></span>
+      </a>
+    </div>
+    <div class="topbar-actions">
+      <button class="search-trigger" id="open-search" aria-label="Search learning notes" aria-haspopup="dialog"><span id="search-icon"></span><span class="search-label">Search notes</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+      <a href="#/saved" id="saved-shortcut" class="icon-button" aria-label="Saved readings"></a>
+      <button class="icon-button" id="open-settings" aria-label="Reading preferences" aria-haspopup="dialog"></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="desktop-nav" aria-label="Library navigation" id="desktop-navigation"></aside>
+    <main id="main" tabindex="-1" class="main-content">
+      <noscript><div class="notice">Enable JavaScript to open the local VidyaNotes library. No online account is required.</div></noscript>
+      <div class="opening-state" role="status">Opening the reading library…</div>
+    </main>
+  </div>
+  <dialog id="menu-dialog" class="menu-dialog" aria-labelledby="menu-heading">
+    <div class="dialog-head"><h2 id="menu-heading">Library menu</h2><button class="icon-button close-dialog" aria-label="Close subject menu"></button></div>
+    <div id="mobile-navigation"></div>
+  </dialog>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-heading">
+    <div class="dialog-head"><h2 id="search-heading">Search notes</h2><button class="icon-button close-dialog" aria-label="Close search"></button></div>
+    <label class="sr-only" for="search-input">Search all available lessons</label>
+    <input type="search" id="search-input" placeholder="Search concepts, functions, lessons…" autocomplete="off">
+    <div id="search-results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-heading">
+    <div class="dialog-head"><h2 id="settings-heading">Reading preferences</h2><button class="icon-button close-dialog" aria-label="Close preferences"></button></div>
+    <div class="setting-group">
+      <label for="theme-select">Reading theme</label>
+      <select id="theme-select"><option value="light">Light</option><option value="paper">Notebook paper</option><option value="dark">Dark</option></select>
+    </div>
+    <div class="setting-group">
+      <label for="font-select">Text size</label>
+      <select id="font-select"><option value="compact">Compact</option><option value="regular">Regular</option><option value="large">Large</option></select>
+    </div>
+    <div class="setting-group">
+      <label for="mode-select">Default reading mode</label>
+      <select id="mode-select"><option value="full">Detailed study</option><option value="notebook">Notebook</option></select>
+    </div>
+    <section class="backup-section">
+      <h3>Local reading data</h3>
+      <p>Bookmarks, notes and reading position are stored in this browser. Export a backup to keep a copy. Import merges new records without replacing your existing notes.</p>
+      <div class="action-row"><button type="button" class="button secondary" id="export-backup">Export backup</button><button type="button" class="button secondary" id="trigger-import">Import backup</button><input type="file" id="import-backup" accept=".json,application/json" hidden></div>
+    </section>
+    <p class="subtle" id="offline-status">Preparing local reading cache…</p>
+  </dialog>
+  <dialog id="notes-dialog" class="notes-dialog" aria-labelledby="notes-heading">
+    <div class="dialog-head"><h2 id="notes-heading">Personal notes</h2><button class="icon-button close-dialog" aria-label="Close personal notes"></button></div>
+    <label for="note-input" id="note-label">Your notes for this lesson</label>
+    <textarea id="note-input" rows="8" placeholder="Write a definition, idea or personal reminder."></textarea>
+    <p class="subtle">Changes save locally as you type.</p>
+  </dialog>
+  <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
+  <dialog id="copy-dialog" class="copy-dialog" aria-labelledby="copy-heading">
+    <div class="dialog-head"><h2 id="copy-heading">Copy text</h2><button class="icon-button close-dialog" aria-label="Close copy text"></button></div>
+    <p>Clipboard access is unavailable. The text is selected below so you can copy it manually.</p>
+    <label class="sr-only" for="copy-text">Text to copy</label>
+    <textarea id="copy-text" rows="12" readonly></textarea>
+  </dialog>
+</body>
+</html>

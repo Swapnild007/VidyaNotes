@@ -1,0 +1,1121 @@
+[
+  {
+    "id": "excel-grid",
+    "track": "excel",
+    "module": "excel-01",
+    "title": "Workbooks, worksheets and the cell grid",
+    "level": "Foundation",
+    "introduction": "A spreadsheet organizes information into a grid of cells. Each cell has an address and may hold a value or a formula. Learning the structure first makes every advanced Excel operation much easier.",
+    "prerequisites": [],
+    "sections": [
+      {
+        "title": "Workbook, worksheet and cell",
+        "notes": [
+          "A workbook contains worksheets. A worksheet organizes cells into numbered rows and lettered columns. B3 means column B, row 3."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A workbook typically stores one or more sheets. A sheet is a two-dimensional grid whose column labels begin A, B, C and whose row labels begin 1, 2, 3. After Z, columns continue AA, AB and so on. The intersection of a row and a column is a cell. References identify locations rather than the displayed value."
+          },
+          {
+            "type": "diagram",
+            "title": "Spreadsheet structure",
+            "steps": [
+              {
+                "title": "Workbook",
+                "text": "Book.xlsx"
+              },
+              {
+                "title": "Worksheet",
+                "text": "Items"
+              },
+              {
+                "title": "Cell range",
+                "text": "A1:C4"
+              },
+              {
+                "title": "Individual cell",
+                "text": "B3 contains the second item's quantity"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "title": "Coordinate example",
+            "headers": [
+              "Row",
+              "A — Item",
+              "B — Quantity",
+              "C — Unit price"
+            ],
+            "rows": [
+              [
+                "1",
+                "Item",
+                "Quantity",
+                "Unit price"
+              ],
+              [
+                "2",
+                "Pen",
+                "3",
+                "20"
+              ],
+              [
+                "3",
+                "Notebook",
+                "2",
+                "60"
+              ],
+              [
+                "4",
+                "Folder",
+                "1",
+                "35"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ranges and rectangular data",
+        "notes": [
+          "A1:C4 denotes the rectangle from A1 through C4, including the corner cells. A named range provides a readable reference to a region."
+        ],
+        "blocks": [
+          {
+            "type": "example",
+            "title": "Read the sample grid",
+            "steps": [
+              "B2 contains the numeric value 3.",
+              "C3 contains the numeric value 60.",
+              "A2:A4 contains three item names.",
+              "A1:C4 contains 4 rows × 3 columns."
+            ],
+            "result": "There are 12 cell locations in A1:C4, including the headings."
+          },
+          {
+            "type": "paragraph",
+            "text": "A well-structured dataset has a clear header row and consistent columns. Each observation belongs in its own row. In the example, the data grain is one row per item. A formatted visual layout may contain merged cells or section headings, but a table intended for analysis should not mix unrelated structures."
+          },
+          {
+            "type": "callout",
+            "title": "Avoid multiple meanings in one cell",
+            "text": "Store quantity and unit price in separate numeric columns, not a single text entry such as 3 × ₹20. Separate values are easier to calculate, filter and validate."
+          }
+        ]
+      },
+      {
+        "title": "A cell value and a formula are different",
+        "notes": [
+          "An entered constant is stored information. A formula starts with = and computes a result using values, references and operators."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Selecting D2 and entering =B2*C2 describes a calculation using the two referenced cells. Excel displays the result 60 in D2. If B2 changes to 4, normal automatic calculation updates the displayed result to 80. The formula is still =B2*C2."
+          },
+          {
+            "type": "table",
+            "title": "Example calculated column",
+            "headers": [
+              "Cell",
+              "Formula",
+              "Displayed result"
+            ],
+            "rows": [
+              [
+                "D2",
+                "=B2*C2",
+                "60"
+              ],
+              [
+                "D3",
+                "=B3*C3",
+                "120"
+              ],
+              [
+                "D4",
+                "=B4*C4",
+                "35"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "A formula can be reused across rows rather than calculated manually. The next modules explain references, calculation order, errors and functions in detail."
+          }
+        ]
+      },
+      {
+        "title": "Organization for reliable analysis",
+        "notes": [
+          "Use descriptive sheet names, consistent headers, one row per observation and stable keys when necessary. Formatting makes information readable but is not itself a validation method."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Keep source data separate from analysis when that improves clarity. A small table could use a worksheet called Items and a summary sheet called Summary. Do not hide important assumptions in font colors or ambiguous abbreviations. Store explanatory labels where another reader can understand the dataset."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "A workbook is a spreadsheet document with one or more worksheets.",
+      "A cell has a coordinate formed from its column and row, such as B3. A range identifies a group of cells.",
+      "For analysis, keep one observation per row and a named attribute per column."
+    ],
+    "glossary": [
+      {
+        "term": "Workbook",
+        "definition": "A spreadsheet document containing worksheets."
+      },
+      {
+        "term": "Worksheet",
+        "definition": "A grid of rows, columns and cells."
+      },
+      {
+        "term": "Cell reference",
+        "definition": "The coordinate identifying a cell."
+      },
+      {
+        "term": "Range",
+        "definition": "One or more referenced cell locations."
+      }
+    ],
+    "references": [
+      {
+        "id": "IIMB-EXCEL",
+        "topic": "Spreadsheet-based data analytics as academic context"
+      },
+      {
+        "id": "EXCEL-FORMULAS",
+        "topic": "Cell-referenced calculations and formula structure"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-data-types",
+    "track": "excel",
+    "module": "excel-01",
+    "title": "Data types and number formats in Excel",
+    "level": "Foundation",
+    "introduction": "Correct spreadsheet calculations depend on how data is represented. Two cells can look similar but contain different kinds of values. Understand the distinction between stored values and display formats before creating formulas.",
+    "prerequisites": [
+      "excel-grid"
+    ],
+    "sections": [
+      {
+        "title": "Kinds of values",
+        "notes": [
+          "Numeric values support arithmetic; text represents character sequences; TRUE and FALSE are logical values. Formula errors indicate a problem or special condition."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Stored value examples",
+            "headers": [
+              "Displayed or entered value",
+              "Likely interpretation",
+              "Use"
+            ],
+            "rows": [
+              [
+                "120",
+                "Number",
+                "Arithmetic"
+              ],
+              [
+                "'00120",
+                "Text with leading zeros",
+                "Identifier; the apostrophe is an entry convention"
+              ],
+              [
+                "TRUE",
+                "Logical value",
+                "Conditional calculations"
+              ],
+              [
+                "blank cell",
+                "No entered value",
+                "Missing or not supplied data"
+              ],
+              [
+                "#DIV/0!",
+                "Error value",
+                "Division with a zero divisor"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "An identifier such as 00120 should often be text, because the leading zeros are significant and you do not intend to add two identifiers. Quantity should generally be numeric, because it represents a measurable amount. Imported files may contain numbers as text; inspect the actual type before aggregating them."
+          },
+          {
+            "type": "callout",
+            "title": "Blank and zero are not the same meaning",
+            "text": "Zero means a measured quantity of zero. A blank may mean not observed, not applicable or not provided. Replacing all blanks with zero can change averages and other calculations."
+          }
+        ]
+      },
+      {
+        "title": "Display formats",
+        "notes": [
+          "Currency and decimal formats alter appearance. Percentage format multiplies the displayed value by 100 and adds a percent sign.",
+          "Rounding a display is distinct from explicitly rounding a calculation."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "One underlying value, several displays",
+            "headers": [
+              "Stored number",
+              "Format",
+              "Example display"
+            ],
+            "rows": [
+              [
+                "0.25",
+                "Percentage",
+                "25%"
+              ],
+              [
+                "1234.567",
+                "Number, 2 decimal places",
+                "1,234.57"
+              ],
+              [
+                "1234.567",
+                "Currency, 2 decimal places",
+                "₹1,234.57"
+              ],
+              [
+                "1234.567",
+                "Scientific (example)",
+                "1.23E+03"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Percentage arithmetic",
+            "steps": [
+              "Store 0.25 in B2 and apply percentage formatting; it appears as 25%.",
+              "Store 800 in A2. The formula =A2*B2 computes 800 × 0.25.",
+              "Changing B2 to the number 25 would instead mean multiplying by 25."
+            ],
+            "result": "Correct discount amount = 200. A display format cannot fix an incorrect underlying numeric value."
+          },
+          {
+            "type": "paragraph",
+            "text": "Locale affects decimal separators, grouping separators and currency symbols. The mathematical value is independent of those visual choices."
+          }
+        ]
+      },
+      {
+        "title": "Dates and time values",
+        "notes": [
+          "Excel commonly represents a date as an integer day serial and a time as a fraction of a day.",
+          "A difference of 1 means one day; a difference of 0.5 means twelve hours, in compatible date representations."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A displayed date is often a number underneath. This allows date differences and arithmetic. For times of day, a full day corresponds to one unit, so 06:00 is 6/24 = 0.25 and 18:00 is 18/24 = 0.75. Workbooks can use different date systems, and the commonly used 1900 system includes a legacy leap-year anomaly. Use supported date functions and check workbook date settings rather than hard-coding early serial values."
+          },
+          {
+            "type": "example",
+            "title": "Compute elapsed hours during one day",
+            "steps": [
+              "Start at 09:00 = 9/24; end at 15:30 = 15.5/24.",
+              "Difference = (15.5 − 9) / 24 = 6.5/24.",
+              "Multiply the difference in days by 24."
+            ],
+            "result": "6.5 hours, or 6 hours 30 minutes."
+          },
+          {
+            "type": "callout",
+            "title": "Dates must be parsed correctly",
+            "text": "Ambiguous imported date strings can be interpreted differently by locale. Use unambiguous representations, inspect types, and apply appropriate date parsing."
+          }
+        ]
+      },
+      {
+        "title": "Practical checks for a clean sheet",
+        "notes": [
+          "Keep numeric columns numeric, text identifiers textual, and date/time columns consistent. Apply a suitable display format after confirming data types."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Before creating a report, verify the grain, range and types of the data. A result displayed with two decimal places may still have more precision underneath. For monetary models where explicit rounding is required, specify when and why rounding should occur rather than trusting appearance."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Numbers, text, logical values, dates and error values have different meanings. Blank is not necessarily numeric zero.",
+      "A number format changes the display of an underlying value, not normally the value itself.",
+      "Percentage 25% represents 0.25. Dates and times are represented numerically in Excel date systems."
+    ],
+    "glossary": [
+      {
+        "term": "Number format",
+        "definition": "Rules controlling how a numeric value is displayed."
+      },
+      {
+        "term": "Logical value",
+        "definition": "TRUE or FALSE."
+      },
+      {
+        "term": "Date serial",
+        "definition": "Numeric representation of a calendar date in a workbook date system."
+      },
+      {
+        "term": "Locale",
+        "definition": "Regional formatting conventions including dates and decimal separators."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FORMULAS",
+        "topic": "Formula values, operators and cell-referenced computation"
+      },
+      {
+        "id": "IIMB-EXCEL",
+        "topic": "Data analysis using spreadsheets"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-navigation",
+    "track": "excel",
+    "module": "excel-01",
+    "title": "Navigating, selecting and formatting a worksheet",
+    "level": "Foundation",
+    "introduction": "Efficient spreadsheet work begins with knowing exactly what is selected and what an operation will change. The following walkthrough describes a complete small worksheet without requiring Excel to be open.",
+    "prerequisites": [
+      "excel-grid",
+      "excel-data-types"
+    ],
+    "sections": [
+      {
+        "title": "Navigating the grid",
+        "notes": [
+          "The active cell is the current focus. The name box can show or locate a cell address in desktop Excel. The formula bar displays editable cell content."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A worksheet displays only part of its full grid. Scrolling changes which area can be seen, whereas selection defines the cells affected by the next operation. Selecting a cell containing a formula lets you distinguish its formula from the displayed result. Before pasting or changing a format, check the selected address or range."
+          },
+          {
+            "type": "table",
+            "title": "Common Windows desktop keyboard actions",
+            "headers": [
+              "Key",
+              "Typical action"
+            ],
+            "rows": [
+              [
+                "Arrow keys",
+                "Move between neighboring cells"
+              ],
+              [
+                "Ctrl+Home",
+                "Move toward the start of the sheet"
+              ],
+              [
+                "Ctrl+End",
+                "Move to the last used cell region"
+              ],
+              [
+                "Shift + Arrow",
+                "Extend selection one cell at a time"
+              ],
+              [
+                "Ctrl+C / Ctrl+V",
+                "Copy / paste"
+              ],
+              [
+                "Ctrl+Z",
+                "Undo the last undoable action"
+              ],
+              [
+                "Ctrl+S",
+                "Save the workbook"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Platform difference",
+            "text": "On macOS, browser Excel and mobile editions, shortcut mappings and available controls may differ. These are Windows desktop examples, not universal shortcuts."
+          }
+        ]
+      },
+      {
+        "title": "Selecting a useful range",
+        "notes": [
+          "Select exactly the data region intended for the operation, including or excluding headings according to its purpose."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Example sheet",
+            "headers": [
+              "Row",
+              "A — Product",
+              "B — Units",
+              "C — Price"
+            ],
+            "rows": [
+              [
+                "1",
+                "Product",
+                "Units",
+                "Price"
+              ],
+              [
+                "2",
+                "Book",
+                "2",
+                "150"
+              ],
+              [
+                "3",
+                "Pencil",
+                "5",
+                "10"
+              ],
+              [
+                "4",
+                "Bag",
+                "1",
+                "400"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Prepare the worksheet for reading",
+            "steps": [
+              "Select A1:C1 and apply bold formatting to identify the header.",
+              "Select B2:B4 and use a whole-number format for counts.",
+              "Select C2:C4 and use a currency or suitable number format.",
+              "Adjust column widths so the complete headers can be read."
+            ],
+            "result": "The headers stand out, quantities remain numbers, and prices are presented consistently. The underlying values remain unchanged."
+          }
+        ]
+      },
+      {
+        "title": "Worksheet organization",
+        "notes": [
+          "Use readable headings, meaningful sheet names, consistent formats, and avoid merged cells in the body of analytical tables."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Formatting should communicate structure, not change the meaning of the dataset. Use a clear heading row and consistent number formats. For analysis, avoid leaving arbitrary blank rows inside one table or encoding categories only through background colors. A category should exist explicitly as data so it can be filtered and counted."
+          },
+          {
+            "type": "table",
+            "title": "Data-friendly versus decorative choices",
+            "headers": [
+              "Design choice",
+              "Reason"
+            ],
+            "rows": [
+              [
+                "Distinct column headers",
+                "Identify fields accurately"
+              ],
+              [
+                "Currency format for prices",
+                "Display units consistently"
+              ],
+              [
+                "Single record per row",
+                "Supports filtering and aggregation"
+              ],
+              [
+                "Actual category column",
+                "Data remains meaningful without color"
+              ],
+              [
+                "Separate summary area",
+                "Avoid mixing records and totals"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Verify the effect of an operation",
+        "notes": [
+          "After applying formatting, check formulas and values in the selected cells. Save a copy before a major destructive transformation if data must be preserved."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "For example, after formatting C2 to display currency, the calculation =B2*C2 still multiplies 2 by 150. A change to visual format alone should not alter the numeric value. Some operations, such as paste special, sort or replace, can change data arrangement or contents. Distinguish those from simple formatting."
+          },
+          {
+            "type": "example",
+            "title": "Read a calculated example",
+            "steps": [
+              "B2 = 2; C2 = 150.",
+              "The expression =B2*C2 computes 2 × 150.",
+              "Changing the currency display to two decimals does not change that arithmetic."
+            ],
+            "result": "The result remains 300."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Click a cell or use a coordinate to locate it. Select contiguous ranges for consistent formatting or operations.",
+      "Formatting is presentation; calculations should use underlying data values.",
+      "Shortcuts differ by operating system and product edition."
+    ],
+    "glossary": [
+      {
+        "term": "Active cell",
+        "definition": "The cell currently focused for an operation."
+      },
+      {
+        "term": "Selection",
+        "definition": "Cells affected by the next relevant command."
+      },
+      {
+        "term": "Formula bar",
+        "definition": "An interface for inspecting and editing cell content."
+      },
+      {
+        "term": "Header row",
+        "definition": "A row identifying the attributes in a table."
+      }
+    ],
+    "references": [
+      {
+        "id": "IIMB-EXCEL",
+        "topic": "Spreadsheet analysis and meaningful data representation"
+      },
+      {
+        "id": "EXCEL-FORMULAS",
+        "topic": "Inspecting and creating cell calculations"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-formula-arithmetic",
+    "track": "excel",
+    "module": "excel-02",
+    "title": "Formulas, operators and calculation order",
+    "level": "Foundation",
+    "introduction": "A formula is a reusable description of a calculation. Instead of typing a total manually, you can define how the total depends on the underlying cells and let Excel recalculate it as inputs change.",
+    "prerequisites": [
+      "excel-grid",
+      "excel-data-types"
+    ],
+    "sections": [
+      {
+        "title": "The anatomy of a formula",
+        "notes": [
+          "In =B2*C2, = begins the formula, B2 and C2 are references, and * is multiplication. Entering a formula normally displays its result."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Basic operators",
+            "headers": [
+              "Operator",
+              "Meaning",
+              "Example",
+              "Result"
+            ],
+            "rows": [
+              [
+                "+",
+                "Addition",
+                "=7+3",
+                "10"
+              ],
+              [
+                "-",
+                "Subtraction",
+                "=7-3",
+                "4"
+              ],
+              [
+                "*",
+                "Multiplication",
+                "=7*3",
+                "21"
+              ],
+              [
+                "/",
+                "Division",
+                "=12/3",
+                "4"
+              ],
+              [
+                "^",
+                "Exponentiation",
+                "=2^3",
+                "8"
+              ],
+              [
+                "&",
+                "Text joining",
+                "=\"A\"&\"B\"",
+                "AB"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "You can combine references, numeric constants, operators, parentheses and functions. Syntax determines which operations Excel performs. Use named headings and cell references when values may change instead of embedding unexplained constants in many formulas."
+          },
+          {
+            "type": "definition",
+            "term": "Formula",
+            "text": "An expression stored in a cell that Excel evaluates to obtain a result."
+          }
+        ]
+      },
+      {
+        "title": "Order of operations",
+        "notes": [
+          "For the ordinary arithmetic examples here, exponentiation precedes multiplication/division, which precede addition/subtraction. Parentheses explicitly group expressions."
+        ],
+        "blocks": [
+          {
+            "type": "example",
+            "title": "Compare two arithmetic formulas",
+            "steps": [
+              "=2+3*4 calculates the multiplication 3 × 4 first, producing 12, then adds 2.",
+              "=(2+3)*4 calculates the bracketed addition first, producing 5, then multiplies by 4.",
+              "Both formulas are valid, but their intended operations differ."
+            ],
+            "result": "The first result is 14; the second is 20."
+          },
+          {
+            "type": "callout",
+            "title": "Write the grouping you intend",
+            "text": "Excel has a larger operator precedence system for references, unary negation, percentages, concatenation and comparison. Parentheses reduce ambiguity; do not assume every detail of mathematical notation and Excel evaluation is identical."
+          }
+        ]
+      },
+      {
+        "title": "A sample invoice",
+        "notes": [
+          "Line value = quantity × unit price. Net value = line value × (1 − discount rate)."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Example data",
+            "headers": [
+              "Row",
+              "B — Quantity",
+              "C — Price",
+              "D — Discount"
+            ],
+            "rows": [
+              [
+                "2",
+                "3",
+                "200",
+                "10%"
+              ],
+              [
+                "3",
+                "2",
+                "150",
+                "0%"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "title": "Calculated values",
+            "headers": [
+              "Cell",
+              "Formula",
+              "Output"
+            ],
+            "rows": [
+              [
+                "E2",
+                "=B2*C2",
+                "600"
+              ],
+              [
+                "F2",
+                "=E2*(1-D2)",
+                "540"
+              ],
+              [
+                "E3",
+                "=B3*C3",
+                "300"
+              ],
+              [
+                "F3",
+                "=E3*(1-D3)",
+                "300"
+              ],
+              [
+                "F4",
+                "=F2+F3",
+                "840"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Percentages represent fractions of one: 10% is 0.1. The parentheses ensure that the fraction remaining after discount is calculated before multiplying by the line total."
+          },
+          {
+            "type": "paragraph",
+            "text": "The formulas in columns E and F establish a dependency chain: the net value depends on the line value, which depends on quantity and price. If a quantity changes, normal automatic recalculation updates both dependent results. Keeping each intermediate calculation visible makes the workbook easier to inspect than placing every step in a single long expression."
+          }
+        ]
+      },
+      {
+        "title": "Errors and validation",
+        "notes": [
+          "Division by zero produces #DIV/0!. #REF! indicates an invalid reference. A displayed number is not proof of a correct formula."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Some formula failures",
+            "headers": [
+              "Symptom",
+              "Possible reason",
+              "Approach"
+            ],
+            "rows": [
+              [
+                "#DIV/0!",
+                "Denominator zero or evaluated as zero",
+                "Check whether the ratio is defined"
+              ],
+              [
+                "#REF!",
+                "Invalid or deleted reference",
+                "Inspect the referenced cells"
+              ],
+              [
+                "Wrong numeric total",
+                "Incorrect range or operator",
+                "Reconcile manually on a known sample"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Do not hide every error with zero",
+            "text": "An undefined ratio should not automatically become zero. Decide how missing or invalid input should be represented and explain that choice."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "Excel formulas begin with =. References provide input values and operators describe transformations.",
+      "Parentheses express intended grouping. The displayed value is a result, not the source formula.",
+      "Validate calculations using small examples and handle invalid denominators explicitly."
+    ],
+    "glossary": [
+      {
+        "term": "Operator",
+        "definition": "A symbol specifying a computation or comparison."
+      },
+      {
+        "term": "Operand",
+        "definition": "A value or reference on which an operator acts."
+      },
+      {
+        "term": "Expression",
+        "definition": "A combination of values and operations producing a result."
+      },
+      {
+        "term": "Recalculation",
+        "definition": "Re-evaluation of a formula when relevant input changes."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-FORMULAS",
+        "topic": "Operators and formula structure"
+      },
+      {
+        "id": "EXCEL-REF",
+        "topic": "Formula accuracy and references"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  },
+  {
+    "id": "excel-references",
+    "track": "excel",
+    "module": "excel-02",
+    "title": "Relative, absolute and mixed cell references",
+    "level": "Foundation",
+    "introduction": "Cell references are what make Excel formulas reusable. Understanding which part of a reference should move is essential for writing reliable formulas across many rows and columns.",
+    "prerequisites": [
+      "excel-formula-arithmetic"
+    ],
+    "sections": [
+      {
+        "title": "How copied formulas change",
+        "notes": [
+          "Copying moves relative row and column references by the same offset as the destination. The dollar sign fixes the component immediately after it."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Reference types",
+            "headers": [
+              "Reference",
+              "Column behavior",
+              "Row behavior"
+            ],
+            "rows": [
+              [
+                "A1",
+                "Relative",
+                "Relative"
+              ],
+              [
+                "$A$1",
+                "Fixed",
+                "Fixed"
+              ],
+              [
+                "$A1",
+                "Fixed",
+                "Relative"
+              ],
+              [
+                "A$1",
+                "Relative",
+                "Fixed"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Suppose a formula in C2 computes =A2*B2. Copy it down by one row to C3, and the relative references become A3 and B3. Copy it across by one column to D2, and they become B2 and C2. This applies to copying formulas; structural edits such as inserted or deleted rows have their own reference-adjustment behavior."
+          },
+          {
+            "type": "callout",
+            "title": "The dollar sign is not currency here",
+            "text": "Within a cell reference, $ specifies a fixed column or row. A currency number format is a different feature."
+          }
+        ]
+      },
+      {
+        "title": "A fixed shared parameter",
+        "notes": [
+          "When every row uses the same rate stored in F1, use $F$1 so copied formulas continue to read that cell."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Example values",
+            "headers": [
+              "Cell",
+              "Stored value"
+            ],
+            "rows": [
+              [
+                "B2",
+                "100"
+              ],
+              [
+                "B3",
+                "250"
+              ],
+              [
+                "B4",
+                "400"
+              ],
+              [
+                "F1",
+                "5%"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "title": "Copy a tax calculation down",
+            "headers": [
+              "Cell",
+              "Formula",
+              "Output"
+            ],
+            "rows": [
+              [
+                "C2",
+                "=B2*$F$1",
+                "5"
+              ],
+              [
+                "C3",
+                "=B3*$F$1",
+                "12.5"
+              ],
+              [
+                "C4",
+                "=B4*$F$1",
+                "20"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Why the absolute reference matters",
+            "steps": [
+              "Without the dollar signs, copying =B2*F1 down would produce =B3*F2.",
+              "If F2 is blank, the calculation could no longer use the intended rate.",
+              "Fix both coordinate components to use the rate deliberately."
+            ],
+            "result": "The copied formula =B3*$F$1 correctly multiplies 250 by 0.05, giving 12.5."
+          }
+        ]
+      },
+      {
+        "title": "Mixed references in a two-dimensional table",
+        "notes": [
+          "Fix the column of a row header and the row of a column header. Use =$A2*B$1 for a multiplication grid starting at B2."
+        ],
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Multiplication grid inputs and outputs",
+            "headers": [
+              "Row",
+              "A",
+              "B",
+              "C"
+            ],
+            "rows": [
+              [
+                "1",
+                "×",
+                "2",
+                "3"
+              ],
+              [
+                "2",
+                "4",
+                "8",
+                "12"
+              ],
+              [
+                "3",
+                "5",
+                "10",
+                "15"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "title": "Trace four copied formulas",
+            "steps": [
+              "B2: =$A2*B$1 = 4 × 2.",
+              "C2: =$A2*C$1 = 4 × 3.",
+              "B3: =$A3*B$1 = 5 × 2.",
+              "C3: =$A3*C$1 = 5 × 3."
+            ],
+            "result": "The four results are 8, 12, 10 and 15; the appropriate headers remain fixed on their respective axes."
+          },
+          {
+            "type": "paragraph",
+            "text": "Mixed references are useful in scenario matrices because formulas automatically follow the changing row and column labels while preserving their location on the opposite axis."
+          }
+        ]
+      },
+      {
+        "title": "A reference audit",
+        "notes": [
+          "Test a copied formula in a later row and a later column. Confirm fixed constants remain fixed and record assumptions beside the relevant parameter cells."
+        ],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Prefer descriptive labels for shared parameters. Many desktop Excel environments allow toggling the reference style with F4 while editing a reference; shortcut availability differs by platform. The spelling of the reference itself is the reliable way to inspect whether it is fixed."
+          },
+          {
+            "type": "callout",
+            "title": "Validate results, not just formula appearance",
+            "text": "An absolute reference pointing to the wrong cell is still wrong. Manually verify at least one representative result and one boundary case."
+          }
+        ]
+      }
+    ],
+    "summary": [
+      "A1 is a relative reference; $A$1 fixes both coordinate components; $A1 fixes the column; A$1 fixes the row.",
+      "When a formula is copied, relative components shift according to the displacement. Fixed components do not.",
+      "Use absolute references for shared constants and mixed references for two-dimensional patterns."
+    ],
+    "glossary": [
+      {
+        "term": "Relative reference",
+        "definition": "A coordinate component that moves with copied formulas."
+      },
+      {
+        "term": "Absolute reference",
+        "definition": "A coordinate component fixed using a dollar sign."
+      },
+      {
+        "term": "Mixed reference",
+        "definition": "A reference with one fixed and one relative coordinate component."
+      },
+      {
+        "term": "Displacement",
+        "definition": "The row/column offset between origin and destination."
+      }
+    ],
+    "references": [
+      {
+        "id": "EXCEL-REF",
+        "topic": "Relative, absolute and mixed references"
+      },
+      {
+        "id": "EXCEL-FORMULAS",
+        "topic": "Cell-reference formulas"
+      }
+    ],
+    "review": {
+      "status": "drafted",
+      "editorialReview": "pending",
+      "technicalReview": "pending"
+    }
+  }
+]
