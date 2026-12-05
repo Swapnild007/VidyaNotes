@@ -229,6 +229,9 @@ def check_legacy_cache_upgrade(browser,root,temporary):
     (release/version).rename(release/"legacy")
     index=folder/"index.html"
     index.write_text(index.read_text().replace("/"+version+"/","/legacy/"))
+    # A real legacy client did not auto-reload on controllerchange.
+    legacy_app=release/"legacy"/"app.js"
+    legacy_app.write_text(legacy_app.read_text().replace("updateReload=true;savePosition();window.location.reload();","return;"))
     content=release/"legacy"/"content.js"
     data=json.loads(content.read_text().removeprefix("export const DATA = ").strip().removesuffix(";"))
     track=next(t for t in data["catalog"] if t["id"]=="excel")
@@ -268,10 +271,23 @@ self.addEventListener('fetch',e=>{
     # New worker skips waiting once its coherent asset set is cached. The
     # update-aware client reloads on controllerchange; a legacy client may
     # require one ordinary reload after activation.
-    page.wait_for_function("async version => {const keys=await caches.keys();return keys.some(k=>k.endsWith('-'+version))&&!keys.some(k=>k.endsWith('-legacy'))}",arg=version,timeout=30000)
-    page.reload(wait_until="domcontentloaded")
+    page.wait_for_function("""async version => {
+      const controller=navigator.serviceWorker.controller;
+      if(!controller)return false;
+      return await new Promise(resolve=>{
+        const channel=new MessageChannel();
+        const timer=setTimeout(()=>resolve(false),500);
+        channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data===version);};
+        controller.postMessage('LIBRARY_VERSION',[channel.port2]);
+      });
+    }""",arg=version,timeout=30000)
+    # A distinct online navigation also proves that the new worker does not
+    # reuse a previously cached legacy HTML response.
+    page.goto(base+"?v="+version+"#/course/excel",wait_until="domcontentloaded")
     expect(page.locator(".lesson-row")).to_have_count(actual_count)
     expect(page.locator(".status-footer")).to_contain_text(version[:10])
+    page.goto(base+"#/course/excel",wait_until="domcontentloaded")
+    expect(page.locator(".lesson-row")).to_have_count(actual_count)
     assert page.evaluate("() => localStorage.getItem('vidyanotes-upgrade-test')")=="preserved"
     context.set_offline(True)
     page.reload(wait_until="domcontentloaded")
