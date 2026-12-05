@@ -278,5 +278,149 @@
     "scope": "Public access and privacy limitations",
     "consulted": "2026-12-05",
     "kind": "technical"
+  },
+  {
+    "id": "EXCEL-FUNCTIONS",
+    "title": "Microsoft — Excel functions (alphabetical)",
+    "url": "https://support.microsoft.com/en-us/excel/excel-functions-alphabetical",
+    "scope": "Worksheet functions and version markers",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-SPILL",
+    "title": "Microsoft — Dynamic array formulas and spilled array behavior",
+    "url": "https://support.microsoft.com/en-us/excel/dynamic-array-formulas-and-spilled-array-behavior?WT.mc_id=M365-MVP-7612",
+    "scope": "Spill ranges and dynamic arrays",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-NAMES",
+    "title": "Microsoft — Define and use names in formulas",
+    "url": "https://support.microsoft.com/en-gb/excel/get-started/define-and-use-names-in-formulas",
+    "scope": "Defined names, LET and LAMBDA",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-TABLES",
+    "title": "Microsoft — Using structured references with Excel tables",
+    "url": "https://support.microsoft.com/en-us/excel/using-structured-references-with-excel-tables",
+    "scope": "Table and current-row reference syntax",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-CF",
+    "title": "Microsoft — Use conditional formatting to highlight information in Excel",
+    "url": "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel",
+    "scope": "Conditional formatting",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-PIVOT",
+    "title": "Microsoft — Overview of PivotTables and PivotCharts",
+    "url": "https://support.microsoft.com/en-us/excel/overview-of-pivottables-and-pivotcharts",
+    "scope": "Pivot layout, filters and charts",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-STATS",
+    "title": "Microsoft — Statistical functions reference",
+    "url": "https://support.microsoft.com/en-us/excel/statistical-functions-reference",
+    "scope": "Excel statistical function definitions",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-FORECAST",
+    "title": "Microsoft — FORECAST and FORECAST.LINEAR functions",
+    "url": "https://support.microsoft.com/en-us/excel/functions/forecast-and-forecast-linear-functions",
+    "scope": "Linear regression forecasting",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-SOLVER",
+    "title": "Microsoft — Define and solve a problem by using Solver",
+    "url": "https://support.microsoft.com/en-us/excel/define-and-solve-a-problem-by-using-solver",
+    "scope": "Objective cells and constraints",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-MERGE",
+    "title": "Microsoft — Combine multiple queries (Power Query)",
+    "url": "https://support.microsoft.com/en-us/excel/combine-multiple-queries-power-query",
+    "scope": "Merge and append",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-UNPIVOT",
+    "title": "Microsoft — Unpivot columns",
+    "url": "https://learn.microsoft.com/en-us/power-query/unpivot-column",
+    "scope": "Wide-to-long transformation",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-M",
+    "title": "Microsoft — Power Query M formula language reference",
+    "url": "https://learn.microsoft.com/en-us/powerquery-m/",
+    "scope": "M expressions and query functions",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-DAX",
+    "title": "Microsoft — Measures in Power Pivot",
+    "url": "https://support.microsoft.com/en-us/excel/measures-in-power-pivot",
+    "scope": "Measures and filter-responsive calculations",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-VBA",
+    "title": "Microsoft — Worksheet.Change event (Excel)",
+    "url": "https://learn.microsoft.com/en-us/office/vba/api/excel.worksheet.change",
+    "scope": "Worksheet edit event semantics",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-SCRIPT-VBA",
+    "title": "Microsoft — Differences between Office Scripts and VBA macros",
+    "url": "https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences",
+    "scope": "Automation ecosystem and platform comparison",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-SCRIPT",
+    "title": "Microsoft — Fundamentals for Office Scripts in Excel",
+    "url": "https://learn.microsoft.com/en-us/office/dev/scripts/develop/scripting-fundamentals",
+    "scope": "Office Scripts entry point and workbook API",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-SCRIPT-LIMITS",
+    "title": "Microsoft — Platform limits, requirements, and error messages for Office Scripts",
+    "url": "https://learn.microsoft.com/en-us/office/dev/scripts/testing/platform-limits",
+    "scope": "Platform, subscription and administrator requirements",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-PROTECT",
+    "title": "Microsoft — Protection and security in Excel",
+    "url": "https://support.microsoft.com/en-us/excel/protection-and-security-in-excel",
+    "scope": "File, worksheet and workbook protection distinctions",
+    "consulted": "2026-12-05",
+    "kind": "technical"
   }
 ]
