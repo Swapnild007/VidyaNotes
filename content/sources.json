@@ -422,5 +422,53 @@
     "scope": "File, worksheet and workbook protection distinctions",
     "consulted": "2026-12-05",
     "kind": "technical"
+  },
+  {
+    "id": "EXCEL-LIMITS",
+    "title": "Microsoft — Excel specifications and limits",
+    "url": "https://support.microsoft.com/en-us/excel/excel-specifications-and-limits",
+    "scope": "Worksheet dimensions and numerical precision",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-FILE-FORMATS",
+    "title": "Microsoft — File formats that are supported in Excel",
+    "url": "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
+    "scope": "Workbook formats and CSV limitations",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-FORMATS",
+    "title": "Microsoft — Available number formats in Excel",
+    "url": "https://support.microsoft.com/en-us/excel/get-started/available-number-formats-in-excel?content_language=English",
+    "scope": "Number formats and stored values",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-TEXT-NUMBERS",
+    "title": "Microsoft — Convert numbers stored as text to numbers in Excel",
+    "url": "https://support.microsoft.com/en-us/excel/convert-numbers-stored-as-text-to-numbers-in-excel?ns=excel",
+    "scope": "Numeric conversion",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-AUDITING",
+    "title": "Microsoft — Display the relationships between formulas and cells",
+    "url": "https://support.microsoft.com/en-us/excel/display-the-relationships-between-formulas-and-cells",
+    "scope": "Precedents and dependents",
+    "consulted": "2026-12-05",
+    "kind": "technical"
+  },
+  {
+    "id": "EXCEL-CIRCULAR",
+    "title": "Microsoft — Remove or allow a circular reference in Excel",
+    "url": "https://support.microsoft.com/en-us/excel/remove-or-allow-a-circular-reference-in-excel",
+    "scope": "Circular references",
+    "consulted": "2026-12-05",
+    "kind": "technical"
   }
 ]
