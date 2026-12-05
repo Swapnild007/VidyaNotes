@@ -89,11 +89,11 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          p = Path('dist/index.html')
-          h = p.read_text()
-          h = h.replace('<head>', '<head>\n  <meta name="robots" content="noindex, nofollow">')
-          h = h.replace('<body>', '<body>\n  <div role="status" class="notice">Development preview — UI review only. Full curriculum and academic review are in progress.</div>')
-          p.write_text(h)
+          for p in [Path('dist/index.html'), *Path('dist').glob('release-*.html')]:
+              h = p.read_text()
+              h = h.replace('<head>', '<head>\n  <meta name="robots" content="noindex, nofollow">')
+              h = h.replace('<body>', '<body>\n  <div role="status" class="notice">Development preview — UI review only. Full curriculum and academic review are in progress.</div>')
+              p.write_text(h)
           PY
       - name: Configure existing GitHub Pages site
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
