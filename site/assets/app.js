@@ -95,7 +95,7 @@ function courseCard(track) {
     '<p>'+esc(track.description)+'</p><div class="card-bottom"><span>'+count+' '+(count===1?'lesson':'lessons')+'</span>'+icon('arrow')+'</div></a>';
 }
 function footer() {
-  return '<p class="status-footer">'+(DATA.releaseReady?'Original notes with academic references. Independent of any institution.':'Development collection · Content review and full syllabus coverage remain in progress.')+'</p>';
+  return '<p class="status-footer">'+(DATA.releaseReady?'Original notes with academic references. Independent of any institution.':'Development collection · Content review and full syllabus coverage remain in progress.')+' · Library version '+esc(DATA.version.slice(0,10))+'</p>';
 }
 function renderHome() {
   const last=lessons.get(store.state.lastRead);
@@ -362,6 +362,7 @@ document.addEventListener('click',e=>{
     if(block?.type==='code')copyText(block.source,'Code copied.');
     return;
   }
+  if(button.id==='check-library-updates'){checkLibraryUpdate(true);return;}
   if(button.id==='copy-course-reference'&&currentRoute.kind==='course'){
     const track=tracks.get(currentRoute.id);
     if(track)copyText(courseReference(track).text,'Cheat sheet copied.');
@@ -384,8 +385,36 @@ window.addEventListener('beforeunload',savePosition);
 render();
 
 function offlineMessage(text){$('offline-status').textContent=text;}
+let libraryRegistration=null;
+let lastUpdateCheck=0;
+let updateReload=false;
+let hadController='serviceWorker' in navigator && Boolean(navigator.serviceWorker.controller);
+async function checkLibraryUpdate(manual=false){
+  if(!libraryRegistration){
+    if(manual)announce('Update checking is not available in this browser.');
+    return;
+  }
+  if(!manual&&Date.now()-lastUpdateCheck<60000)return;
+  lastUpdateCheck=Date.now();
+  try{
+    await libraryRegistration.update();
+    if(manual)announce('Checked for library updates. New releases load automatically.');
+  }catch{
+    if(manual)announce('Unable to check for updates. Your cached readings remain available.');
+  }
+}
 if('serviceWorker' in navigator && window.isSecureContext){
-  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(()=>{
-    offlineMessage('Reading content has been cached on this device. Cached pages can reopen offline while browser storage is retained.');
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!hadController){hadController=true;return;}
+    if(updateReload)return;
+    updateReload=true;savePosition();window.location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(reg=>{
+    libraryRegistration=reg;return navigator.serviceWorker.ready;
+  }).then(()=>{
+    offlineMessage('Reading content is available offline after caching. Library updates are checked online.');
+    checkLibraryUpdate();
   }).catch(()=>offlineMessage('Offline caching is not available in this browser.'));
+  window.addEventListener('focus',()=>checkLibraryUpdate());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkLibraryUpdate();});
 }else offlineMessage('Offline caching is unavailable in this browser or connection context.');
